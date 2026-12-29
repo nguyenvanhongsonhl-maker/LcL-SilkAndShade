@@ -1884,6 +1884,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       if (forward > 0 && forward <= def.length + player.r && side <= def.width / 2 + player.r) damagePlayer(def.damage, enemy.x, enemy.y);
     } else if (enemy.type === 'mage') {
       projectiles.push({
+        kind: 'arrow',
         x: enemy.x + Math.cos(enemy.facing) * 22,
         y: enemy.y + Math.sin(enemy.facing) * 22,
         vx: Math.cos(enemy.facing) * def.projectileSpeed,
@@ -3119,6 +3120,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         ctx.moveTo(enemy.x, enemy.y);
         ctx.lineTo(player.x, player.y);
         ctx.stroke();
+        const arrowAngle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
+        const arrowX = enemy.x + (player.x - enemy.x) * 0.65;
+        const arrowY = enemy.y + (player.y - enemy.y) * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(arrowX - Math.cos(arrowAngle) * 11 - Math.sin(arrowAngle) * 6, arrowY - Math.sin(arrowAngle) * 11 + Math.cos(arrowAngle) * 6);
+        ctx.lineTo(arrowX, arrowY);
+        ctx.lineTo(arrowX - Math.cos(arrowAngle) * 11 + Math.sin(arrowAngle) * 6, arrowY - Math.sin(arrowAngle) * 11 - Math.cos(arrowAngle) * 6);
+        ctx.stroke();
         ctx.beginPath();
         ctx.arc(player.x, player.y, 22 + progress * 8, 0, Math.PI * 2);
         ctx.fill();
@@ -3418,6 +3427,40 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     }
   }
 
+  function drawProjectiles() {
+    for (const projectile of projectiles) {
+      const angle = Math.atan2(projectile.vy, projectile.vx);
+      ctx.save();
+      ctx.translate(projectile.x, projectile.y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = 'rgba(255, 153, 51, 0.48)';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-22, 0);
+      ctx.lineTo(-7, 0);
+      ctx.stroke();
+      ctx.strokeStyle = COLORS.armorLight;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-13, 0);
+      ctx.lineTo(10, 0);
+      ctx.stroke();
+      ctx.fillStyle = COLORS.fireBody;
+      ctx.beginPath();
+      ctx.moveTo(16, 0);
+      ctx.lineTo(6, -5);
+      ctx.lineTo(6, 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = COLORS.fireCore;
+      ctx.beginPath();
+      ctx.arc(9, 0, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
   function drawSlashEffects() {
     for (const effect of slashEffects) {
       const alpha = clamp(effect.life / effect.maxLife, 0, 1);
@@ -3595,6 +3638,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     drawEntities();
     drawWorldParticles();
     drawSlashEffects();
+    drawProjectiles();
     drawSoulOrbs();
     drawDamageNumbers();
     ctx.restore();
