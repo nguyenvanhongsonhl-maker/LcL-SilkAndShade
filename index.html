@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ASHEN CITADEL — Đợt 1 Pixel 2.5D</title>
+<title>TRẨY HỘI — 12 Con Giáp • Tết 2027</title>
 <style>
 :root {
   color-scheme: dark;
-  --void: #070607;
-  --gold: #e6d0a6;
-  --cream: #efe3ca;
-  --line: #7d6847;
+  --void: #1E1A18;
+  --gold: #8C2318;
+  --cream: #1E1A18;
+  --line: #8C2318;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -508,7 +508,7 @@ body {
   padding: 3px 7px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #252229;
+  background: #E2D1AC;
   color: var(--cream);
   text-align: center;
 }
@@ -539,7 +539,7 @@ body {
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: #252229;
+  background: #E2D1AC;
   color: var(--cream);
 }
 .setting-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: #d4b16e; }
@@ -575,7 +575,7 @@ body {
   padding: 22px;
   border: 1px solid #a88952;
   border-radius: 10px;
-  background: #18141b;
+  background: #EFE3C8;
   color: var(--cream);
   text-align: center;
 }
@@ -585,7 +585,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: #070607;
+  background: #1E1A18;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.28s linear;
@@ -732,16 +732,110 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   font-size: 13px;
   line-height: 1.8;
 }
+
+:root { color-scheme: light; --void: #1E1A18; --gold: #8C2318; --cream: #1E1A18; --line: #8C2318; }
+html, body, #game { background: #1E1A18; }
+.panel { background: rgba(239, 227, 200, 0.88); border-color: #8C2318; color: #1E1A18; box-shadow: 0 4px 18px rgba(30, 26, 24, 0.20); }
+.stage-panel { display: none; }
+#stage-banner { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); min-width: 260px; padding: 9px 18px; border: 1px solid rgba(140, 35, 24, 0.65); border-radius: 8px; background: rgba(239, 227, 200, 0.90); color: #8C2318; text-align: center; pointer-events: none; transition: opacity 0.35s linear; }
+#stage-banner.hidden { display: block !important; opacity: 0; }
+#stage-banner .stage-kicker { color: #8C2318; }
+#stage-banner .stage-title { color: #1E1A18; }
+#stage-banner .control-hint { color: rgba(30, 26, 24, 0.68); }
+.player-panel { top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); width: 218px; padding: 7px 9px; border-radius: 7px; }
+.player-panel .bar-row { margin-bottom: 2px; color: rgba(30, 26, 24, 0.72); font-size: 9px; }
+.player-panel .bar-row.stamina-label { margin-top: 5px; }
+.player-panel .bar.hp-bar { height: 8px; }
+.player-panel .bar.stamina-bar { height: 6px; }
+.player-panel .hp-bar .bar-fill:not(.delayed) { background: #B83227; }
+.player-panel .hp-bar .delayed { background: rgba(244, 196, 48, 0.72); }
+.player-panel .stamina-bar .bar-fill { background: #F4C430; }
+.player-panel .estus-row { margin-top: 5px; color: #8C2318; font-size: 10px; }
+.player-panel .estus-row strong { color: #8C2318; font-size: 14px; }
+.player-panel .estus-row:last-child { color: #2E6F65; }
+.map-panel { background: rgba(239, 227, 200, 0.82); }
+#minimap { background: #EFE3C8; }
+.map-label { color: rgba(30, 26, 24, 0.62); }
+.bottom-hint { background: rgba(239, 227, 200, 0.86); border-color: #8C2318; color: #1E1A18; }
+.touch-button { color: #efe3c8; background: rgba(30, 26, 24, 0.84); border-color: #F4C430; }
+.touch-button:hover { background: rgba(46, 111, 101, 0.92); border-color: #F4C430; }
+.touch-button.pressed, .touch-button:active { border-color: #F4C430; }
+.touch-button.unavailable { border-color: #8C2318; }
+#rotate-overlay { background: #EFE3C8; color: #8C2318; }
+#rotate-overlay small { color: rgba(30, 26, 24, 0.58); }
+.menu-screen, .pause-screen { background: rgba(239, 227, 200, 0.42); backdrop-filter: blur(2px); }
+.menu-card, .modal-card { background: rgba(239, 227, 200, 0.97); color: #1E1A18; border-color: #8C2318; box-shadow: 0 12px 40px rgba(30, 26, 24, 0.28); }
+.menu-heading, .modal-card h2 { color: #8C2318; }
+.menu-card p, .modal-card p, .keyboard-help, .control-item span, .setting-row, .stage-card p { color: rgba(30, 26, 24, 0.76); }
+.ui-button, .icon-button, .settings-tab { background: rgba(239, 227, 200, 0.94); color: #1E1A18; border-color: #8C2318; }
+.ui-button:hover, .icon-button:hover, .settings-tab:hover { background: rgba(232, 184, 75, 0.92); border-color: #8C2318; }
+.ui-button:active, .icon-button:active, .settings-tab:active { border-color: #B83227; }
+.ui-button small { color: rgba(30, 26, 24, 0.64); }
+.ui-button.primary { border-color: #B83227; color: #8C2318; }
+.ui-button.danger { border-color: #B83227; color: #8C2318; }
+.lobby-brand { color: #8C2318; }
+.lobby-brand h1 { text-shadow: 0 3px 0 rgba(239, 227, 200, 0.55); }
+.lobby-brand p { color: #8C2318; opacity: 0.82; }
+.lobby-badge, .version-label, .first-hint { color: rgba(30, 26, 24, 0.72); }
+.brand-line { background: linear-gradient(90deg, transparent, #8C2318, transparent); }
+.stage-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; justify-content: initial; }
+.stage-card { width: auto; min-width: 0; padding: 10px; border-color: rgba(140, 35, 24, 0.55); background: rgba(255, 248, 230, 0.82); color: #1E1A18; }
+.stage-card.locked { opacity: 0.62; }
+.stage-thumb { height: 54px; border-color: rgba(30, 26, 24, 0.35); }
+.stage-card h3 { color: #8C2318; font-size: 14px; }
+.stage-status { color: #2E6F65; }
+.stage-card .ui-button { min-height: 40px; padding: 8px 10px; }
+.controls-grid { gap: 10px; }
+.control-item { background: rgba(255, 248, 230, 0.62); border-color: rgba(140, 35, 24, 0.45); }
+.control-item strong { color: #8C2318; }
+.keyboard-help kbd { background: #E2D1AC; color: #1E1A18; border-color: #8C2318; }
+.setting-row select { background: #EFE3C8; color: #1E1A18; border-color: #8C2318; }
+.setting-row input[type="range"], .setting-row input[type="checkbox"] { accent-color: #B83227; }
+.pause-summary, .boss-stats, .death-souls { color: rgba(30, 26, 24, 0.72); }
+.bonfire-stats, .upgrade-row { color: #1E1A18; }
+.upgrade-row small { color: rgba(30, 26, 24, 0.64); }
+.setting-value { color: #8C2318; }
+.settings-tab.active { background: #F4C430; color: #8C2318; border-color: #B83227; }
+.victory-title { color: #8C2318; }
+#toast { background: rgba(239, 227, 200, 0.96); color: #8C2318; border-color: #B83227; }
+#boss-hud { width: 62%; }
+#boss-name { color: #8C2318; text-shadow: 0 1px 0 #EFE3C8; }
+#boss-phase { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid #8C2318; border-radius: 4px; color: #8C2318; font: 11px system-ui, sans-serif; }
+.boss-bar { border-color: #8C2318; }
+.boss-bar .bar-fill:not(.delayed) { background: #B83227; }
+.boss-bar .delayed { background: #F4C430; }
+.blessing-card { width: min(820px, 94vw); }
+.blessing-intro { margin: 0 0 16px; }
+.blessing-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.blessing-option { min-width: 0; min-height: 100px; padding: 14px 10px; }
+.blessing-option strong { display: block; color: #8C2318; font-size: 14px; }
+.blessing-option small { display: block; margin-top: 8px; line-height: 1.45; }
+.tet-ending { width: min(760px, 92vw); }
+.big-lixi { min-width: 190px; min-height: 76px; margin: 12px auto; border: 2px solid #F4C430; border-radius: 12px; background: #B83227; color: #fff1b8; font: 700 18px system-ui, sans-serif; cursor: pointer; animation: lixi-shake 0.8s ease-in-out infinite; }
+.wish-card { max-width: 620px; margin: 16px auto; padding: 18px; border: 2px solid #F4C430; border-radius: 10px; background: #FFF4D6; color: #8C2318; font: 16px/1.6 "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+.wish-card p { margin: 0; color: #8C2318; }
+@keyframes lixi-shake { 0%,100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.04); } }
+@media (max-width: 700px) {
+  #stage-banner { min-width: 220px; padding: 7px 10px; }
+  #stage-banner .stage-title { font-size: 13px; }
+  .player-panel { top: calc(10px + env(safe-area-inset-top)); width: 190px; }
+  .stage-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-card { width: auto; }
+  .stage-thumb { height: 48px; }
+  .blessing-options { grid-template-columns: 1fr; }
+  .blessing-option { min-height: 72px; }
+}
+@media (min-width: 1000px) { .stage-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
 <div id="game">
-  <canvas id="game-canvas" aria-label="Bản đồ Thành Trì Tro Tàn"></canvas>
+  <canvas id="game-canvas" aria-label="Bản đồ Trẩy Hội 12 Con Giáp"></canvas>
   <div id="hud">
-    <div class="panel stage-panel">
-      <div class="stage-kicker">ASHEN CITADEL</div>
-      <div class="stage-title" id="stage-title">Màn 1 — Thành Trì Tro Tàn</div>
-      <div class="control-hint">WASD / joystick • J chém • K nặng • Space lăn • Q estus</div>
+    <div id="stage-banner" class="hidden">
+      <div class="stage-kicker">TRẨY HỘI • TẾT 2027</div>
+      <div class="stage-title" id="stage-title">Màn 1 • Đám Cưới Chuột</div>
+      <div class="control-hint" id="stage-subtitle">Tý • Chuột</div>
     </div>
     <div class="panel player-panel">
       <div class="bar-row"><span>HP</span><span id="hp-text">120 / 120</span></div>
@@ -749,17 +843,17 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         <div class="bar-fill delayed" id="hp-delayed"></div>
         <div class="bar-fill" id="hp-fill"></div>
       </div>
-      <div class="bar-row stamina-label"><span>STAMINA</span><span id="stamina-text">100</span></div>
+      <div class="bar-row stamina-label"><span>NĂNG LƯỢNG</span><span id="stamina-text">100</span></div>
       <div class="bar stamina-bar"><div class="bar-fill" id="stamina-fill"></div></div>
       <div class="estus-row">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M9 3h6M10 3v5l-5 8c-1 2 0 5 3 5h8c3 0 4-3 3-5l-5-8V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <span>ESTUS</span><strong id="estus-count">4</strong>
+        <span>HỒ LÔ</span><strong id="estus-count">4</strong>
       </div>
       <div class="estus-row" style="color:#9be3f5">
-        <span>✦</span><span>SOULS</span><strong id="souls-count">0</strong>
+        <span>✦</span><span>LỘC</span><strong id="souls-count">0</strong>
       </div>
     </div>
     <div class="panel map-panel">
@@ -772,7 +866,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     </div>
     <div id="fps-counter" class="hidden">FPS 60</div>
     <div id="boss-hud" class="hidden">
-      <div id="boss-name">Vệ Binh Thiết Cốt</div>
+      <div id="boss-name">Thử Vương Bóng Tối <span id="boss-phase">I</span></div>
       <div class="bar boss-bar">
         <div class="bar-fill delayed" id="boss-hp-delayed"></div>
         <div class="bar-fill" id="boss-hp-fill"></div>
@@ -784,15 +878,15 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     <button type="button" class="touch-button" id="btn-atk" aria-label="Chém nhẹ"><span class="button-label">CHÉM</span><span class="button-key">J</span></button>
     <button type="button" class="touch-button" id="btn-roll" aria-label="Lăn né"><span class="button-label">LĂN</span><span class="button-key">SPACE</span></button>
     <button type="button" class="touch-button" id="btn-heavy" aria-label="Chém nặng"><span class="button-label">NẶNG</span><span class="button-key">K</span></button>
-    <button type="button" class="touch-button" id="btn-act" aria-label="Uống Estus"><span class="button-label" id="act-label">ESTUS</span><span class="button-key" id="act-key">Q</span><span class="context-label" id="act-context-label"></span></button>
+    <button type="button" class="touch-button" id="btn-act" aria-label="Uống Hồ lô"><span class="button-label" id="act-label">HỒ LÔ</span><span class="button-key" id="act-key">Q</span><span class="context-label" id="act-context-label"></span></button>
   </div>
 </div>
 <div id="toast" role="status"></div>
 <div id="ui-root">
   <section id="screen-lobby" class="screen lobby-screen hidden">
     <div class="lobby-brand">
-      <h1>ASHEN CITADEL</h1>
-      <p>Thành Trì Tro Tàn</p>
+      <h1>TRẨY HỘI</h1>
+      <p>12 Con Giáp • Tết 2027</p>
       <div class="brand-line"></div>
     </div>
     <div class="lobby-badge" id="lobby-badge"></div>
@@ -807,39 +901,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       <button type="button" class="ui-button" data-action="settings">CÀI ĐẶT</button>
     </div>
     <div class="first-hint" id="first-hint">Chạm để kích hoạt âm thanh</div>
-    <div class="version-label">v1.8.1 • Đợt 1</div>
+    <div class="version-label">v2.0 • Tết 2027</div>
   </section>
 
   <section id="screen-stages" class="screen menu-screen hidden">
     <div class="menu-card">
       <button type="button" class="icon-button" data-action="lobby" aria-label="Quay lại">←</button>
       <h2 class="menu-heading">CHỌN MÀN</h2>
-      <div class="stage-cards">
-        <article class="stage-card" id="stage-card-1" data-stage-card="1">
-          <div class="stage-thumb" style="background:linear-gradient(135deg,#252229,#3d3640 55%,#d94814)"></div>
-          <h3>Màn 1 — Thành Trì Tro Tàn</h3>
-          <p>Boss: Vệ Binh Thiết Cốt</p>
-          <div class="stage-status" id="stage-status-1"></div>
-          <p id="stage-stats-1">Chưa chơi</p>
-          <button type="button" class="ui-button primary" id="play-stage-1" data-action="play-stage" data-stage="1">CHƠI</button>
-        </article>
-        <article class="stage-card locked" id="stage-card-2" data-stage-card="2">
-          <div class="stage-thumb" style="background:linear-gradient(135deg,#1d1a20,#2d3b2d 55%,#429452)"></div>
-          <h3>Màn 2 — Hầm Mộ Lửa Nguội</h3>
-          <p>Boss: Hiệp Sĩ Bóng Đêm</p>
-          <div class="stage-status" id="stage-status-2"></div>
-          <p id="stage-stats-2">Hạ Boss màn trước để mở</p>
-          <button type="button" class="ui-button" id="play-stage-2" data-action="play-stage" data-stage="2" disabled>ĐÃ KHÓA</button>
-        </article>
-        <article class="stage-card locked" id="stage-card-3" data-stage-card="3">
-          <div class="stage-thumb" style="background:linear-gradient(135deg,#2b2435,#484d56 55%,#b08748)"></div>
-          <h3>Màn 3 — Điện Thờ Tro Vương</h3>
-          <p>Boss: Tro Vương Cổ Đại</p>
-          <div class="stage-status" id="stage-status-3"></div>
-          <p id="stage-stats-3">Hạ Boss màn trước để mở</p>
-          <button type="button" class="ui-button" id="play-stage-3" data-action="play-stage" data-stage="3" disabled>ĐÃ KHÓA</button>
-        </article>
-      </div>
+      <div class="stage-cards" id="stage-cards"></div>
     </div>
   </section>
 
@@ -851,7 +920,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         <div class="control-item"><strong>CHÉM • J</strong><span>Combo 3 nhát</span></div>
         <div class="control-item"><strong>LĂN • Space</strong><span>Lăn né có bất tử ngắn</span></div>
         <div class="control-item"><strong>NẶNG • K</strong><span>Phá thế, sát thương cao</span></div>
-        <div class="control-item"><strong>ESTUS • Q/E</strong><span>Uống máu • tương tác Lửa trại/Rương</span></div>
+        <div class="control-item"><strong>HỒ LÔ • Q/E</strong><span>Uống máu • tương tác Bếp củi hồng/Bao Lì Xì</span></div>
         <div class="control-item"><strong>TẠM DỪNG • Esc</strong><span>Đóng băng toàn bộ thế giới</span></div>
       </div>
       <div class="keyboard-help">
@@ -873,7 +942,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       <div class="settings-panel" id="settings-panel-audio">
         <label class="setting-row"><span>Âm thanh hiệu ứng (SFX)</span><input type="checkbox" id="set-sfx"></label>
         <label class="setting-row"><span>Mức SFX <span class="setting-value" id="value-sfx-volume"></span></span><input type="range" id="set-sfx-volume" min="0" max="100"></label>
-        <label class="setting-row"><span>Âm nền (Ambient / Lửa trại)</span><input type="checkbox" id="set-ambient"></label>
+        <label class="setting-row"><span>Âm nền (Ambient / Bếp củi hồng)</span><input type="checkbox" id="set-ambient"></label>
         <label class="setting-row"><span>Mức âm nền <span class="setting-value" id="value-ambient-volume"></span></span><input type="range" id="set-ambient-volume" min="0" max="100"></label>
         <label class="setting-row"><span>Độ rung màn hình</span><select id="set-shake"><option value="off">Tắt</option><option value="medium">Vừa</option><option value="strong">Mạnh</option></select></label>
         <label class="setting-row"><span>Rung điện thoại (Haptics)</span><input type="checkbox" id="set-haptics"></label>
@@ -901,7 +970,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     <div class="pause-menu">
       <h2 class="menu-heading">TẠM DỪNG</h2>
       <button type="button" class="ui-button primary" data-action="resume">TIẾP TỤC</button>
-      <button type="button" class="ui-button" data-action="respawn">HỒI SINH TẠI LỬA TRẠI</button>
+      <button type="button" class="ui-button" data-action="respawn">HỒI SINH TẠI BẾP</button>
       <button type="button" class="ui-button" data-action="settings">CÀI ĐẶT</button>
       <button type="button" class="ui-button" data-action="lobby">VỀ SẢNH CHÍNH</button>
       <div class="pause-summary" id="pause-summary"></div>
@@ -910,12 +979,12 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   <section id="screen-bonfire" class="screen menu-screen bonfire-screen hidden">
     <div class="menu-card bonfire-card">
-      <h2 class="menu-heading">LỬA TRẠI</h2>
+      <h2 class="menu-heading">BẾP CỦI HỒNG</h2>
       <div class="bonfire-stats">
-        <span>Souls: <strong id="bonfire-souls">0</strong></span>
+        <span>Lộc: <strong id="bonfire-souls">0</strong></span>
         <span>Nâng tiếp theo: <strong id="bonfire-cost">100</strong></span>
       </div>
-      <p class="keyboard-help">Nghỉ tại Lửa trại sẽ hồi máu, Estus và lưu điểm hồi sinh.</p>
+      <p class="keyboard-help">Nghỉ tại Bếp củi hồng sẽ hồi máu, Hồ lô và lưu điểm hồi sinh.</p>
       <div class="upgrade-row">
         <span>Sinh Lực<br><small id="upgrade-vit-level">Cấp 0</small></span>
         <span id="upgrade-vit-stats">HP 120 → 145</span>
@@ -935,9 +1004,21 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     </div>
   </section>
 
+  <section id="screen-blessing" class="screen menu-screen hidden">
+    <div class="menu-card centered blessing-card">
+      <h2 class="menu-heading">PHÚC LÀNH ĐẦU XUÂN</h2>
+      <p class="blessing-intro">Bao Lì Xì đã mở. Chọn một phúc lành để tiếp tục hành trình.</p>
+      <div class="blessing-options">
+        <button type="button" class="ui-button blessing-option" data-action="choose-blessing" data-blessing="vitality"><strong>BÌNH AN</strong><small>+25 HP tối đa • hồi đầy máu</small></button>
+        <button type="button" class="ui-button blessing-option" data-action="choose-blessing" data-blessing="endurance"><strong>DẺO DAI</strong><small>+25% hồi Stamina • lăn tốn ít hơn</small></button>
+        <button type="button" class="ui-button blessing-option" data-action="choose-blessing" data-blessing="strength"><strong>KHAI XUÂN</strong><small>+20% sát thương • +15% tầm quét</small></button>
+      </div>
+    </div>
+  </section>
+
   <section id="screen-victory" class="screen pause-screen hidden">
     <div class="death-content">
-      <h2 class="death-title victory-title">BOSS FELLED</h2>
+      <h2 class="death-title victory-title">ĐẠI ĐỊCH ĐÃ NGÃ</h2>
       <p class="boss-stats" id="boss-stats"></p>
       <div class="menu-actions">
         <button type="button" class="ui-button primary" id="next-stage-button" data-action="next-stage">SANG MÀN TIẾP</button>
@@ -947,19 +1028,25 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   </section>
 
   <section id="screen-complete" class="screen pause-screen hidden">
-    <div class="death-content">
-      <h2 class="death-title victory-title">GAME COMPLETE</h2>
+    <div class="death-content tet-ending">
+      <h2 class="death-title victory-title" id="complete-title">KHAI XUÂN ĐINH MÙI 2027</h2>
       <p class="boss-stats" id="complete-stats"></p>
-      <div class="menu-actions"><button type="button" class="ui-button primary" data-action="lobby-victory">VỀ SẢNH</button></div>
+      <button type="button" class="big-lixi hidden" id="big-lixi" data-action="reveal-wish" aria-label="Mở Bao Lì Xì chúc Tết">GỬI LÌ XÌ</button>
+      <div class="wish-card hidden" id="wish-card"><p id="wish-text"></p></div>
+      <div class="menu-actions">
+        <button type="button" class="ui-button hidden" id="reroll-wish" data-action="reroll-wish">RÚT LÌ XÌ KHÁC</button>
+        <button type="button" class="ui-button" data-action="lobby-victory">VỀ SẢNH</button>
+        <button type="button" class="ui-button primary" data-action="replay-game">CHƠI LẠI</button>
+      </div>
     </div>
   </section>
 
   <section id="screen-dead" class="screen pause-screen hidden">
     <div class="death-content">
       <h2 class="death-title">YOU DIED</h2>
-      <p class="death-souls" id="dead-souls">Souls rơi lại: 0</p>
+      <p class="death-souls" id="dead-souls">Lộc rơi lại: 0</p>
       <div class="menu-actions hidden" id="dead-buttons">
-        <button type="button" class="ui-button primary" data-action="respawn-dead">HỒI SINH TẠI LỬA TRẠI</button>
+        <button type="button" class="ui-button primary" data-action="respawn-dead">HỒI SINH TẠI BẾP</button>
         <button type="button" class="ui-button" data-action="lobby-dead">VỀ SẢNH</button>
       </div>
     </div>
@@ -983,7 +1070,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     <path d="M60 42C67 34 65 23 57 17M57 17L64 18M57 17L56 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <strong>Xoay ngang điện thoại để tiếp tục hành trình</strong>
-  <small>ASHEN CITADEL • ĐỢT 1</small>
+  <small>TRẨY HỘI • TẾT 2027</small>
 </div>
 <script>
 (() => {
@@ -1034,253 +1121,222 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   const CAMERA_ZOOM_TILES = Object.freeze({ near: 12, medium: 16, wide: 21 });
 
   const COLORS = Object.freeze({
-    void: '#070607',
-    floor: '#252229',
-    floorAlt: '#2c2830',
-    floorDark: '#1d1a20',
-    path: '#3d3640',
-    grout: '#17141a',
-    moss: '#2d3b2d',
-    mossLight: '#3e4c36',
-    wallTop: '#161319',
-    wallFront: '#322c35',
-    wallEdge: '#524857',
-    fireCore: '#fff1b8',
-    fireBody: '#ff9933',
-    fireHalo: '#d94814',
-    armor: '#989fa8',
-    armorLight: '#d6dce3',
-    armorDark: '#484d56',
-    cloak: '#8a2228',
-    souls: '#9be3f5',
-    estus: '#f2c14e'
+    void: '#1E1A18',
+    floor: '#EFE3C8',
+    floorAlt: '#E2D1AC',
+    floorDark: '#D8B77A',
+    path: '#E8B84B',
+    grout: '#1E1A18',
+    moss: '#2E6F65',
+    mossLight: '#5EA69A',
+    wallTop: '#1E4D45',
+    wallFront: '#2E6F65',
+    wallEdge: '#F4C430',
+    fireCore: '#FFF1B8',
+    fireBody: '#F4C430',
+    fireHalo: '#B83227',
+    armor: '#989FA8',
+    armorLight: '#D6DCE3',
+    armorDark: '#484D56',
+    cloak: '#B83227',
+    souls: '#5EA69A',
+    estus: '#F4C430'
   });
 
-  const STAGE_DATA = Object.freeze([
-    {
-      id: 1,
-      name: 'Thành Trì Tro Tàn',
-      width: 3800,
-      height: 1400,
-      spawn: { x: 260, y: 700 },
-      floors: [
-        { name: 'Khu A — Bậc Thềm Khởi Đầu', x: 120, y: 440, w: 500, h: 520 },
-        { name: 'Hành lang A→B', x: 620, y: 580, w: 80, h: 240 },
-        { name: 'Khu B — Sân Ngoại Vi', x: 700, y: 360, w: 880, h: 680 },
-        { name: 'Hành lang B→Hốc phụ', x: 1150, y: 300, w: 180, h: 60 },
-        { name: 'Hốc phụ — Rương Cổ', x: 1110, y: 140, w: 260, h: 160 },
-        { name: 'Hành lang B→C', x: 1580, y: 580, w: 80, h: 240 },
-        { name: 'Khu C — Cầu Đá Đổ', x: 1660, y: 500, w: 600, h: 400 },
-        { name: 'Hành lang C→D', x: 2260, y: 580, w: 60, h: 240 },
-        { name: 'Khu D — Sân Lửa Trại', x: 2320, y: 460, w: 360, h: 480 },
-        { name: 'Hành lang Cổng Sương D→E', x: 2680, y: 590, w: 60, h: 220 },
-        { name: 'Khu E — Đấu Trường Boss', x: 2740, y: 260, w: 960, h: 880 }
+  const THEME_PALETTES = Object.freeze({
+    tet: { void: '#1E1A18', floor: '#EFE3C8', floorAlt: '#E2D1AC', floorDark: '#D8B77A', path: '#E8B84B', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#1E4D45', wallFront: '#2E6F65', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F2A7B5' },
+    rat: { void: '#1E1A18', floor: '#E2D1AC', floorAlt: '#EFE3C8', floorDark: '#D8B77A', path: '#E8B84B', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#1E4D45', wallFront: '#2E6F65', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F4C430' },
+    ox: { void: '#1E1A18', floor: '#E8B84B', floorAlt: '#E2D1AC', floorDark: '#D8B77A', path: '#EFE3C8', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#8C2318', wallFront: '#8C2318', wallEdge: '#F4C430', accent: '#B83227', accent2: '#2E6F65' },
+    tiger: { void: '#1E1A18', floor: '#EFE3C8', floorAlt: '#D7E7E2', floorDark: '#D8B77A', path: '#D8B77A', grout: '#1E1A18', moss: '#1E4D45', mossLight: '#2E6F65', wallTop: '#1E4D45', wallFront: '#1E4D45', wallEdge: '#F2A7B5', accent: '#F2A7B5', accent2: '#5EA69A' },
+    cat: { void: '#1E1A18', floor: '#E2D1AC', floorAlt: '#EFE3C8', floorDark: '#D8B77A', path: '#E8B84B', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#2E6F65', wallFront: '#E8B84B', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F2A7B5' },
+    dragon: { void: '#1E1A18', floor: '#EFE3C8', floorAlt: '#D7E7E2', floorDark: '#D8B77A', path: '#F4C430', grout: '#1E1A18', moss: '#5EA69A', mossLight: '#2E6F65', wallTop: '#1E4D45', wallFront: '#5EA69A', wallEdge: '#F4C430', accent: '#F4C430', accent2: '#5EA69A' },
+    snake: { void: '#1E1A18', floor: '#D7E7E2', floorAlt: '#EFE3C8', floorDark: '#D8B77A', path: '#5EA69A', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#8C2318', wallFront: '#8C2318', wallEdge: '#F2A7B5', accent: '#F2A7B5', accent2: '#2E6F65' },
+    horse: { void: '#1E1A18', floor: '#E2D1AC', floorAlt: '#EFE3C8', floorDark: '#D8B77A', path: '#B83227', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#D8B77A', wallTop: '#2E6F65', wallFront: '#D8B77A', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F4C430' },
+    monkey: { void: '#1E1A18', floor: '#EFE3C8', floorAlt: '#E2D1AC', floorDark: '#D8B77A', path: '#E8B84B', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#8C2318', wallFront: '#8C2318', wallEdge: '#F4C430', accent: '#B83227', accent2: '#2E6F65' },
+    rooster: { void: '#1E1A18', floor: '#E8B84B', floorAlt: '#EFE3C8', floorDark: '#D8B77A', path: '#F4C430', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#8C2318', wallFront: '#8C2318', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F4C430' },
+    dog: { void: '#1E1A18', floor: '#E2D1AC', floorAlt: '#EFE3C8', floorDark: '#D8B77A', path: '#E8B84B', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#9E4B35', wallFront: '#9E4B35', wallEdge: '#F4C430', accent: '#B83227', accent2: '#2E6F65' },
+    pig: { void: '#1E1A18', floor: '#EFE3C8', floorAlt: '#F2A7B5', floorDark: '#D8B77A', path: '#B83227', grout: '#1E1A18', moss: '#2E6F65', mossLight: '#5EA69A', wallTop: '#2E6F65', wallFront: '#D8B77A', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F2A7B5' },
+    goat: { void: '#1E1A18', floor: '#EFE3C8', floorAlt: '#E2D1AC', floorDark: '#D8B77A', path: '#D99B26', grout: '#1E1A18', moss: '#1E4D45', mossLight: '#2E6F65', wallTop: '#1E4D45', wallFront: '#8C2318', wallEdge: '#F4C430', accent: '#B83227', accent2: '#F2A7B5' }
+  });
+
+  const ACTIVE_STAGE_LIMIT = 3;
+
+  function makeLinearFloors(arena) {
+    const floors = [
+      { name: 'Đường làng', x: 120, y: 440, w: 500, h: 520 },
+      { name: 'Hành lang A→B', x: 620, y: 580, w: 80, h: 240 },
+      { name: 'Sân chính', x: 700, y: 360, w: 880, h: 680 },
+      { name: 'Hốc Bao Lì Xì', x: 1110, y: 140, w: 260, h: 160 },
+      { name: 'Lối hốc phụ', x: 1150, y: 300, w: 180, h: 60 },
+      { name: 'Hành lang B→C', x: 1580, y: 580, w: 80, h: 240 },
+      { name: 'Sân giữa', x: 1660, y: 500, w: 600, h: 400 },
+      { name: 'Hành lang C→D', x: 2260, y: 580, w: 60, h: 240 },
+      { name: 'Điểm nghỉ', x: 2320, y: 460, w: 360, h: 480 },
+      { name: 'Cổng hội', x: 2680, y: 590, w: 60, h: 220 },
+      { name: 'Đấu trường Boss', x: arena.x, y: arena.y, w: arena.w, h: arena.h }
+    ];
+    if (arena.x > 2740) floors.push({ name: 'Đại lộ hội', x: 2740, y: 590, w: arena.x - 2740, h: 220 });
+    return floors;
+  }
+
+  function makeCourtyardFloors(arena) {
+    return [
+      { name: 'Cổng sân đình', x: 100, y: 900, w: 400, h: 350 },
+      { name: 'Lối vào sân', x: 500, y: 1000, w: 80, h: 160 },
+      { name: 'Sân đình', x: 580, y: 700, w: 920, h: 550 },
+      { name: 'Galerie', x: 700, y: 300, w: 800, h: 200 },
+      { name: 'Lối galerie', x: 1000, y: 500, w: 80, h: 200 },
+      { name: 'Hốc Bao Lì Xì', x: 1100, y: 120, w: 260, h: 180 },
+      { name: 'Lối hốc phụ', x: 1180, y: 300, w: 80, h: 400 },
+      { name: 'Hành lang sân→đông', x: 1500, y: 900, w: 80, h: 160 },
+      { name: 'Sân đông', x: 1580, y: 700, w: 720, h: 550 },
+      { name: 'Cổng đấu trường', x: 2300, y: 800, w: 100, h: 160 },
+      { name: 'Đấu trường Boss', x: arena.x, y: arena.y, w: arena.w, h: arena.h }
+    ];
+  }
+
+  function makeHillFloors(arena) {
+    return [
+      { name: 'Chân đồi', x: 1700, y: 1000, w: 500, h: 400 },
+      { name: 'Bậc đồi', x: 1850, y: 800, w: 200, h: 200 },
+      { name: 'Đường trúc', x: 1400, y: 500, w: 1100, h: 300 },
+      { name: 'Hành lang trúc trái', x: 500, y: 500, w: 900, h: 300 },
+      { name: 'Hành lang trúc phải', x: 2500, y: 500, w: 900, h: 300 },
+      { name: 'Vườn hạ trái', x: 500, y: 900, w: 500, h: 300 },
+      { name: 'Lối vườn trái', x: 700, y: 800, w: 80, h: 100 },
+      { name: 'Vườn hạ phải', x: 2900, y: 900, w: 500, h: 300 },
+      { name: 'Lối vườn phải', x: 3120, y: 800, w: 80, h: 100 },
+      { name: 'Hốc Bao Lì Xì', x: 800, y: 200, w: 260, h: 160 },
+      { name: 'Lối hốc phụ', x: 900, y: 360, w: 80, h: 140 },
+      { name: 'Cầu đá', x: 3400, y: 550, w: 100, h: 200 },
+      { name: 'Đấu trường Boss', x: arena.x, y: arena.y, w: arena.w, h: arena.h }
+    ];
+  }
+
+  function makeStageShell(meta) {
+    const arena = meta.arena;
+    const width = meta.width || Math.max(3800, arena.x + arena.w + 100);
+    const height = meta.height || 1400;
+    const floors = meta.floors || makeLinearFloors(arena);
+    const spawn = meta.spawn || { x: 260, y: 700 };
+    const gate = meta.gate || (meta.floors ? { x: arena.x - 40, y: arena.y + arena.h / 2 - 110, w: 20, h: 220 } : { x: arena.x - 40, y: 590, w: 20, h: 220 });
+    return {
+      ...meta,
+      width,
+      height,
+      spawn,
+      floors,
+      pillars: meta.pillars || [],
+      torches: meta.torches || [
+        { x: 420, y: 600 }, { x: 420, y: 800 }, { x: 900, y: 560 }, { x: 900, y: 840 },
+        { x: 1400, y: 560 }, { x: 1400, y: 840 }, { x: 1900, y: 580 }, { x: 1900, y: 820 },
+        { x: 2460, y: 540 }, { x: 2460, y: 860 }, { x: arena.x + 100, y: arena.y + 100 },
+        { x: arena.x + arena.w - 100, y: arena.y + 100 }, { x: arena.x + 100, y: arena.y + arena.h - 100 },
+        { x: arena.x + arena.w - 100, y: arena.y + arena.h - 100 }
       ],
-      pillars: [
-        { x: 1000, y: 500, r: 34 },
-        { x: 1000, y: 900, r: 34 },
-        { x: 1350, y: 500, r: 34 },
-        { x: 1350, y: 900, r: 34 },
-        { x: 2860, y: 380, r: 34 },
-        { x: 2860, y: 1020, r: 34 },
-        { x: 3580, y: 380, r: 34 },
-        { x: 3580, y: 1020, r: 34 }
-      ],
-      torches: [
-        { x: 420, y: 600 }, { x: 420, y: 800 },
-        { x: 900, y: 560 }, { x: 900, y: 840 },
-        { x: 1400, y: 560 }, { x: 1400, y: 840 },
-        { x: 1900, y: 580 }, { x: 1900, y: 820 },
-        { x: 2160, y: 580 }, { x: 2160, y: 820 },
-        { x: 2460, y: 540 }, { x: 2460, y: 860 },
-        { x: 2900, y: 420 }, { x: 2900, y: 980 },
-        { x: 3400, y: 420 }, { x: 3400, y: 980 }
-      ],
-      paths: [
-        { x: 120, y: 652, w: 3580, h: 96 },
+      paths: meta.paths || [
+        { x: 120, y: 652, w: Math.max(500, arena.x + arena.w - 120), h: 96 },
         { x: 1200, y: 140, w: 80, h: 512 }
       ],
-      enemies: [
-        { type: 'swordsman', x: 850, y: 700 },
-        { type: 'swordsman', x: 1250, y: 700 },
-        { type: 'lancer', x: 1900, y: 700 },
-        { type: 'mage', x: 2150, y: 700 }
-      ],
-      bonfire: { x: 2500, y: 700, r: 75 },
-      chest: { x: 1240, y: 220, r: 55 },
-      boss: { type: 'ironbone', triggerX: 2790, arena: { x: 2740, y: 260, w: 960, h: 880 }, gate: { x: 2700, y: 590, w: 20, h: 220 }, spawn: { x: 3300, y: 700 } }
-    },
-    {
-      id: 2,
-      name: 'Hầm Mộ Lửa Nguội',
-      width: 3600,
-      height: 1400,
-      spawn: { x: 300, y: 1100 },
-      floors: [
-        { name: 'Khu A — Cổng Hầm Mộ', x: 100, y: 900, w: 400, h: 350 },
-        { name: 'Hành lang A→B', x: 500, y: 1000, w: 80, h: 160 },
-        { name: 'Khu B — Sảnh Mộ Trung Tâm', x: 580, y: 700, w: 920, h: 550 },
-        { name: 'Hành lang B→Galerie', x: 1000, y: 500, w: 80, h: 200 },
-        { name: 'Galerie Trên', x: 700, y: 300, w: 800, h: 200 },
-        { name: 'Hành lang Galerie→Hốc', x: 1180, y: 300, w: 80, h: 400 },
-        { name: 'Hốc phụ — Rương Cổ', x: 1100, y: 120, w: 260, h: 180 },
-        { name: 'Hành lang B→D', x: 1500, y: 900, w: 80, h: 160 },
-        { name: 'Khu D — Hành Lang Dưới', x: 1580, y: 700, w: 720, h: 550 },
-        { name: 'Hành lang Galerie→D', x: 1500, y: 350, w: 80, h: 120 },
-        { name: 'Khu D — Galerie Trên', x: 1580, y: 300, w: 720, h: 400 },
-        { name: 'Hành lang D→E', x: 2300, y: 800, w: 100, h: 160 },
-        { name: 'Khu E — Đấu Trường Bóng Đêm', x: 2400, y: 300, w: 1100, h: 800 }
-      ],
-      pillars: [
-        { x: 800, y: 850, r: 34 }, { x: 800, y: 1150, r: 34 },
-        { x: 1350, y: 850, r: 34 }, { x: 1350, y: 1150, r: 34 },
-        { x: 1800, y: 450, r: 34 }, { x: 1800, y: 1050, r: 34 },
-        { x: 2150, y: 450, r: 34 }, { x: 2150, y: 1050, r: 34 },
-        { x: 2600, y: 400, r: 34 }, { x: 2600, y: 1000, r: 34 },
-        { x: 3300, y: 400, r: 34 }, { x: 3300, y: 1000, r: 34 }
-      ],
-      torches: [
-        { x: 250, y: 1000 }, { x: 250, y: 1200 },
-        { x: 700, y: 800 }, { x: 700, y: 1150 },
-        { x: 1400, y: 800 }, { x: 1400, y: 1150 },
-        { x: 850, y: 400 }, { x: 1350, y: 400 },
-        { x: 1700, y: 400 }, { x: 1700, y: 1100 },
-        { x: 2200, y: 400 }, { x: 2200, y: 1100 },
-        { x: 2600, y: 500 }, { x: 2600, y: 900 },
-        { x: 3300, y: 500 }, { x: 3300, y: 900 }
-      ],
-      paths: [
-        { x: 100, y: 1040, w: 480, h: 80 },
-        { x: 580, y: 1040, w: 920, h: 80 },
-        { x: 1500, y: 960, w: 80, h: 80 },
-        { x: 1580, y: 1040, w: 720, h: 80 },
-        { x: 2220, y: 700, w: 80, h: 420 },
-        { x: 2220, y: 840, w: 180, h: 80 },
-        { x: 2300, y: 840, w: 100, h: 80 },
-        { x: 2400, y: 840, w: 1100, h: 80 },
-        { x: 1000, y: 500, w: 80, h: 200 },
-        { x: 700, y: 380, w: 800, h: 80 },
-        { x: 1180, y: 300, w: 80, h: 400 },
-        { x: 1180, y: 120, w: 80, h: 180 },
-        { x: 1500, y: 380, w: 80, h: 80 },
-        { x: 1580, y: 380, w: 720, h: 80 }
-      ],
-      enemies: [
-        { type: 'swordsman', x: 800, y: 1000 },
-        { type: 'mage', x: 1250, y: 850 },
-        { type: 'lancer', x: 1000, y: 400 },
-        { type: 'lancer', x: 1750, y: 1000 },
-        { type: 'mage', x: 2050, y: 450 }
-      ],
-      bonfire: { x: 1000, y: 1000, r: 75 },
-      chest: { x: 1230, y: 210, r: 55 },
-      boss: { type: 'shadow', triggerX: 2450, arena: { x: 2400, y: 300, w: 1100, h: 800 }, gate: { x: 2360, y: 800, w: 20, h: 160 }, spawn: { x: 3200, y: 700 } },
-      palette: { void: '#070607', floor: '#1d1a20', floorAlt: '#252229', floorDark: '#161319', path: '#2d3b2d', grout: '#101014', moss: '#2d3b2d', mossLight: '#3e4c36', wallTop: '#101014', wallFront: '#2d3b2d', wallEdge: '#524857' }
-    },
-    {
-      id: 3,
-      name: 'Điện Thờ Tro Vương',
-      width: 4200,
-      height: 1500,
-      spawn: { x: 1950, y: 1250 },
-      floors: [
-        { name: 'Khu A — Chính Điện Nam', x: 1700, y: 1000, w: 500, h: 400 },
-        { name: 'Hành lang A→B', x: 1850, y: 800, w: 200, h: 200 },
-        { name: 'Khu B — Chính Điện Trung Tâm', x: 1400, y: 500, w: 1100, h: 300 },
-        { name: 'Cloister Trái', x: 500, y: 500, w: 900, h: 300 },
-        { name: 'Cloister Phải', x: 2500, y: 500, w: 900, h: 300 },
-        { name: 'Phòng Hạ Trái', x: 500, y: 900, w: 500, h: 300 },
-        { name: 'Hành lang Trái→Hạ', x: 700, y: 800, w: 80, h: 100 },
-        { name: 'Phòng Hạ Phải', x: 2900, y: 900, w: 500, h: 300 },
-        { name: 'Hành lang Phải→Hạ', x: 3120, y: 800, w: 80, h: 100 },
-        { name: 'Hốc phụ — Rương Cổ', x: 800, y: 200, w: 260, h: 160 },
-        { name: 'Hành lang Hốc→Cloister', x: 900, y: 360, w: 80, h: 140 },
-        { name: 'Hành lang Cloister→E', x: 3400, y: 550, w: 100, h: 200 },
-        { name: 'Khu E — Ngôi Điện Tận Thế', x: 3500, y: 300, w: 600, h: 800 }
-      ],
-      pillars: [
-        { x: 1600, y: 550, r: 34 }, { x: 2300, y: 550, r: 34 },
-        { x: 1600, y: 750, r: 34 }, { x: 2300, y: 750, r: 34 },
-        { x: 650, y: 1000, r: 34 }, { x: 900, y: 1000, r: 34 },
-        { x: 3050, y: 1000, r: 34 }, { x: 3300, y: 1000, r: 34 },
-        { x: 3650, y: 400, r: 34 }, { x: 3650, y: 1000, r: 34 },
-        { x: 4000, y: 400, r: 34 }, { x: 4000, y: 1000, r: 34 }
-      ],
-      torches: [
-        { x: 1800, y: 1100 }, { x: 2100, y: 1100 },
-        { x: 1500, y: 600 }, { x: 2400, y: 600 },
-        { x: 1500, y: 750 }, { x: 2400, y: 750 },
-        { x: 600, y: 600 }, { x: 1300, y: 600 },
-        { x: 2600, y: 600 }, { x: 3300, y: 600 },
-        { x: 600, y: 1000 }, { x: 900, y: 1000 },
-        { x: 3000, y: 1000 }, { x: 3300, y: 1000 },
-        { x: 3600, y: 400 }, { x: 3600, y: 1000 },
-        { x: 4000, y: 400 }, { x: 4000, y: 1000 }
-      ],
-      paths: [
-        { x: 1900, y: 500, w: 100, h: 900 },
-        { x: 500, y: 620, w: 2000, h: 80 },
-        { x: 2500, y: 620, w: 1000, h: 80 },
-        { x: 3500, y: 620, w: 600, h: 80 },
-        { x: 700, y: 500, w: 80, h: 700 },
-        { x: 3120, y: 500, w: 80, h: 700 },
-        { x: 900, y: 200, w: 80, h: 300 }
-      ],
-      enemies: [
-        { type: 'swordsman', x: 800, y: 650 },
-        { type: 'mage', x: 3000, y: 650 },
-        { type: 'lancer', x: 1950, y: 650 },
-        { type: 'mage', x: 750, y: 1050 },
-        { type: 'lancer', x: 3150, y: 1050 }
-      ],
-      bonfire: { x: 1950, y: 650, r: 75 },
-      chest: { x: 930, y: 280, r: 55 },
-      boss: { type: 'ashKing', triggerX: 3550, arena: { x: 3500, y: 300, w: 600, h: 800 }, gate: { x: 3440, y: 550, w: 20, h: 200 }, spawn: { x: 3850, y: 700 } },
-      palette: { void: '#070607', floor: '#2b2435', floorAlt: '#322c35', floorDark: '#1d1a20', path: '#3d3640', grout: '#17141a', moss: '#3e4c36', mossLight: '#524857', wallTop: '#161319', wallFront: '#322c35', wallEdge: '#b08748' }
-    }
+      enemies: meta.enemies || [],
+      bonfire: meta.bonfire || { x: 2500, y: 700, r: 75 },
+      chest: meta.chest || { x: 1240, y: 220, r: 55 },
+      boss: {
+        type: meta.bossType,
+        triggerX: meta.triggerX || arena.x + 50,
+        arena,
+        gate,
+        spawn: meta.bossSpawn || { x: arena.x + arena.w * 0.62, y: arena.y + arena.h / 2 }
+      },
+      palette: THEME_PALETTES[meta.theme] || THEME_PALETTES.tet,
+      available: meta.available !== false,
+      batch: meta.batch || 1
+    };
+  }
+
+  const STAGE_DATA = Object.freeze([
+    makeStageShell({
+      id: 1, animal: 'TÝ', animalName: 'Chuột', name: 'Đám Cưới Chuột', bossName: 'Thử Vương Bóng Tối', bossType: 'thuVuong', theme: 'rat',
+      width: 3800, height: 1400, spawn: { x: 260, y: 700 },
+      arena: { x: 2740, y: 260, w: 960, h: 820 }, triggerX: 2790, gate: { x: 2700, y: 590, w: 20, h: 220 },
+      bonfire: { x: 2500, y: 700, r: 75 }, chest: { x: 1240, y: 220, r: 55 },
+      pillars: [{ x: 1000, y: 500, r: 34 }, { x: 1000, y: 900, r: 34 }, { x: 1350, y: 500, r: 34 }, { x: 1350, y: 900, r: 34 }, { x: 2860, y: 380, r: 34 }, { x: 2860, y: 1020, r: 34 }, { x: 3580, y: 380, r: 34 }, { x: 3580, y: 1020, r: 34 }],
+      enemies: [{ type: 'chuotKen', x: 850, y: 700 }, { type: 'chuotKen', x: 1050, y: 760 }, { type: 'chuotDoc', x: 1250, y: 700 }, { type: 'chuotKen', x: 1900, y: 700 }, { type: 'chuotDoc', x: 2150, y: 700 }],
+      traps: [{ type: 'water', x: 780, y: 920, w: 220, h: 70 }]
+    }),
+    makeStageShell({
+      id: 2, animal: 'SỬU', animalName: 'Trâu', name: 'Sân Đình Chăn Trâu', bossName: 'Thiết Ngưu', bossType: 'thietNguu', theme: 'ox',
+      width: 3600, height: 1400, spawn: { x: 300, y: 1100 }, floors: makeCourtyardFloors({ x: 2400, y: 300, w: 1000, h: 820 }),
+      arena: { x: 2400, y: 300, w: 1000, h: 820 }, triggerX: 2450, gate: { x: 2360, y: 800, w: 20, h: 160 },
+      bonfire: { x: 1000, y: 1000, r: 75 }, chest: { x: 1230, y: 210, r: 55 },
+      pillars: [{ x: 800, y: 850, r: 34 }, { x: 800, y: 1150, r: 34 }, { x: 1350, y: 850, r: 34 }, { x: 1350, y: 1150, r: 34 }, { x: 2600, y: 400, r: 38 }, { x: 2600, y: 1000, r: 38 }, { x: 3300, y: 400, r: 38 }, { x: 3300, y: 1000, r: 38 }],
+      enemies: [{ type: 'nguBinh', x: 800, y: 1000 }, { type: 'linhPhao', x: 1250, y: 850 }, { type: 'nguBinh', x: 1000, y: 400 }, { type: 'linhPhao', x: 1750, y: 1000 }, { type: 'nguBinh', x: 2050, y: 450 }],
+      traps: [{ type: 'spikes', x: 900, y: 920, w: 100, h: 100, offset: 0 }, { type: 'spikes', x: 1200, y: 920, w: 100, h: 100, offset: 1.1 }, { type: 'spikes', x: 1700, y: 920, w: 100, h: 100, offset: 2.2 }]
+    }),
+    makeStageShell({
+      id: 3, animal: 'DẦN', animalName: 'Hổ', name: 'Đồi Trúc Hàng Trống', bossName: 'Bạch Hổ Khai Xuân', bossType: 'bachHo', theme: 'tiger',
+      width: 4600, height: 1500, spawn: { x: 1950, y: 1250 }, floors: makeHillFloors({ x: 3500, y: 300, w: 1020, h: 820 }),
+      arena: { x: 3500, y: 300, w: 1020, h: 820 }, triggerX: 3550, gate: { x: 3440, y: 550, w: 20, h: 200 },
+      bonfire: { x: 1950, y: 650, r: 75 }, chest: { x: 930, y: 280, r: 55 },
+      pillars: [{ x: 1600, y: 550, r: 34 }, { x: 2300, y: 550, r: 34 }, { x: 1600, y: 750, r: 34 }, { x: 2300, y: 750, r: 34 }, { x: 650, y: 1000, r: 34 }, { x: 900, y: 1000, r: 34 }, { x: 3050, y: 1000, r: 34 }, { x: 3300, y: 1000, r: 34 }, { x: 3650, y: 400, r: 34 }, { x: 3650, y: 1000, r: 34 }, { x: 4000, y: 400, r: 34 }, { x: 4000, y: 1000, r: 34 }],
+      enemies: [{ type: 'hoCon', x: 800, y: 650 }, { type: 'tieuSu', x: 3000, y: 650 }, { type: 'hoCon', x: 1950, y: 650 }, { type: 'tieuSu', x: 750, y: 1050 }, { type: 'hoCon', x: 3150, y: 1050 }],
+      traps: [{ type: 'stream', x: 1660, y: 820, w: 600, h: 70 }]
+    }),
+    ...[
+      [4, 'MÃO', 'Mèo', 'Phố Đèn Lồng Tàn', 'Mão Ảnh Hội An', 'maoAnh', 'cat', 980, 800],
+      [5, 'THÌN', 'Rồng', 'Cổng Mây Sấm', 'Hắc Long Vân Vũ', 'hacLong', 'dragon', 1060, 840],
+      [6, 'TỴ', 'Rắn', 'Đầm Sen Rêu Ngọc', 'Xà Mẫu Men Ngọc', 'xaMau', 'snake', 1020, 840],
+      [7, 'NGỌ', 'Ngựa', 'Đường Làng Pháo Đỏ', 'Xích Mã Lửa Hồng', 'xichMa', 'horse', 1080, 820],
+      [8, 'THÂN', 'Khỉ', 'Chùa Cổ Vách Đá', 'Hầu Vương Thiết Bổng', 'hauVuong', 'monkey', 1040, 840],
+      [9, 'DẬU', 'Gà', 'Sân Phơi Gà Đàn', 'Kim Kê Nhật Lạc', 'kimKe', 'rooster', 1020, 840],
+      [10, 'TUẤT', 'Chó', 'Cổng Thành Đá Ong', 'Lang Khuyển Hộ Thành', 'langKhuyen', 'dog', 1040, 840],
+      [11, 'HỢI', 'Lợn', 'Chợ Phiên Lợn Âm Dương', 'Hỏa Trư Phú Quý', 'hoaTru', 'pig', 1060, 840],
+      [12, 'MÙI', 'Dê', 'Điện Xuân Trống Đồng', 'Dương Vương Đinh Mùi 2027', 'duongVuong', 'goat', 1080, 860]
+    ].map(([id, animal, animalName, name, bossName, bossType, theme, w, h]) => makeStageShell({
+      id, animal, animalName, name, bossName, bossType, theme,
+      width: 3500 + w + 100, height: 1400,
+      arena: { x: 3500, y: 260, w, h }, triggerX: 3550,
+      bonfire: { x: 2500, y: 700, r: 75 }, chest: { x: 1240, y: 220, r: 55 },
+      enemies: [{ type: 'swordsman', x: 900, y: 700 }, { type: 'mage', x: 1900, y: 700 }],
+      available: false, batch: id <= 6 ? 2 : id <= 9 ? 3 : 4
+    }))
   ]);
 
   const PROP_LAYOUTS = Object.freeze({
     1: [
-      { type: 'barrel', x: 400, y: 500 }, { type: 'pot', x: 520, y: 880 },
-      { type: 'crate', x: 760, y: 420 }, { type: 'barrel', x: 1120, y: 960 },
-      { type: 'pot', x: 1730, y: 560 }, { type: 'crate', x: 2400, y: 520 }
+      { type: 'pot', x: 400, y: 500 }, { type: 'firecracker', x: 520, y: 880 },
+      { type: 'basket', x: 760, y: 420 }, { type: 'pot', x: 1120, y: 960 },
+      { type: 'firecracker', x: 1730, y: 560 }, { type: 'basket', x: 2400, y: 520 }
     ],
     2: [
-      { type: 'barrel', x: 350, y: 980 }, { type: 'pot', x: 650, y: 760 },
-      { type: 'crate', x: 1100, y: 760 }, { type: 'barrel', x: 1650, y: 780 },
-      { type: 'pot', x: 2200, y: 760 }, { type: 'crate', x: 1200, y: 400 }
+      { type: 'basket', x: 350, y: 980 }, { type: 'pot', x: 650, y: 760 },
+      { type: 'firecracker', x: 1100, y: 760 }, { type: 'basket', x: 1650, y: 780 },
+      { type: 'pot', x: 2200, y: 760 }, { type: 'firecracker', x: 1200, y: 400 }
     ],
     3: [
-      { type: 'barrel', x: 1750, y: 1050 }, { type: 'pot', x: 1550, y: 650 },
-      { type: 'crate', x: 600, y: 750 }, { type: 'barrel', x: 3200, y: 650 },
-      { type: 'pot', x: 800, y: 1100 }, { type: 'crate', x: 3200, y: 1100 }
+      { type: 'pot', x: 1750, y: 1050 }, { type: 'basket', x: 1550, y: 650 },
+      { type: 'firecracker', x: 600, y: 750 }, { type: 'pot', x: 3200, y: 650 },
+      { type: 'basket', x: 800, y: 1100 }, { type: 'firecracker', x: 3200, y: 1100 }
     ]
   });
 
-  const ENEMY_TYPES = Object.freeze({
-    swordsman: {
-      name: 'Xác Khô Kiếm Sĩ', hp: 70, speed: 125, reward: 45, radius: 16,
-      aggro: 330, attackRange: 68, telegraph: 0.55, damage: 22, recover: 0.75,
-      arc: 110 * Math.PI / 180, range: 62, color: '#6b645f', armor: '#4a3731'
-    },
-    lancer: {
-      name: 'Kỵ Sĩ Giáo Dài', hp: 115, speed: 135, reward: 80, radius: 18,
-      aggro: 360, attackRange: 150, telegraph: 0.62, damage: 30, recover: 0.85,
-      length: 145, width: 36, color: '#6b645f', armor: '#4a3731'
-    },
-    mage: {
-      name: 'Pháp Sư Tro Tàn', hp: 55, speed: 105, reward: 65, radius: 15,
-      aggro: 380, attackRange: 300, preferredMin: 220, preferredMax: 300,
-      telegraph: 0.85, damage: 20, recover: 0.90, projectileSpeed: 240,
-      color: '#6b645f', armor: '#4a3731'
-    }
+  const ENEMY_DEFS = Object.freeze({
+    swordsman: { name: 'Xác Khô Kiếm Sĩ', hp: 70, speed: 125, reward: 45, radius: 16, aggro: 330, attackRange: 68, telegraph: 0.55, damage: 22, recover: 0.75, arc: 110 * Math.PI / 180, range: 62, attackStyle: 'melee', color: '#6b645f', armor: '#4a3731' },
+    lancer: { name: 'Kỵ Sĩ Giáo Dài', hp: 115, speed: 135, reward: 80, radius: 18, aggro: 360, attackRange: 150, telegraph: 0.62, damage: 30, recover: 0.85, length: 145, width: 36, attackStyle: 'line', color: '#6b645f', armor: '#4a3731' },
+    mage: { name: 'Pháp Sư Tro Tàn', hp: 55, speed: 105, reward: 65, radius: 15, aggro: 380, attackRange: 300, preferredMin: 220, preferredMax: 300, telegraph: 0.85, damage: 20, recover: 0.90, projectileSpeed: 240, projectileKind: 'arrow', ranged: true, color: '#6b645f', armor: '#4a3731' },
+    chuotKen: { name: 'Chuột Kèn', hp: 45, speed: 155, reward: 35, radius: 13, aggro: 380, attackRange: 58, telegraph: 0.42, damage: 16, recover: 0.55, arc: 100 * Math.PI / 180, range: 55, attackStyle: 'melee', color: '#8C2318', armor: '#F4C430' },
+    chuotDoc: { name: 'Chuột Độc', hp: 65, speed: 120, reward: 50, radius: 15, aggro: 340, attackRange: 62, telegraph: 0.52, damage: 18, recover: 0.70, arc: 100 * Math.PI / 180, range: 58, attackStyle: 'melee', deathEffect: 'toxicPool', color: '#2E6F65', armor: '#5EA69A' },
+    nguBinh: { name: 'Ngưu Binh Khiên Gỗ', hp: 140, speed: 95, reward: 75, radius: 19, aggro: 330, attackRange: 72, telegraph: 0.65, damage: 26, recover: 0.85, arc: 110 * Math.PI / 180, range: 66, attackStyle: 'melee', shield: true, color: '#8C2318', armor: '#D8B77A' },
+    linhPhao: { name: 'Lính Pháo Nón Lá', hp: 60, speed: 90, reward: 60, radius: 15, aggro: 400, attackRange: 320, preferredMin: 220, preferredMax: 320, telegraph: 0.78, damage: 18, recover: 0.90, projectileSpeed: 220, projectileKind: 'fireball', ranged: true, color: '#D8B77A', armor: '#8C2318' },
+    hoCon: { name: 'Hổ Con Lao Bổ', hp: 85, speed: 150, reward: 65, radius: 17, aggro: 390, attackRange: 150, telegraph: 0.55, damage: 24, recover: 0.70, length: 150, width: 42, attackStyle: 'lunge', lungeDistance: 150, color: '#EFE3C8', armor: '#1E4D45' },
+    tieuSu: { name: 'Tiểu Sư Gió', hp: 55, speed: 100, reward: 55, radius: 15, aggro: 400, attackRange: 320, preferredMin: 210, preferredMax: 320, telegraph: 0.72, damage: 16, recover: 0.82, projectileSpeed: 210, projectileKind: 'leaf', projectileCount: 3, spread: 0.18, ranged: true, color: '#5EA69A', armor: '#F2A7B5' }
   });
+  const ENEMY_TYPES = ENEMY_DEFS;
 
-  const BOSS_DEFS = Object.freeze({
+  const BOSS_DEFS_BASE = Object.freeze({
     ironbone: {
       name: 'Vệ Binh Thiết Cốt', hp: 950, radius: 34, reward: 500, speed: 105,
-      color: '#2b2435', bronze: '#b08748', eye: '#ff5a26',
+      color: '#2E6F65', bronze: '#F4C430', eye: '#B83227',
       moves: [
         { id: 'sweep', type: 'arc', telegraph: 0.70, active: 0.18, recover: 0.85, damage: 32, arc: 165 * Math.PI / 180, range: 135 },
         { id: 'slam', type: 'line', telegraph: 0.82, active: 0.16, recover: 1.05, damage: 42, length: 185, width: 52 },
@@ -1290,7 +1346,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     },
     shadow: {
       name: 'Hiệp Sĩ Bóng Đêm', hp: 800, radius: 32, reward: 350, speed: 125,
-      color: '#1d1a20', bronze: '#6b645f', eye: '#9be3f5',
+      color: '#1E4D45', bronze: '#5EA69A', eye: '#F4C430',
       moves: [
         { id: 'nightArc', type: 'arc', telegraph: 0.55, active: 0.16, recover: 0.70, damage: 28, arc: 140 * Math.PI / 180, range: 120 },
         { id: 'pierce', type: 'line', telegraph: 0.65, active: 0.14, recover: 0.85, damage: 36, length: 170, width: 42 },
@@ -1301,7 +1357,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     },
     ashKing: {
       name: 'Tro Vương Cổ Đại', hp: 1200, radius: 38, reward: 700, speed: 115,
-      color: '#2b2435', bronze: '#b08748', eye: '#ff5a26',
+      color: '#2E6F65', bronze: '#F4C430', eye: '#B83227',
       moves: [
         { id: 'ashArc', type: 'arc', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 36, arc: 170 * Math.PI / 180, range: 150 },
         { id: 'kingSlam', type: 'line', telegraph: 0.88, active: 0.18, recover: 1.10, damage: 46, length: 200, width: 60 },
@@ -1313,9 +1369,70 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     }
   });
 
+
+  const TET_BOSS_DEFS = Object.freeze({
+    thuVuong: {
+      name: 'Thử Vương Bóng Tối', hp: 900, radius: 32, reward: 500, speed: 105,
+      color: '#2E6F65', bronze: '#F4C430', eye: '#B83227', weapon: 'fan',
+      moves: [
+        { id: 'burrow', type: 'burrow', telegraph: 0.90, active: 0.22, recover: 0.90, damage: 30, radius: 125 },
+        { id: 'toxicPots', type: 'pool', telegraph: 0.70, active: 0.20, recover: 0.85, damage: 18, count: 3, radius: 48, duration: 3, projectileKind: 'venom' },
+        { id: 'weddingVolley', type: 'volley', telegraph: 0.65, active: 0.18, recover: 0.80, damage: 18, count: 3, spread: 0.22, speed: 240, projectileKind: 'firecracker', phase: 2, summon: 'chuotKen', summonCount: 3 }
+      ]
+    },
+    thietNguu: {
+      name: 'Thiết Ngưu', hp: 1050, radius: 36, reward: 600, speed: 110,
+      color: '#8C2318', bronze: '#F4C430', eye: '#F4C430', weapon: 'axe', pillarStun: true,
+      moves: [
+        { id: 'courtyardCharge', type: 'lunge', telegraph: 0.72, active: 0.24, recover: 0.95, damage: 38, distance: 480, pillarStun: true },
+        { id: 'earthStomp', type: 'circle', telegraph: 0.82, active: 0.20, recover: 1.00, damage: 34, radius: 155 },
+        { id: 'windFlute', type: 'volley', telegraph: 0.68, active: 0.18, recover: 0.85, damage: 20, count: 4, spread: 0.35, speed: 180, projectileKind: 'wind', phase: 2 }
+      ]
+    },
+    bachHo: {
+      name: 'Bạch Hổ Khai Xuân', hp: 1100, radius: 34, reward: 700, speed: 120,
+      color: '#EFE3C8', bronze: '#F2A7B5', eye: '#B83227', weapon: 'claw',
+      moves: [
+        { id: 'pounceOne', type: 'lunge', telegraph: 0.55, active: 0.18, recover: 0.45, damage: 26, distance: 220 },
+        { id: 'pounceTwo', type: 'lunge', telegraph: 0.50, active: 0.18, recover: 0.45, damage: 28, distance: 240 },
+        { id: 'pounceThree', type: 'lunge', telegraph: 0.48, active: 0.18, recover: 0.45, damage: 30, distance: 260 },
+        { id: 'springRoar', type: 'circle', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 30, radius: 175, push: true },
+        { id: 'fairShadow', type: 'teleport', telegraph: 0.60, active: 0.16, recover: 0.75, damage: 32, range: 95, phase: 2 }
+      ]
+    }
+  });
+
+  function makeFutureBossDef(name, hp, radius, reward, color, eye, finalBoss = false) {
+    return {
+      name, hp, radius, reward, speed: 110, color, bronze: '#F4C430', eye, weapon: 'staff',
+      phaseThresholds: finalBoss ? [0.65, 0.35] : [0.5],
+      moves: [
+        { id: 'festivalArc', type: 'arc', telegraph: 0.70, active: 0.18, recover: 0.85, damage: 30, arc: 150 * Math.PI / 180, range: 135 },
+        { id: 'festivalVolley', type: 'volley', telegraph: 0.65, active: 0.18, recover: 0.80, damage: 18, count: 4, spread: 0.25, speed: 220, projectileKind: 'lantern', phase: 2 },
+        { id: 'festivalRain', type: 'rain', telegraph: 0.80, active: 0.20, recover: 1.00, damage: 26, count: 5, radius: 52, phase: finalBoss ? 3 : 2 },
+        { id: 'festivalSlam', type: 'circle', telegraph: 0.90, active: 0.20, recover: 1.05, damage: 38, radius: 170, phase: finalBoss ? 3 : 2 }
+      ]
+    };
+  }
+
+  const FUTURE_BOSS_DEFS = Object.freeze({
+    maoAnh: makeFutureBossDef('Mão Ảnh Hội An', 1000, 30, 550, '#E8B84B', '#B83227'),
+    hacLong: makeFutureBossDef('Hắc Long Vân Vũ', 1250, 38, 650, '#1E4D45', '#5EA69A'),
+    xaMau: makeFutureBossDef('Xà Mẫu Men Ngọc', 1180, 34, 620, '#5EA69A', '#F2A7B5'),
+    xichMa: makeFutureBossDef('Xích Mã Lửa Hồng', 1280, 36, 680, '#B83227', '#F4C430'),
+    hauVuong: makeFutureBossDef('Hầu Vương Thiết Bổng', 1320, 34, 700, '#8C2318', '#F4C430'),
+    kimKe: makeFutureBossDef('Kim Kê Nhật Lạc', 1300, 34, 720, '#F4C430', '#B83227'),
+    langKhuyen: makeFutureBossDef('Lang Khuyển Hộ Thành', 1400, 36, 760, '#9E4B35', '#F4C430'),
+    hoaTru: makeFutureBossDef('Hỏa Trư Phú Quý', 1500, 40, 800, '#B83227', '#F4C430'),
+    duongVuong: makeFutureBossDef('Dương Vương Đinh Mùi 2027', 1800, 40, 1200, '#D99B26', '#B83227', true)
+  });
+  const BOSS_DEFS = Object.freeze({ ...BOSS_DEFS_BASE, ...TET_BOSS_DEFS, ...FUTURE_BOSS_DEFS });
+
   const UI_TEXT = Object.freeze({
     portrait: 'Xoay ngang điện thoại để tiếp tục hành trình',
-    stage: 'Màn 1 — Thành Trì Tro Tàn'
+    stage: 'Màn 1 • Đám Cưới Chuột',
+    title: 'TRẨY HỘI',
+    subtitle: '12 Con Giáp • Tết 2027'
   });
 
   const UI_STATES = Object.freeze({
@@ -1327,15 +1444,29 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     PLAYING: 'PLAYING',
     PAUSED: 'PAUSED',
     BONFIRE_MENU: 'BONFIRE_MENU',
+    BLESSING_MENU: 'BLESSING_MENU',
     DEAD: 'DEAD',
     BOSS_VICTORY: 'BOSS_VICTORY',
     GAME_COMPLETE: 'GAME_COMPLETE'
   });
 
-  const STAGE_CARDS = Object.freeze([
-    { id: 1, name: 'Thành Trì Tro Tàn', boss: 'Vệ Binh Thiết Cốt' },
-    { id: 2, name: 'Hầm Mộ Lửa Nguội', boss: 'Hiệp Sĩ Bóng Đêm' },
-    { id: 3, name: 'Điện Thờ Tro Vương', boss: 'Tro Vương Cổ Đại' }
+  const STAGE_CARDS = Object.freeze(STAGE_DATA.map((stage) => ({ id: stage.id, name: stage.name, boss: stage.bossName, animal: stage.animal, animalName: stage.animalName })));
+
+  const BLESSINGS = Object.freeze({
+    vitality: { name: 'Bình An', description: '+25 HP tối đa và hồi đầy máu', color: '#B83227' },
+    endurance: { name: 'Dẻo Dai', description: '+25% tốc độ hồi Stamina và giảm 15% tốn Stamina khi lăn', color: '#F4C430' },
+    strength: { name: 'Khai Xuân', description: '+20% sát thương chém và +15% tầm quét kiếm', color: '#2E6F65' }
+  });
+
+  const TET_WISHES = Object.freeze([
+    'Năm Đinh Mùi 2027: Tiền vào như nước sông Đà, tiền ra nhỏ giọt như cà phê phin!',
+    'Chúc bạn năm mới tâm an, thân khỏe, làm đâu thắng đó, cười nhiều hơn lo!',
+    'Cầu chúc một năm rực rỡ như pháo hoa, việc gì cũng hanh thông, quý nhân luôn kề cạnh!',
+    'Tết 2027 chúc bạn hết stress, hết deadline dí, code một phát chạy luôn — không còn con bug nào!',
+    'Chúc gia đình bình an, vạn sự như ý, đi đâu cũng gặp toàn người dễ thương!',
+    'Năm mới tuổi Dê, chúc bạn vững vàng như núi, nhẹ nhàng như mây, tài lộc đầy túi!',
+    'Một năm thật nhiều niềm vui nhỏ, giấc ngủ thật sâu và những chuyến đi thật đã!',
+    'Khai xuân đại cát — chúc bạn công việc thăng tiến, ví lúc nào cũng rủng rỉnh mở lì xì!'
   ]);
 
   const SAVE_KEY = 'ashen_citadel_save_v2';
@@ -1358,8 +1489,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   });
 
   let settings = { ...DEFAULT_SETTINGS };
-  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, openedChests: {}, estusBonus: 0, bestTimes: {}, deaths: {} } };
+  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, openedChests: {}, pendingBlessingStage: null, blessings: { vitality: 0, endurance: 0, strength: 0 }, estusBonus: 0, bestTimes: {}, deaths: {}, deflectCount: 0, rollCount: 0, stagesCleared: 0 } };
   let hasValidSave = false;
+  let pendingChestStage = null;
   let uiState = UI_STATES.BOOT;
   let settingsReturnState = UI_STATES.LOBBY;
   let controlsReturnState = UI_STATES.LOBBY;
@@ -1515,6 +1647,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     [UI_STATES.SETTINGS]: document.getElementById('screen-settings'),
     [UI_STATES.PAUSED]: document.getElementById('screen-pause'),
     [UI_STATES.BONFIRE_MENU]: document.getElementById('screen-bonfire'),
+    [UI_STATES.BLESSING_MENU]: document.getElementById('screen-blessing'),
     [UI_STATES.BOSS_VICTORY]: document.getElementById('screen-victory'),
     [UI_STATES.GAME_COMPLETE]: document.getElementById('screen-complete'),
     [UI_STATES.DEAD]: document.getElementById('screen-dead')
@@ -1533,6 +1666,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   const deadButtonsElement = document.getElementById('dead-buttons');
   const bossHudElement = document.getElementById('boss-hud');
   const bossNameElement = document.getElementById('boss-name');
+  const bossPhaseElement = document.getElementById('boss-phase');
+  const stageBannerElement = document.getElementById('stage-banner');
+  const stageSubtitleElement = document.getElementById('stage-subtitle');
   const bossHpFillElement = document.getElementById('boss-hp-fill');
   const bossHpDelayedElement = document.getElementById('boss-hp-delayed');
   const bossStatsElement = document.getElementById('boss-stats');
@@ -1596,13 +1732,36 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   let deathSlowTimer = 0;
   let deathButtonTimer = 0;
   let bossVictoryTimer = 0;
+  let stageBannerTimer = 0;
+  let tetWishIndex = 0;
+  let tetWishRevealed = false;
 
   function getUpgradeLevel(stat) {
     return saveData.progress.upgrades && Number.isFinite(Number(saveData.progress.upgrades[stat])) ? Number(saveData.progress.upgrades[stat]) : 0;
   }
 
+  function getBlessingLevel(id) {
+    return saveData.progress.blessings && Number.isFinite(Number(saveData.progress.blessings[id])) ? Math.max(0, Number(saveData.progress.blessings[id])) : 0;
+  }
+
+  function getStaminaRegen() {
+    return CONFIG.staminaRegen * (1 + getBlessingLevel('endurance') * 0.25);
+  }
+
+  function getRollStaminaCost() {
+    return CONFIG.rollStamina * Math.max(0.4, 1 - getBlessingLevel('endurance') * 0.15);
+  }
+
+  function getDamageMultiplier() {
+    return 1 + getBlessingLevel('strength') * 0.20;
+  }
+
+  function getAttackRange(attack) {
+    return attack.range * (1 + getBlessingLevel('strength') * 0.15);
+  }
+
   function getMaxHp() {
-    return CONFIG.maxHp + getUpgradeLevel('vit') * 25;
+    return CONFIG.maxHp + getUpgradeLevel('vit') * 25 + getBlessingLevel('vitality') * 25;
   }
 
   function getMaxStamina() {
@@ -1675,7 +1834,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   const PIXEL_PALETTE = Object.freeze({
-    K: '#120e14', A: '#989fa8', L: '#d6dce3', D: '#484d56',
+    K: '#1E1A18', A: '#989fa8', L: '#d6dce3', D: '#484d56',
     R: '#8a2228', E: '#ff5a26', S: '#b08748',
     W: '#fff1b8', O: '#ff9933', Y: '#f2c14e',
     P: '#6b4c7a', p: '#3e2947', B: '#2d3b2d', C: '#9be3f5', F: '#6b645f', f: '#4a3731'
@@ -1689,6 +1848,98 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   const PILLAR_MATRIX = [".KKKKKKKKKKKKKK.", ".KAAAAAAAAAAAAK.", ".KALLLLLLLLLAAK.", ".KALLLLLLLLLAAK.", ".KAAAAAAAAAAAAK.", ".KKKKKKKKKKKKKK.", ".KKFFFFFFFFFFKK.", "..KFffDffffFFK..", "..KFfffDfffBFK..", "..KFfffDfffFFK..", "..KFffffDffFFK..", "..KFffffDffFFK..", "..KFfffffDfFFK..", "..KFffffDffFFK..", "..KFffffDffFFK..", "..KFBFFDFFFFFK..", ".KKKKBKKKKKKKKK.", ".KDBBBBBBBBBDDK.", ".KDDDDDDDDDDDDK.", ".KDDDDDDDDDDDDK."];
   const PROP_MATRICES = {"barrel": ["............", ".KKKKKKKKKK.", ".KffffffffK.", ".KfSSSSSSfK.", ".KfSSSSSSfK.", ".KDDDDDDDDK.", ".KDDDDDDDDK.", ".KfSSSSSSfK.", ".KfSSSSSSfK.", ".KfSSSSSSfK.", ".KDDDDDDDDK.", ".KDDDDDDDDK.", ".KffffffffK.", ".KKKKKKKKKK."], "pot": ["............", ".KKKKKKKKKK.", ".KDDDDDDDDK.", ".KDDDDDDDDK.", ".KKKKKKKKKK.", "..KFSSSSFK..", "..KFSRSSFK..", "..KFSSSSFK..", "..KFSSSSFK..", "..KFSSSRFK..", "..KFSSSSFK..", "..KFFFFFFK..", "..KFFFFFFK..", "..KKKKKKKK.."], "crate": ["............", "KKKKKKKKKKKK", "KffffffffffK", "KfDSSSSSSDfK", "KfSDSSSSDSfK", "KfSSDSSDSSfK", "KfSSSDDSSSfK", "KfSSSDDSSSfK", "KfSSSDDSSSfK", "KfSSDSSDSSfK", "KfSDSSSSDSfK", "KfDSSSSSSDfK", "KffffffffffK", "KKKKKKKKKKKK"], "chest": ["............", "............", ".KKKKKKKKKK.", "KKSSSSSSSSKK", "KKSSSSSSSSKK", "KKSSSSSSSSKK", "KKKKKKKKKKKK", "KffffYYffffK", "KffffYYffffK", "KffffYYffffK", "KffffffffffK", "KffffffffffK", "KKKKKKKKKKKK", "............"]};
   const WEAPON_MATRIX = ["..............", "KKKKKWWWWWWWW.", "KSSSLLLLLLLLLW", "KSSSK.........", "KKKKK........."];
+
+  function makeCreatureMatrix(width, height, options = {}) {
+    const grid = Array.from({ length: height }, () => Array(width).fill('.'));
+    const plot = (x, y, color) => {
+      x = Math.round(x);
+      y = Math.round(y);
+      if (x >= 0 && y >= 0 && x < width && y < height) grid[y][x] = color;
+    };
+    const ellipse = (cx, cy, rx, ry, color, outline = 'K') => {
+      for (let y = Math.floor(cy - ry - 1); y <= Math.ceil(cy + ry + 1); y += 1) {
+        for (let x = Math.floor(cx - rx - 1); x <= Math.ceil(cx + rx + 1); x += 1) {
+          const d = ((x - cx) / Math.max(1, rx)) ** 2 + ((y - cy) / Math.max(1, ry)) ** 2;
+          if (d <= 1) plot(x, y, outline);
+          if (d <= 0.68) plot(x, y, color);
+        }
+      }
+    };
+    const rect = (x, y, w, h, color, outline = 'K') => {
+      for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) plot(xx, yy, xx === x || yy === y || xx === x + w - 1 || yy === y + h - 1 ? outline : color);
+    };
+    const line = (x1, y1, x2, y2, color) => {
+      const steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1), 1);
+      for (let i = 0; i <= steps; i += 1) plot(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps, color);
+    };
+    const body = options.body || 'F';
+    const accent = options.accent || 'S';
+    const eye = options.eye || 'E';
+    const style = options.style || 'beast';
+    const frame = options.frame || 0;
+    ellipse(width * 0.48, height * 0.58, width * 0.28, height * 0.25, body);
+    ellipse(width * 0.67, height * 0.30, width * 0.18, height * 0.16, body);
+    plot(width * 0.72, height * 0.27, eye);
+    plot(width * 0.77, height * 0.27, eye);
+    if (style === 'rat') {
+      ellipse(width * 0.57, height * 0.15, width * 0.10, height * 0.09, accent);
+      ellipse(width * 0.78, height * 0.15, width * 0.10, height * 0.09, accent);
+      line(width * 0.25, height * 0.62, width * 0.05, height * 0.48 + frame * 2, accent);
+    } else if (style === 'ox') {
+      line(width * 0.55, height * 0.17, width * 0.42, height * 0.03, accent);
+      line(width * 0.76, height * 0.17, width * 0.90, height * 0.03, accent);
+      rect(width * 0.25, height * 0.72, width * 0.13, height * 0.25 + frame, body);
+      rect(width * 0.65, height * 0.72, width * 0.13, height * 0.25 - frame, body);
+    } else if (style === 'tiger') {
+      for (let i = 0; i < 4; i += 1) line(width * (0.30 + i * 0.10), height * 0.38, width * (0.34 + i * 0.10), height * 0.62, accent);
+      line(width * 0.23, height * 0.58, width * 0.04, height * 0.35 + frame * 3, accent);
+      rect(width * 0.30, height * 0.76, width * 0.12, height * 0.20 + frame, body);
+      rect(width * 0.62, height * 0.76, width * 0.12, height * 0.20 - frame, body);
+    } else if (style === 'bird') {
+      line(width * 0.35, height * 0.45, width * 0.05, height * 0.25 + frame * 2, accent);
+      line(width * 0.62, height * 0.45, width * 0.94, height * 0.25 - frame * 2, accent);
+      line(width * 0.76, height * 0.30, width * 0.96, height * 0.34, 'Y');
+    } else {
+      rect(width * 0.30, height * 0.76, width * 0.12, height * 0.20 + frame, body);
+      rect(width * 0.62, height * 0.76, width * 0.12, height * 0.20 - frame, body);
+    }
+    return grid.map((row) => row.join(''));
+  }
+
+  const TET_ENEMY_MATRICES = {
+    chuotKen: makeCreatureMatrix(18, 18, { body: 'F', accent: 'S', eye: 'E', style: 'rat' }),
+    chuotDoc: makeCreatureMatrix(18, 18, { body: 'B', accent: 'C', eye: 'E', style: 'rat' }),
+    nguBinh: makeCreatureMatrix(20, 20, { body: 'R', accent: 'Y', eye: 'W', style: 'ox' }),
+    linhPhao: makeCreatureMatrix(18, 20, { body: 'Y', accent: 'R', eye: 'K', style: 'bird' }),
+    hoCon: makeCreatureMatrix(20, 18, { body: 'L', accent: 'K', eye: 'R', style: 'tiger' }),
+    tieuSu: makeCreatureMatrix(18, 20, { body: 'C', accent: 'P', eye: 'W', style: 'beast' })
+  };
+  Object.assign(ENEMY_MATRICES, TET_ENEMY_MATRICES);
+
+  const TET_BOSS_PALETTES = {
+    thuVuong: { A: '#2E6F65', D: '#1E4D45', B: '#5EA69A', S: '#F4C430', E: '#B83227', K: '#1E1A18' },
+    thietNguu: { R: '#8C2318', D: '#1E1A18', S: '#F4C430', Y: '#F4C430', E: '#FFF1B8', K: '#1E1A18' },
+    bachHo: { L: '#EFE3C8', A: '#D7E7E2', K: '#1E1A18', E: '#B83227', P: '#F2A7B5', S: '#F2A7B5' }
+  };
+  const TET_BOSS_MATRICES = {};
+  for (const [type, def] of Object.entries(BOSS_DEFS)) {
+    if (BOSS_MATRICES[type]) continue;
+    const style = type === 'thuVuong' ? 'rat' : type === 'thietNguu' ? 'ox' : type === 'bachHo' ? 'tiger' : ['kimKe', 'maoAnh'].includes(type) ? 'bird' : 'beast';
+    const body = type === 'thuVuong' ? 'D' : type === 'thietNguu' ? 'R' : type === 'bachHo' ? 'L' : 'A';
+    const accent = type === 'bachHo' ? 'K' : type === 'thuVuong' ? 'B' : 'S';
+    const eye = type === 'thuVuong' || type === 'bachHo' ? 'E' : 'Y';
+    const width = Math.max(36, Math.round(def.radius * 1.15));
+    const height = Math.max(40, Math.round(def.radius * 1.25));
+    TET_BOSS_MATRICES[type] = [0, 1].map((frame) => makeCreatureMatrix(width, height, { body, accent, eye, style, frame }));
+  }
+
+
+  Object.assign(PROP_MATRICES, {
+    lixi: ["..............", "....KKKKKK....", "...KRRRRRRK...", "..KRRYYYYRRK..", "..KRYYYYYYRK..", "..KRRYYYYRRK..", "..KRRRRRRRRK..", "..KRRRRRRRRK..", "..KRRYYYYRRK..", "..KRYYYYYYRK..", "..KRRYYYYRRK..", "...KRRRRRRK...", "....KKKKKK....", ".............."],
+    firecracker: ["............", ".....KK.....", "....KRRK....", "...KKYYKK...", "..KRRRRRRK..", "..KRYYYYRK..", "..KRRRRRRK..", "..KRYYYYRK..", "..KRRRRRRK..", "...KRRRRK...", "....KRRK....", ".....KK.....", "............", "............"],
+    basket: ["............", "KKKKKKKKKKKK", "KYYYYYYYYYYK", "KYKKKKKKKKYK", "KYKKFFFFKKYK", "KYKKFFFFKKYK", "KYKKFFFFKKYK", "KYKKFFFFKKYK", "KYYYYYYYYYYK", "KKKKKKKKKKKK", "............", "............"],
+    waterJar: ["............", "....KKKK....", "...KCCCCK...", "..KCCCCCCK..", "..KCCCCCCK..", "..KCCCCCCK..", "..KCCCCCCK..", "...KCCCCK...", "....KKKK....", "............", "............", "............"]
+  });
 
   let pixelSpriteLibrary = null;
 
@@ -1729,11 +1980,20 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function buildPixelSpriteLibrary() {
-    const library = { playerIdle: [], playerRun: [], enemies: {}, bosses: {}, bonfire: [], torches: [], props: {} };
+    const library = { playerIdle: [], playerRun: [], enemies: {}, bosses: {}, bossFrames: {}, bonfire: [], torches: [], props: {} };
     for (const matrix of PLAYER_IDLE_MATRICES) library.playerIdle.push(registerPixelSprite(createPixelSprite(matrix)));
     for (const matrix of PLAYER_RUN_MATRICES) library.playerRun.push(registerPixelSprite(createPixelSprite(matrix)));
     for (const [type, matrix] of Object.entries(ENEMY_MATRICES)) library.enemies[type] = registerPixelSprite(createPixelSprite(matrix));
-    for (const [type, matrix] of Object.entries(BOSS_MATRICES)) library.bosses[type] = registerPixelSprite(createPixelSprite(matrix));
+    for (const [type, matrix] of Object.entries(BOSS_MATRICES)) {
+      library.bosses[type] = registerPixelSprite(createPixelSprite(matrix));
+      const alternate = matrix.map((row, index) => index % 6 === 0 ? row.slice(1) + row.charAt(0) : row);
+      library.bossFrames[type] = [library.bosses[type], registerPixelSprite(createPixelSprite(alternate))];
+    }
+    for (const [type, frames] of Object.entries(TET_BOSS_MATRICES)) {
+      const palette = { ...PIXEL_PALETTE, ...(TET_BOSS_PALETTES[type] || {}) };
+      library.bossFrames[type] = frames.map((matrix) => registerPixelSprite(createPixelSprite(matrix, palette)));
+      library.bosses[type] = library.bossFrames[type][0];
+    }
     for (const matrix of BONFIRE_MATRICES) library.bonfire.push(registerPixelSprite(createPixelSprite(matrix)));
     for (const matrix of TORCH_MATRICES) library.torches.push(registerPixelSprite(createPixelSprite(matrix)));
     library.pillar = registerPixelSprite(createPixelSprite(PILLAR_MATRIX));
@@ -1753,9 +2013,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     const width = Math.round(sprite.width * scale);
     const height = Math.round(sprite.height * scale);
     ctx.save();
-    ctx.translate(Math.round(x), Math.round(y));
-    ctx.rotate(angle);
-    ctx.scale(options.flipX || 1, 1);
+    ctx.translate(Math.round(x + (options.offsetX || 0)), Math.round(y + (options.offsetY || 0)));
+    ctx.rotate(angle + (options.tilt || 0));
+    ctx.scale((options.flipX || 1) * (options.scaleX || 1), options.scaleY || 1);
     ctx.globalAlpha = options.alpha === undefined ? 1 : options.alpha;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(options.flash ? sprite.flash : sprite, Math.round(-width / 2), Math.round(-height / 2), width, height);
@@ -1793,6 +2053,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     created.bossArena = stage.boss.arena;
     created.bossSpawn = stage.boss.spawn;
     created.mistGate = { ...stage.boss.gate, closed: false };
+    created.hazards = [];
+    created.traps = (stage.traps || []).map((trap) => ({ ...trap }));
     return created;
   }
 
@@ -1904,9 +2166,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       if (stage.id === 1) {
         for (let x = path.x + 12; x < path.x + path.w - 12; x += 56) {
           if (hash2(x, path.y) < 0.42) continue;
-          c.fillStyle = 'rgba(138, 34, 40, 0.42)';
+          c.fillStyle = 'rgba(184, 50, 39, 0.48)';
           c.fillRect(x, path.y + 12, 38, path.h - 24);
-          c.fillStyle = 'rgba(84, 20, 25, 0.55)';
+          c.fillStyle = 'rgba(140, 35, 24, 0.55)';
           c.fillRect(x + 5, path.y + 18, 4, path.h - 36);
           c.fillRect(x + 29, path.y + 12, 3, 10);
         }
@@ -1970,7 +2232,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       c.fillStyle = palette.wallFront;
       c.fillRect(wall.x, wall.y + wall.h - 4, wall.w, 24);
       c.fillStyle = palette.wallEdge;
-      c.fillRect(wall.x, wall.y + wall.h - 4, wall.w, 2);
+      c.fillRect(wall.x, wall.y + wall.h - 4, wall.w, 3);
       c.strokeStyle = palette.grout;
       c.lineWidth = 1;
       for (let y = wall.y + wall.h + 5; y < wall.y + wall.h + 20; y += 8) {
@@ -2070,6 +2332,17 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     return true;
   }
 
+  function sweptCircleHit(startX, startY, endX, endY, obstacle, radius) {
+    const vx = endX - startX;
+    const vy = endY - startY;
+    const lengthSq = vx * vx + vy * vy;
+    const t = lengthSq > 0 ? clamp(((obstacle.x - startX) * vx + (obstacle.y - startY) * vy) / lengthSq, 0, 1) : 0;
+    const x = startX + vx * t;
+    const y = startY + vy * t;
+    if (Math.hypot(obstacle.x - x, obstacle.y - y) >= radius + obstacle.r + 8) return null;
+    return { pillar: obstacle, x, y };
+  }
+
   function collideWorld(body, stage) {
     const grid = CONFIG.grid;
     for (let iteration = 0; iteration < 3; iteration += 1) {
@@ -2134,13 +2407,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     for (let i = 0; i < count; i += 1) {
       particles.push({
         space: 'screen',
-        kind: 'ash',
+        kind: 'petal',
         x: Math.random() * viewW,
         y: Math.random() * viewH,
-        vx: -8 - Math.random() * 14,
-        vy: 7 + Math.random() * 13,
-        size: 0.7 + Math.random() * 1.5,
-        alpha: 0.12 + Math.random() * 0.28,
+        vx: -12 - Math.random() * 18,
+        vy: 9 + Math.random() * 15,
+        size: 2 + Math.random() * 2,
+        alpha: 0.28 + Math.random() * 0.35,
+        color: i % 2 ? '#F4C430' : '#F2A7B5',
         life: Infinity,
         maxLife: Infinity
       });
@@ -2159,7 +2433,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         life: 0.28 + Math.random() * 0.22,
         size: 1.5 + Math.random() * 2.5,
         alpha: 0.42,
-        color: '#6b645f'
+        color: '#D8B77A'
       });
     }
   }
@@ -2237,13 +2511,22 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       lungeHit: false,
       lungeDirX: -1,
       lungeDirY: 0,
-      dustTimer: 0
+      dustTimer: 0,
+      velocityX: 0,
+      velocityY: 0,
+      aimAngle: Math.PI,
+      targetX: player.x,
+      targetY: player.y,
+      teleportTarget: null,
+      rainTargets: null,
+      attackDelay: 0,
+      pendingStrike: false
     };
     world.bossActive = true;
     world.mistGate.closed = true;
     collideWorld(player, world);
     world.targets = [...world.enemies, world.boss];
-    showToast('CỔNG SƯƠNG ĐÃ ĐÓNG • BOSS XUẤT HIỆN');
+    showToast('CỔNG HỘI ĐÃ ĐÓNG • BOSS XUẤT HIỆN');
     AudioEngine.play('boss');
     AudioEngine.haptic(30);
     addScreenShake(12);
@@ -2254,6 +2537,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     world.bossActive = false;
     world.mistGate.closed = false;
     world.targets = world.enemies;
+    if (world.hazards) world.hazards.length = 0;
     bossVictoryTimer = 0;
   }
 
@@ -2266,32 +2550,69 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function chooseBossMove(boss, distance) {
     const moves = boss.def.moves.filter((move) => !move.phase || move.phase <= boss.phase);
     let move;
-    if (distance > 240) move = moves.find((item) => item.type === 'lunge') || moves[boss.moveCursor % moves.length];
+    if (distance > 240) move = moves.find((item) => item.type === 'lunge' || item.type === 'burrow') || moves[boss.moveCursor % moves.length];
     else move = moves[boss.moveCursor % moves.length];
     boss.moveCursor = (boss.moveCursor + 1) % moves.length;
     boss.currentMove = move;
     boss.state = 'WINDUP';
     boss.stateTime = 0;
+    boss.aimAngle = Math.atan2(player.y - boss.y, player.x - boss.x);
+    boss.facing = boss.aimAngle;
+    boss.targetX = player.x;
+    boss.targetY = player.y;
+    boss.attackDelay = 0;
+    boss.pendingStrike = false;
+    boss.teleportTarget = move.type === 'teleport' || move.type === 'burrow' ? getBossTeleportDestination(boss) : null;
+    boss.rainTargets = move.type === 'rain' ? Array.from({ length: move.count || 5 }, () => {
+      const arena = world.bossArena;
+      return {
+        x: arena.x + 70 + Math.random() * Math.max(1, arena.w - 140),
+        y: arena.y + 70 + Math.random() * Math.max(1, arena.h - 140)
+      };
+    }) : null;
+    AudioEngine.play('click');
   }
 
   function getBossTeleportDestination(boss) {
     const arena = world.bossArena || { x: 0, y: 0, w: world.width, h: world.height };
-    const angle = Math.atan2(player.y - boss.y, player.x - boss.x);
+    const targetX = Number.isFinite(boss.targetX) ? boss.targetX : player.x;
+    const targetY = Number.isFinite(boss.targetY) ? boss.targetY : player.y;
+    const angle = Number.isFinite(boss.aimAngle) ? boss.aimAngle : Math.atan2(targetY - boss.y, targetX - boss.x);
+    const distance = boss.currentMove?.type === 'burrow' ? 0 : 110;
     return {
-      x: clamp(player.x - Math.cos(angle) * 110, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
-      y: clamp(player.y - Math.sin(angle) * 110, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20),
+      x: clamp(targetX - Math.cos(angle) * distance, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
+      y: clamp(targetY - Math.sin(angle) * distance, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20),
       angle
     };
+  }
+
+  function summonBossMinions(boss, move) {
+    const alive = world.enemies.filter((enemy) => !enemy.dead).length;
+    const count = Math.min(move.summonCount || move.count || 2, Math.max(0, 8 - alive));
+    for (let i = 0; i < count; i += 1) {
+      const angle = boss.facing + (i === 0 ? -1 : 1) * Math.PI / 2;
+      const enemy = createEnemy(move.summon || 'swordsman', boss.x + Math.cos(angle) * 70, boss.y + Math.sin(angle) * 70);
+      enemy.state = 'CHASE';
+      collideWorld(enemy, world);
+      world.enemies.push(enemy);
+      spawnSparks(enemy.x, enemy.y, boss.def.eye, 10);
+    }
+    if (count > 0) {
+      world.targets = [...world.enemies, boss];
+      showToast('BOSS TRIỆU HỒI QUÁI');
+      AudioEngine.play('boss');
+    }
   }
 
   function performBossAttack(boss) {
     const move = boss.currentMove;
     if (!move) return;
+    if (Number.isFinite(boss.aimAngle)) boss.facing = boss.aimAngle;
     if (move.type === 'arc') {
-      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: '#ff5a26' });
+      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: boss.def.eye });
       if (playerInArc(boss, move.range, move.arc)) damagePlayer(move.damage, boss.x, boss.y);
     } else if (move.type === 'line') {
-      slashEffects.push({ kind: 'line', x: boss.x, y: boss.y, angle: boss.facing, length: move.length, width: move.width, life: 0.22, maxLife: 0.22, color: '#ff5a26' });
+      slashEffects.push({ kind: 'line', x: boss.x, y: boss.y, angle: boss.facing, length: move.length, width: move.width, life: 0.22, maxLife: 0.22, color: boss.def.eye });
       const dx = player.x - boss.x;
       const dy = player.y - boss.y;
       const forward = dx * Math.cos(boss.facing) + dy * Math.sin(boss.facing);
@@ -2306,47 +2627,55 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     } else if (move.type === 'volley') {
       const count = move.count || 3;
       for (let i = 0; i < count; i += 1) {
-        const angle = boss.facing + (i - (count - 1) / 2) * move.spread;
+        const angle = move.radial ? (i / count) * Math.PI * 2 : boss.facing + (i - (count - 1) / 2) * (move.spread || 0.18);
         projectiles.push({
-          kind: 'arrow',
+          kind: move.projectileKind || 'arrow',
           x: boss.x + Math.cos(angle) * 24,
           y: boss.y + Math.sin(angle) * 24,
           vx: Math.cos(angle) * move.speed,
           vy: Math.sin(angle) * move.speed,
-          r: 6,
+          r: 7,
           damage: move.damage,
           life: 3
         });
       }
       spawnSparks(boss.x, boss.y, boss.def.eye, 10);
-    } else if (move.type === 'teleport') {
-      const destination = getBossTeleportDestination(boss);
+      if (move.summon) summonBossMinions(boss, move);
+    } else if (move.type === 'teleport' || move.type === 'burrow') {
+      const destination = boss.teleportTarget || getBossTeleportDestination(boss);
       spawnSparks(boss.x, boss.y, boss.def.eye, 14);
       boss.x = destination.x;
       boss.y = destination.y;
       boss.facing = destination.angle;
       collideWorld(boss, world);
       spawnSparks(boss.x, boss.y, boss.def.eye, 14);
-      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: Math.PI * 0.7, range: 120, life: 0.20, maxLife: 0.20, color: boss.def.eye });
-      if (playerInArc(boss, 120, Math.PI * 0.7)) damagePlayer(move.damage, boss.x, boss.y);
-    } else if (move.type === 'summon') {
-      const alive = world.enemies.filter((enemy) => !enemy.dead).length;
-      const count = Math.min(move.count || 2, Math.max(0, 8 - alive));
+      boss.attackDelay = 0.30;
+      boss.pendingStrike = true;
+    } else if (move.type === 'pool') {
+      const count = move.count || 3;
       for (let i = 0; i < count; i += 1) {
-        const angle = boss.facing + (i === 0 ? -1 : 1) * Math.PI / 2;
-        const enemy = createEnemy(move.summon || 'swordsman', boss.x + Math.cos(angle) * 70, boss.y + Math.sin(angle) * 70);
-        enemy.state = 'CHASE';
-        collideWorld(enemy, world);
-        world.enemies.push(enemy);
-        spawnSparks(enemy.x, enemy.y, boss.def.eye, 10);
+        const angle = (i / count) * Math.PI * 2;
+        const distance = i === 0 ? 0 : 70;
+        spawnHazard({
+          type: 'toxic',
+          x: clamp((Number.isFinite(boss.targetX) ? boss.targetX : boss.x) + Math.cos(angle) * distance, world.bossArena.x + 30, world.bossArena.x + world.bossArena.w - 30),
+          y: clamp((Number.isFinite(boss.targetY) ? boss.targetY : boss.y) + Math.sin(angle) * distance, world.bossArena.y + 30, world.bossArena.y + world.bossArena.h - 30),
+          radius: move.radius || 48,
+          life: move.duration || 3,
+          delay: i * 0.12,
+          damage: move.damage
+        });
       }
-      if (count > 0) {
-        world.targets = [...world.enemies, boss];
-        showToast('TRO VƯƠNG TRIỆU HỒI QUÁI');
-        AudioEngine.play('boss');
-      }
+    } else if (move.type === 'rain') {
+      const targets = boss.rainTargets || [];
+      targets.forEach((target, index) => spawnHazard({
+        type: 'burst', x: target.x, y: target.y, radius: move.radius || 52,
+        life: 0.35, delay: index * 0.25, damage: move.damage, color: boss.def.eye
+      }));
+    } else if (move.type === 'summon') {
+      summonBossMinions(boss, move);
     } else if (move.type === 'circle') {
-      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius, life: 0.30, maxLife: 0.30, color: '#ff5a26' });
+      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius, life: 0.30, maxLife: 0.30, color: boss.def.eye });
       if (Math.hypot(player.x - boss.x, player.y - boss.y) <= move.radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
     }
   }
@@ -2364,18 +2693,19 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     boss.hitFlash = Math.max(0, boss.hitFlash - dt);
     if (player.dying) return;
 
-    if (boss.hp <= boss.maxHp * 0.5 && boss.phase === 1) {
-      boss.phase = 2;
-      showToast(`${boss.def.name} — PHA 2`);
+    const thresholds = boss.def.phaseThresholds || [0.5];
+    while (boss.phase <= thresholds.length && boss.hp / boss.maxHp <= thresholds[boss.phase - 1]) {
+      boss.phase += 1;
+      showToast(`${boss.def.name} — PHA ${boss.phase}`);
       addScreenShake(12);
-      spawnSparks(boss.x, boss.y, '#ff5a26', 18);
+      spawnSparks(boss.x, boss.y, boss.def.eye, 18);
     }
 
     const dx = player.x - boss.x;
     const dy = player.y - boss.y;
     const distance = Math.hypot(dx, dy);
-    const speed = boss.def.speed * (boss.phase === 2 ? 1.18 : 1);
-    const actionSpeed = boss.phase === 2 ? 1.18 : 1;
+    const speed = boss.def.speed * (1 + (boss.phase - 1) * 0.12);
+    const actionSpeed = 1 + (boss.phase - 1) * 0.12;
     if (boss.state === 'IDLE') {
       boss.stateTime += dt;
       if (boss.stateTime >= 0.4) {
@@ -2387,6 +2717,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       boss.attackCooldown = Math.max(0, boss.attackCooldown - dt);
       if (distance > 180) moveEnemy(boss, dx, dy, speed, dt);
       if (boss.attackCooldown <= 0) chooseBossMove(boss, distance);
+    } else if (boss.state === 'STUN') {
+      boss.stateTime += dt;
+      if (boss.stateTime >= 2.0) {
+        boss.state = 'CHASE';
+        boss.stateTime = 0;
+        boss.attackCooldown = 0.35;
+      }
     } else if (boss.state === 'WINDUP') {
       boss.stateTime += dt * actionSpeed;
       if (boss.stateTime >= boss.currentMove.telegraph) {
@@ -2397,11 +2734,49 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     } else if (boss.state === 'ATTACK') {
       boss.stateTime += dt * actionSpeed;
       const move = boss.currentMove;
+      if (boss.attackDelay > 0) {
+        boss.attackDelay = Math.max(0, boss.attackDelay - dt * actionSpeed);
+        if (boss.attackDelay > 0) return;
+      }
+      if (boss.pendingStrike) {
+        boss.pendingStrike = false;
+        if (move.type === 'burrow') {
+          slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius || 125, life: 0.30, maxLife: 0.30, color: boss.def.eye });
+          if (Math.hypot(player.x - boss.x, player.y - boss.y) <= (move.radius || 125) + player.r) damagePlayer(move.damage, boss.x, boss.y);
+        } else {
+          const range = move.range || 120;
+          slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: Math.PI * 0.7, range, life: 0.20, maxLife: 0.20, color: boss.def.eye });
+          if (playerInArc(boss, range, Math.PI * 0.7)) damagePlayer(move.damage, boss.x, boss.y);
+        }
+      }
       if (move.type === 'lunge' && boss.stateTime <= move.active) {
         const step = (move.distance / move.active) * dt * actionSpeed;
+        const lungeStartX = boss.x;
+        const lungeStartY = boss.y;
+        boss.velocityX = boss.lungeDirX * (move.distance / move.active);
+        boss.velocityY = boss.lungeDirY * (move.distance / move.active);
         boss.x += boss.lungeDirX * step;
         boss.y += boss.lungeDirY * step;
+        const lungeEndX = boss.x;
+        const lungeEndY = boss.y;
         collideWorld(boss, world);
+        if (move.pillarStun) {
+          const hitPillar = (world.pillars || []).map((pillar) => sweptCircleHit(lungeStartX, lungeStartY, lungeEndX, lungeEndY, pillar, boss.r)).find(Boolean);
+          if (hitPillar) {
+            boss.x = hitPillar.x;
+            boss.y = hitPillar.y;
+            resolveCircleCircle(boss, hitPillar.pillar);
+            boss.state = 'STUN';
+            boss.stateTime = 0;
+            boss.currentMove = null;
+            boss.pendingStrike = false;
+            boss.attackDelay = 0;
+            showToast('THIẾT NGƯU ĐÂM CỘT • CHOÁNG 2S');
+            spawnSparks(boss.x, boss.y, '#F4C430', 20);
+            addScreenShake(14);
+            return;
+          }
+        }
         boss.dustTimer -= dt;
         if (boss.dustTimer <= 0) {
           spawnDust(boss.x, boss.y, 2);
@@ -2418,7 +2793,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       }
     } else if (boss.state === 'RECOVER') {
       boss.stateTime += dt * actionSpeed;
-      if (boss.stateTime >= boss.currentMove.recover) {
+      if (!boss.currentMove || boss.stateTime >= boss.currentMove.recover) {
         boss.state = 'CHASE';
         boss.stateTime = 0;
         boss.attackCooldown = 0.25;
@@ -2436,11 +2811,55 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     bossVictoryTimer = 0;
     const kills = world.enemies.filter((enemy) => enemy.dead).length + 1;
     if (!saveData.progress.bestTimes[stageId] || stageElapsed < saveData.progress.bestTimes[stageId]) saveData.progress.bestTimes[stageId] = stageElapsed;
+    saveData.progress.stagesCleared = Object.keys(saveData.progress.bestTimes).filter((id) => Number(id) >= 1 && Number(id) <= STAGE_DATA.length).length;
+    saveData.progress.unlockedStage = Math.max(saveData.progress.unlockedStage, Math.min(ACTIVE_STAGE_LIMIT, stageId + 1));
     persistSave();
-    bossStatsElement.textContent = `${bossDef.name} • Thời gian: ${formatTime(stageElapsed)} • Quái đã hạ: ${kills} • Số lần chết: ${saveData.progress.deaths[stageId] || 0} • Souls thưởng: ${bossDef.reward}`;
-    if (isFinalStage) completeStatsElement.textContent = `Đã phá đảo ASHEN CITADEL • ${bossStatsElement.textContent}`;
-    document.getElementById('next-stage-button').classList.toggle('hidden', isFinalStage);
+    const summary = `${bossDef.name} • Thời gian: ${formatTime(stageElapsed)} • Quái đã hạ: ${kills} • Số lần chết: ${saveData.progress.deaths[stageId] || 0} • Lộc thưởng: ${bossDef.reward}`;
+    bossStatsElement.textContent = summary;
+    const nextButton = document.getElementById('next-stage-button');
+    nextButton.classList.toggle('hidden', isFinalStage || !isStageAvailable(stageId + 1));
+    if (isFinalStage) showTetEnding(summary);
     syncUi();
+  }
+
+  function showTetEnding(summary) {
+    const title = saveData.progress.deflectCount > saveData.progress.rollCount ? 'Bậc Thầy Phá Đạn' : saveData.progress.rollCount > 20 ? 'Bậc Thầy Né Đòn' : 'Hiệp Sĩ Khai Xuân';
+    completeStatsElement.textContent = `${title} • ${summary} • Đã chém phá: ${saveData.progress.deflectCount || 0} • Lăn né: ${saveData.progress.rollCount || 0} • Đã vượt: ${saveData.progress.stagesCleared || 0}/12`;
+    tetWishRevealed = false;
+    tetWishIndex = Math.floor(Math.random() * TET_WISHES.length);
+    document.getElementById('big-lixi').classList.remove('hidden');
+    document.getElementById('wish-card').classList.add('hidden');
+    document.getElementById('reroll-wish').classList.add('hidden');
+    AudioEngine.play('bonfire');
+  }
+
+  function revealTetWish() {
+    if (uiState !== UI_STATES.GAME_COMPLETE) return;
+    tetWishRevealed = true;
+    document.getElementById('wish-text').textContent = TET_WISHES[tetWishIndex];
+    document.getElementById('wish-card').classList.remove('hidden');
+    document.getElementById('big-lixi').classList.add('hidden');
+    document.getElementById('reroll-wish').classList.remove('hidden');
+    AudioEngine.play('confirm');
+    AudioEngine.haptic(16);
+  }
+
+  function rerollTetWish() {
+    if (!tetWishRevealed || TET_WISHES.length < 2) return;
+    let next = tetWishIndex;
+    while (next === tetWishIndex) next = Math.floor(Math.random() * TET_WISHES.length);
+    tetWishIndex = next;
+    document.getElementById('wish-text').textContent = TET_WISHES[tetWishIndex];
+    const card = document.getElementById('wish-card');
+    card.style.transform = 'scale(0.96)';
+    requestAnimationFrame(() => { card.style.transform = 'scale(1)'; });
+    AudioEngine.play('click');
+  }
+
+  function replayTetGame() {
+    saveData = freshSaveData();
+    hasValidSave = false;
+    startStage(1);
   }
 
   function finalizePendingBossVictory() {
@@ -2451,8 +2870,11 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function nextStageAfterVictory() {
     const nextStage = saveData.currentStage + 1;
-    if (nextStage <= STAGE_DATA.length && nextStage <= saveData.progress.unlockedStage) startStage(nextStage);
-    else goLobby();
+    if (isStageAvailable(nextStage) && nextStage <= saveData.progress.unlockedStage) startStage(nextStage);
+    else {
+      showToast('MÀN TIẾP SẼ MỞ Ở ĐỢT SAU');
+      goLobby();
+    }
   }
 
   function getNearbyInteraction() {
@@ -2471,7 +2893,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     saveData.progress.respawn = { stage: saveData.currentStage, x: world.bonfire.x, y: world.bonfire.y };
     saveData.progress.bonfireLit = true;
     persistSave();
-    showToast(firstRest ? 'ĐÃ THẮP LỬA TRẠI • ĐÃ LƯU' : 'ĐÃ LƯU TẠI LỬA TRẠI');
+    showToast(firstRest ? 'ĐÃ THẮP BẾP CỦI HỒNG • ĐÃ LƯU' : 'ĐÃ LƯU TẠI BẾP CỦI HỒNG');
     AudioEngine.play('bonfire');
     AudioEngine.haptic(12);
     clearInput();
@@ -2489,16 +2911,42 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function openChest() {
     const stageId = saveData.currentStage;
-    if (isChestOpened(stageId)) {
-      showToast('RƯƠNG ĐÃ MỞ');
+    if (pendingChestStage === stageId) {
+      transitionTo(UI_STATES.BLESSING_MENU, false);
       return;
     }
+    if (isChestOpened(stageId)) {
+      showToast('BAO LÌ XÌ ĐÃ MỞ');
+      return;
+    }
+    pendingChestStage = stageId;
+    saveData.progress.pendingBlessingStage = stageId;
     markChestOpened(stageId);
+    persistSave();
+    clearInput();
+    spawnSparks(world.chest.x, world.chest.y, '#F4C430', 18);
+    AudioEngine.play('confirm');
+    transitionTo(UI_STATES.BLESSING_MENU, false);
+  }
+
+  function chooseBlessing(id) {
+    if (!BLESSINGS[id] || pendingChestStage === null) return;
+    const stageId = pendingChestStage;
+    pendingChestStage = null;
+    saveData.progress.pendingBlessingStage = null;
+    if (!saveData.progress.blessings) saveData.progress.blessings = { vitality: 0, endurance: 0, strength: 0 };
+    saveData.progress.blessings[id] = getBlessingLevel(id) + 1;
     saveData.progress.estusBonus = (saveData.progress.estusBonus || 0) + 1;
     player.estus = Math.min(getMaxEstus(), player.estus + 1);
+    if (id === 'vitality') {
+      player.hp = getMaxHp();
+      player.hpDelayed = getMaxHp();
+    }
     persistSave();
-    showToast('NHẶT ĐƯỢC +1 BÌNH ESTUS');
-    spawnSparks(world.chest.x, world.chest.y, '#f2c14e', 14);
+    showToast(`ĐÃ NHẬN PHÚC LÀNH ${BLESSINGS[id].name.toUpperCase()}`);
+    AudioEngine.play('confirm');
+    AudioEngine.haptic(12);
+    transitionTo(UI_STATES.PLAYING, false);
   }
 
   function interact() {
@@ -2529,7 +2977,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (!['vit', 'end', 'str'].includes(stat)) return;
     const cost = getUpgradeCost();
     if (player.souls < cost) {
-      showToast('KHÔNG ĐỦ SOULS');
+      showToast('KHÔNG ĐỦ LỘC');
       showButtonError('heal');
       return;
     }
@@ -2563,22 +3011,22 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       label.textContent = 'LỬA';
       key.textContent = 'Q';
       context.textContent = 'Nghỉ & lưu';
-      button.setAttribute('aria-label', 'Nghỉ tại Lửa trại');
+      button.setAttribute('aria-label', 'Nghỉ tại Bếp củi hồng');
     } else if (interaction?.type === 'chest') {
-      label.textContent = isChestOpened() ? 'ĐÃ MỞ' : 'MỞ';
+      label.textContent = isChestOpened() ? 'ĐÃ MỞ' : 'LÌ XÌ';
       key.textContent = 'Q';
-      context.textContent = isChestOpened() ? 'Rương trống' : 'Mở rương';
-      button.setAttribute('aria-label', 'Tương tác rương');
+      context.textContent = isChestOpened() ? 'Đã nhận phúc lành' : 'Chọn phúc lành';
+      button.setAttribute('aria-label', 'Mở Bao Lì Xì');
     } else {
-      label.textContent = 'ESTUS';
+      label.textContent = 'HỒ LÔ';
       key.textContent = 'Q';
       context.textContent = '';
-      button.setAttribute('aria-label', 'Uống Estus');
+      button.setAttribute('aria-label', 'Uống Hồ lô');
     }
   }
 
   function createEnemy(type, x, y) {
-    const def = ENEMY_TYPES[type];
+    const def = ENEMY_TYPES[type] || ENEMY_TYPES.swordsman;
     return {
       type,
       def,
@@ -2604,6 +3052,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function spawnEnemies() {
     world.enemies.length = 0;
+    if (world.hazards) world.hazards.length = 0;
     for (const spawn of world.spawnPoints) world.enemies.push(createEnemy(spawn.type, spawn.x, spawn.y));
     resetProps();
     world.targets = world.enemies;
@@ -2613,7 +3062,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (prop.dead) return;
     prop.dead = true;
     spawnDecal(prop.x, prop.y, '#4a3731');
-    const colors = prop.type === 'pot' ? ['#6b645f', '#b08748', '#484d56'] : ['#4a3731', '#b08748', '#8a2228'];
+    const colors = prop.type === 'pot' || prop.type === 'waterJar' ? ['#2E6F65', '#5EA69A', '#D8B77A'] : prop.type === 'firecracker' ? ['#B83227', '#F4C430', '#EFE3C8'] : ['#D8B77A', '#8C2318', '#F4C430'];
     for (let i = 0; i < 12; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 35 + Math.random() * 75;
@@ -2629,6 +3078,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         kind: 'shard'
       });
     }
+    if (prop.type === 'firecracker') spawnSparks(prop.x, prop.y, '#F4C430', 14);
     AudioEngine.play('hit');
     AudioEngine.haptic(6);
     const roll = Math.random();
@@ -2718,12 +3168,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         saveData.progress.carriedSouls = player.souls;
         saveData.progress.totalSouls += enemy.def.reward;
         saveData.progress.bossDefeated = true;
-        saveData.progress.unlockedStage = Math.max(saveData.progress.unlockedStage, Math.min(STAGE_DATA.length, saveData.currentStage + 1));
+        saveData.progress.unlockedStage = Math.max(saveData.progress.unlockedStage, Math.min(ACTIVE_STAGE_LIMIT, saveData.currentStage + 1));
         persistSave();
-        showToast('BOSS FELLED');
+        showToast('ĐẠI ĐỊCH ĐÃ NGÃ');
         addScreenShake(14);
       } else {
         enemy.deathTimer = 0.45;
+        if (enemy.def.deathEffect === 'toxicPool') spawnHazard({ type: 'toxic', x: enemy.x, y: enemy.y, radius: 44, life: 3, damage: 10 });
         spawnSoulOrb(enemy.x, enemy.y, enemy.def.reward);
         addScreenShake(10);
       }
@@ -2736,8 +3187,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function moveEnemy(enemy, dx, dy, speed, dt) {
     const length = Math.hypot(dx, dy);
     if (length < 0.001) return;
-    enemy.x += (dx / length) * speed * dt;
-    enemy.y += (dy / length) * speed * dt;
+    enemy.velocityX = (dx / length) * speed;
+    enemy.velocityY = (dy / length) * speed;
+    enemy.x += enemy.velocityX * dt;
+    enemy.y += enemy.velocityY * dt;
     collideWorld(enemy, world);
   }
 
@@ -2749,30 +3202,51 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     return Math.abs(wrapAngle(Math.atan2(dy, dx) - enemy.facing)) <= arc / 2;
   }
 
+  function beginEnemyWindup(enemy) {
+    enemy.state = 'WINDUP';
+    enemy.stateTime = 0;
+    enemy.aimAngle = enemy.facing;
+    enemy.targetX = player.x;
+    enemy.targetY = player.y;
+  }
+
   function performEnemyAttack(enemy) {
     const def = enemy.def;
-    if (enemy.type === 'swordsman') {
-      slashEffects.push({ x: enemy.x, y: enemy.y, angle: enemy.facing, arc: def.arc, range: def.range, life: 0.18, maxLife: 0.18, color: '#ff4d2e' });
-      if (playerInArc(enemy, def.range, def.arc)) damagePlayer(def.damage, enemy.x, enemy.y);
-    } else if (enemy.type === 'lancer') {
-      slashEffects.push({ kind: 'line', x: enemy.x, y: enemy.y, angle: enemy.facing, length: def.length, width: def.width, life: 0.18, maxLife: 0.18, color: '#ff4d2e' });
+    const style = def.attackStyle || (def.ranged ? 'ranged' : enemy.type === 'lancer' ? 'line' : 'melee');
+    if (style === 'melee') {
+      slashEffects.push({ x: enemy.x, y: enemy.y, angle: enemy.facing, arc: def.arc || Math.PI * 0.6, range: def.range || 62, life: 0.18, maxLife: 0.18, color: '#B83227' });
+      if (playerInArc(enemy, def.range || 62, def.arc || Math.PI * 0.6)) damagePlayer(def.damage, enemy.x, enemy.y);
+    } else if (style === 'line' || style === 'lunge') {
+      const length = def.length || def.lungeDistance || 145;
+      const width = def.width || 36;
+      slashEffects.push({ kind: 'line', x: enemy.x, y: enemy.y, angle: enemy.facing, length, width, life: 0.18, maxLife: 0.18, color: '#B83227' });
+      if (style === 'lunge') {
+        enemy.x += Math.cos(enemy.facing) * length * 0.35;
+        enemy.y += Math.sin(enemy.facing) * length * 0.35;
+        collideWorld(enemy, world);
+      }
       const dx = player.x - enemy.x;
       const dy = player.y - enemy.y;
       const forward = dx * Math.cos(enemy.facing) + dy * Math.sin(enemy.facing);
       const side = Math.abs(-dx * Math.sin(enemy.facing) + dy * Math.cos(enemy.facing));
-      if (forward > 0 && forward <= def.length + player.r && side <= def.width / 2 + player.r) damagePlayer(def.damage, enemy.x, enemy.y);
-    } else if (enemy.type === 'mage') {
-      projectiles.push({
-        kind: 'arrow',
-        x: enemy.x + Math.cos(enemy.facing) * 22,
-        y: enemy.y + Math.sin(enemy.facing) * 22,
-        vx: Math.cos(enemy.facing) * def.projectileSpeed,
-        vy: Math.sin(enemy.facing) * def.projectileSpeed,
-        r: 6,
-        damage: def.damage,
-        life: 3
-      });
-      spawnSparks(enemy.x, enemy.y, '#ff9933', 4);
+      if (forward > 0 && forward <= length + player.r && side <= width / 2 + player.r) damagePlayer(def.damage, enemy.x, enemy.y);
+    } else {
+      const count = def.projectileCount || 1;
+      const spread = def.spread || 0;
+      for (let i = 0; i < count; i += 1) {
+        const angle = enemy.facing + (i - (count - 1) / 2) * spread;
+        projectiles.push({
+          kind: def.projectileKind || 'arrow',
+          x: enemy.x + Math.cos(angle) * 22,
+          y: enemy.y + Math.sin(angle) * 22,
+          vx: Math.cos(angle) * (def.projectileSpeed || 240),
+          vy: Math.sin(angle) * (def.projectileSpeed || 240),
+          r: 6,
+          damage: def.damage,
+          life: 3
+        });
+      }
+      spawnSparks(enemy.x, enemy.y, def.armor || '#F4C430', 5);
     }
   }
 
@@ -2789,6 +3263,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       const dy = player.y - enemy.y;
       const distance = Math.hypot(dx, dy);
       const def = enemy.def;
+      const ranged = def.ranged || enemy.type === 'mage';
 
       if (enemy.state === 'IDLE') {
         enemy.stateTime += dt;
@@ -2817,18 +3292,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         }
       } else if (enemy.state === 'CHASE') {
         enemy.facing = Math.atan2(dy, dx);
-        if (enemy.type === 'mage') {
+        if (ranged) {
           if (distance < def.preferredMin) moveEnemy(enemy, -dx, -dy, def.speed, dt);
           else if (distance > def.preferredMax) moveEnemy(enemy, dx, dy, def.speed, dt);
-          else if (enemy.attackCooldown <= 0) {
-            enemy.state = 'WINDUP';
-            enemy.stateTime = 0;
-          }
+          else if (enemy.attackCooldown <= 0) beginEnemyWindup(enemy);
         } else if (distance > def.attackRange) {
           moveEnemy(enemy, dx, dy, def.speed, dt);
         } else if (enemy.attackCooldown <= 0) {
-          enemy.state = 'WINDUP';
-          enemy.stateTime = 0;
+          beginEnemyWindup(enemy);
         }
       } else if (enemy.state === 'WINDUP') {
         enemy.stateTime += dt;
@@ -2857,6 +3328,97 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           enemy.stateTime = 0;
         }
       }
+    }
+  }
+
+  function spawnHazard(values) {
+    if (!world.hazards) world.hazards = [];
+    world.hazards.push({ type: 'toxic', radius: 44, life: 3, delay: 0, tick: 0, damage: 10, triggered: false, ...values });
+    if (world.hazards.length > 24) world.hazards.shift();
+  }
+
+  function updateWorldMechanics(dt) {
+    for (const trap of world.traps || []) {
+      if (trap.type !== 'spikes') continue;
+      const phase = (worldTime + (trap.offset || 0)) % 3.4;
+      const active = phase >= 2.6;
+      if (active && player.x > trap.x && player.x < trap.x + trap.w && player.y > trap.y && player.y < trap.y + trap.h) {
+        damagePlayer(20, trap.x + trap.w / 2, trap.y + trap.h / 2);
+      }
+    }
+    for (let i = (world.hazards || []).length - 1; i >= 0; i -= 1) {
+      const hazard = world.hazards[i];
+      if (hazard.delay > 0) {
+        hazard.delay -= dt;
+        continue;
+      }
+      hazard.life -= dt;
+      hazard.tick -= dt;
+      const inside = Math.hypot(player.x - hazard.x, player.y - hazard.y) <= hazard.radius + player.r;
+      if (hazard.type === 'burst') {
+        if (!hazard.triggered) {
+          hazard.triggered = true;
+          spawnSparks(hazard.x, hazard.y, hazard.color || '#F4C430', 16);
+          addScreenShake(5);
+          if (inside) damagePlayer(hazard.damage, hazard.x, hazard.y);
+        }
+      } else if (inside && hazard.tick <= 0) {
+        damagePlayer(hazard.damage, hazard.x, hazard.y);
+        hazard.tick = 0.55;
+      }
+      if (hazard.life <= 0) world.hazards.splice(i, 1);
+    }
+  }
+
+  function drawWorldMechanics() {
+    for (const trap of world.traps || []) {
+      ctx.save();
+      if (trap.type === 'water' || trap.type === 'stream') {
+        ctx.fillStyle = 'rgba(94, 166, 154, 0.38)';
+        ctx.fillRect(trap.x, trap.y, trap.w, trap.h);
+        ctx.strokeStyle = 'rgba(46, 111, 101, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
+      } else if (trap.type === 'spikes') {
+        const phase = (worldTime + (trap.offset || 0)) % 3.4;
+        const warning = phase >= 2 && phase < 2.6;
+        const active = phase >= 2.6;
+        ctx.fillStyle = active ? 'rgba(184, 50, 39, 0.48)' : warning ? 'rgba(244, 196, 48, 0.30)' : 'rgba(30, 26, 24, 0.18)';
+        ctx.fillRect(trap.x, trap.y, trap.w, trap.h);
+        ctx.strokeStyle = active ? '#B83227' : '#F4C430';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
+        if (active) {
+          ctx.fillStyle = '#1E1A18';
+          for (let x = trap.x + 12; x < trap.x + trap.w; x += 24) {
+            ctx.beginPath();
+            ctx.moveTo(x - 6, trap.y + trap.h);
+            ctx.lineTo(x, trap.y + 8);
+            ctx.lineTo(x + 6, trap.y + trap.h);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+    }
+    for (const hazard of world.hazards || []) {
+      ctx.save();
+      const warning = hazard.delay > 0;
+      ctx.globalAlpha = warning ? 0.35 + 0.35 * Math.sin(worldTime * 14) : 0.62;
+      ctx.fillStyle = hazard.type === 'toxic' ? 'rgba(94, 166, 154, 0.48)' : hazard.type === 'burst' ? 'rgba(244, 196, 48, 0.30)' : 'rgba(184, 50, 39, 0.30)';
+      ctx.strokeStyle = hazard.type === 'toxic' ? '#2E6F65' : '#B83227';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (warning) {
+        ctx.fillStyle = '#8C2318';
+        ctx.font = 'bold 18px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('!', hazard.x, hazard.y + 6);
+      }
+      ctx.restore();
     }
   }
 
@@ -2905,7 +3467,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           saveData.progress.carriedSouls = player.souls;
           saveData.progress.totalSouls += orb.value;
           persistSave();
-          showToast(`NHẶT ĐƯỢC +${orb.value} SOULS`);
+          showToast(`NHẶT ĐƯỢC +${orb.value} LỘC`);
           spawnSparks(orb.x, orb.y, '#9be3f5', 8);
         }
         soulOrbs.splice(i, 1);
@@ -2919,7 +3481,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       saveData.progress.deathSoul = null;
       deathSoulOrb = null;
       persistSave();
-      showToast(`THU HỒI +${value} SOULS`);
+      showToast(`THU HỒI +${value} LỘC`);
       spawnSparks(player.x, player.y, '#9be3f5', 12);
     }
   }
@@ -2960,7 +3522,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     uiState = UI_STATES.DEAD;
     deathButtonTimer = 1.5;
     deadButtonsElement.classList.add('hidden');
-    deadSoulsElement.textContent = `Souls rơi lại: ${deathSoulOrb ? deathSoulOrb.value : 0} (chạy tới chỗ chết để nhặt)`;
+    deadSoulsElement.textContent = `Lộc rơi lại: ${deathSoulOrb ? deathSoulOrb.value : 0} (chạy tới chỗ chết để nhặt)`;
     syncUi();
   }
 
@@ -3005,7 +3567,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function freshSaveData() {
-    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, openedChests: {}, estusBonus: 0, bestTimes: {}, deaths: {} } };
+    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, openedChests: {}, pendingBlessingStage: null, blessings: { vitality: 0, endurance: 0, strength: 0 }, estusBonus: 0, bestTimes: {}, deaths: {}, deflectCount: 0, rollCount: 0, stagesCleared: 0 } };
   }
 
   function sanitizeSettings(candidate) {
@@ -3029,6 +3591,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function loadSave() {
+    pendingChestStage = null;
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return;
@@ -3040,7 +3603,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         return Number.isFinite(parsedValue) ? Math.max(0, parsedValue) : 0;
       };
       const upgrade = (value) => Math.floor(nonNegative(value));
-      const currentStage = clamp(Number(parsed.currentStage) || 1, 1, STAGE_DATA.length);
+      const currentStage = clamp(Number(parsed.currentStage) || 1, 1, ACTIVE_STAGE_LIMIT);
       const openedChests = {};
       if (progress.openedChests && typeof progress.openedChests === 'object') {
         for (const stage of STAGE_DATA) if (progress.openedChests[stage.id]) openedChests[stage.id] = true;
@@ -3051,7 +3614,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         started: Boolean(parsed.started),
         currentStage,
         progress: {
-          unlockedStage: clamp(Number(progress.unlockedStage) || 1, 1, STAGE_DATA.length),
+          unlockedStage: clamp(Number(progress.unlockedStage) || 1, 1, ACTIVE_STAGE_LIMIT),
           totalSouls: nonNegative(progress.totalSouls),
           totalUpgrades: upgrade(progress.totalUpgrades),
           carriedSouls: nonNegative(progress.carriedSouls),
@@ -3065,13 +3628,23 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           bossDefeated: Boolean(progress.bossDefeated),
           bonfireLit: Boolean(progress.bonfireLit),
           openedChests,
+          pendingBlessingStage: clamp(Number(progress.pendingBlessingStage) || 0, 0, ACTIVE_STAGE_LIMIT) || null,
+          blessings: {
+            vitality: upgrade(progress.blessings?.vitality),
+            endurance: upgrade(progress.blessings?.endurance),
+            strength: upgrade(progress.blessings?.strength)
+          },
           estusBonus: nonNegative(progress.estusBonus),
           bestTimes: progress.bestTimes && typeof progress.bestTimes === 'object' ? progress.bestTimes : {},
-          deaths: progress.deaths && typeof progress.deaths === 'object' ? progress.deaths : {}
+          deaths: progress.deaths && typeof progress.deaths === 'object' ? progress.deaths : {},
+          deflectCount: nonNegative(progress.deflectCount),
+          rollCount: nonNegative(progress.rollCount),
+          stagesCleared: nonNegative(progress.stagesCleared)
         }
       };
       settings = sanitizeSettings(parsed.settings);
       hasValidSave = Boolean(parsed.started);
+      pendingChestStage = saveData.progress.pendingBlessingStage || null;
       if (progress.chestOpened) persistSave();
     } catch {}
   }
@@ -3103,24 +3676,52 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function syncLobby() {
     const continueButton = document.getElementById('btn-continue');
     continueButton.classList.toggle('hidden', !hasValidSave);
-    document.getElementById('continue-detail').textContent = hasValidSave ? `Màn ${saveData.currentStage} • Cấp ${1 + saveData.progress.totalUpgrades}` : '';
-    document.getElementById('lobby-badge').textContent = hasValidSave ? `Tổng Souls: ${saveData.progress.totalSouls} • Kỷ lục: ${formatTime(saveData.progress.bestTimes[1] || 0)}` : '';
+    document.getElementById('continue-detail').textContent = hasValidSave ? `Màn ${saveData.currentStage} • ${STAGE_DATA[saveData.currentStage - 1]?.animal || ''} • Cấp ${1 + saveData.progress.totalUpgrades}` : '';
+    document.getElementById('lobby-badge').textContent = hasValidSave ? `Tổng Lộc: ${saveData.progress.totalSouls} • Đã qua: ${saveData.progress.stagesCleared || 0}/12` : '';
     document.getElementById('first-hint').classList.toggle('hidden', hasValidSave);
     syncMuteButtons();
   }
 
+  function isStageAvailable(stageId) {
+    return Number.isInteger(stageId) && stageId >= 1 && stageId <= ACTIVE_STAGE_LIMIT && Boolean(STAGE_DATA[stageId - 1]?.available);
+  }
+
+  function buildStageCards() {
+    const container = document.getElementById('stage-cards');
+    container.innerHTML = STAGE_DATA.map((stage) => `
+      <article class="stage-card" id="stage-card-${stage.id}" data-stage-card="${stage.id}">
+        <div class="stage-thumb" style="background:linear-gradient(135deg,${stage.palette.floor},${stage.palette.path} 55%,${stage.palette.wallFront})"></div>
+        <h3>Màn ${stage.id} • ${stage.animal} — ${stage.name}</h3>
+        <p>${stage.animalName} • Boss: ${stage.bossName}</p>
+        <div class="stage-status" id="stage-status-${stage.id}"></div>
+        <p id="stage-stats-${stage.id}"></p>
+        <button type="button" class="ui-button primary" id="play-stage-${stage.id}" data-action="play-stage" data-stage="${stage.id}">CHƠI</button>
+      </article>`).join('');
+  }
+
   function syncStageSelect() {
-    for (const card of STAGE_CARDS) {
-      const unlocked = card.id <= saveData.progress.unlockedStage;
-      const best = saveData.progress.bestTimes[card.id];
-      const status = document.getElementById(`stage-status-${card.id}`);
-      const stats = document.getElementById(`stage-stats-${card.id}`);
-      const button = document.getElementById(`play-stage-${card.id}`);
-      const cardElement = document.getElementById(`stage-card-${card.id}`);
-      status.textContent = unlocked ? best ? '♛ ĐÃ CHINH PHỤC' : '● SẴN SÀNG' : '⚿ ĐÃ KHÓA';
-      stats.textContent = unlocked ? best ? `Nhanh nhất: ${formatTime(best)} • Số lần chết: ${saveData.progress.deaths[card.id] || 0}` : 'Chưa chơi' : 'Hạ Boss màn trước để mở';
+    for (const stage of STAGE_DATA) {
+      const available = isStageAvailable(stage.id);
+      const unlocked = available && stage.id <= saveData.progress.unlockedStage;
+      const best = saveData.progress.bestTimes[stage.id];
+      const status = document.getElementById(`stage-status-${stage.id}`);
+      const stats = document.getElementById(`stage-stats-${stage.id}`);
+      const button = document.getElementById(`play-stage-${stage.id}`);
+      const cardElement = document.getElementById(`stage-card-${stage.id}`);
+      if (!available) {
+        status.textContent = '◷ Sắp mở hội';
+        stats.textContent = `Mở ở đợt ${stage.batch}`;
+        button.textContent = 'SẮP MỞ';
+      } else if (!unlocked) {
+        status.textContent = '⚿ Đã khóa';
+        stats.textContent = 'Hạ Boss màn trước để mở';
+        button.textContent = 'ĐÃ KHÓA';
+      } else {
+        status.textContent = best ? '♛ Đã qua' : '● Chưa chơi';
+        stats.textContent = best ? `Nhanh nhất: ${formatTime(best)} • Số lần chết: ${saveData.progress.deaths[stage.id] || 0}` : 'Sẵn sàng khai hội';
+        button.textContent = 'CHƠI';
+      }
       button.disabled = !unlocked;
-      button.textContent = unlocked ? 'CHƠI' : 'ĐÃ KHÓA';
       cardElement.classList.toggle('locked', !unlocked);
     }
   }
@@ -3174,7 +3775,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function updatePauseSummary() {
-    pauseSummary.textContent = `Màn ${saveData.currentStage} • Souls: ${saveData.progress.totalSouls} • Bình Estus: ${player.estus}/${getMaxEstus()} • Thời gian: ${formatTime(stageElapsed)}`;
+    pauseSummary.textContent = `Màn ${saveData.currentStage} • Lộc: ${saveData.progress.totalSouls} • Bình Hồ lô: ${player.estus}/${getMaxEstus()} • Thời gian: ${formatTime(stageElapsed)}`;
   }
 
   function syncUi() {
@@ -3226,6 +3827,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function goLobby() {
+    pendingChestStage = saveData.progress.pendingBlessingStage || null;
     if (finalizePendingBossVictory()) return;
     resetBossEncounter();
     clearInput();
@@ -3233,7 +3835,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function startStage(stageId) {
-    if (!Number.isInteger(stageId) || stageId < 1 || stageId > STAGE_DATA.length || stageId > saveData.progress.unlockedStage) return;
+    pendingChestStage = saveData.progress.pendingBlessingStage || null;
+    if (!isStageAvailable(stageId) || stageId > saveData.progress.unlockedStage) return;
     AudioEngine.init();
     const stageChanged = world.id !== stageId;
     if (stageChanged) {
@@ -3245,7 +3848,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     saveData.currentStage = stageId;
     saveData.started = true;
     hasValidSave = true;
-    stageTitle.textContent = `Màn ${stageId} — ${world.name}`;
+    stageTitle.textContent = `Màn ${stageId} • ${world.name}`;
+    stageSubtitleElement.textContent = `${world.animal} • ${world.animalName} • Boss: ${world.bossName}`;
+    stageBannerTimer = 2.2;
+    stageBannerElement.classList.remove('hidden');
     persistSave();
     const respawnPoint = getRespawnPoint();
     player.x = respawnPoint.x;
@@ -3272,7 +3878,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     stageElapsed = 0;
     clearInput();
     updateCamera(0, true);
-    transitionTo(UI_STATES.PLAYING);
+    transitionTo(pendingChestStage === stageId ? UI_STATES.BLESSING_MENU : UI_STATES.PLAYING, false);
   }
 
   function pauseGame(immediate = false) {
@@ -3288,7 +3894,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function requestRespawn() {
-    openConfirm('HỒI SINH TẠI LỬA TRẠI', 'Nhân vật sẽ trở về điểm hồi sinh gần nhất và hồi đầy HP, Stamina?', 'HỒI SINH', () => {
+    openConfirm('HỒI SINH TẠI BẾP', 'Nhân vật sẽ trở về điểm hồi sinh gần nhất và hồi đầy HP, Stamina?', 'HỒI SINH', () => {
       const respawnPoint = getRespawnPoint();
       player.x = respawnPoint.x;
       player.y = respawnPoint.y;
@@ -3384,6 +3990,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     else if (action === 'delete-progress') deleteProgress();
     else if (action === 'upgrade') upgradeStat(button.dataset.stat);
     else if (action === 'close-bonfire') closeBonfire();
+    else if (action === 'choose-blessing') chooseBlessing(button.dataset.blessing);
+    else if (action === 'reveal-wish') revealTetWish();
+    else if (action === 'reroll-wish') rerollTetWish();
+    else if (action === 'replay-game') replayTetGame();
     else if (action === 'next-stage') nextStageAfterVictory();
     else if (action === 'lobby-victory') goLobby();
     else if (action === 'respawn-dead') respawnAfterDeath();
@@ -3416,75 +4026,142 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     syncSettingValueLabels();
   }
 
+  function drawLantern(x, y, color = '#B83227', scale = 1, angle = 0) {
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+    ctx.strokeStyle = '#8C2318';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -28);
+    ctx.lineTo(0, -17);
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.fillRect(-11, -17, 22, 28);
+    ctx.strokeStyle = '#F4C430';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-11, -17, 22, 28);
+    ctx.fillStyle = '#FFF1B8';
+    ctx.fillRect(-4, -11, 8, 16);
+    ctx.fillStyle = '#8C2318';
+    ctx.fillRect(-13, -19, 26, 3);
+    ctx.fillRect(-13, 11, 26, 3);
+    ctx.restore();
+  }
+
+  function drawBanhChung(x, y, scale = 1) {
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(scale, scale);
+    ctx.fillStyle = 'rgba(30, 26, 24, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(0, 17, 25, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2E6F65';
+    ctx.fillRect(-20, -12, 40, 28);
+    ctx.strokeStyle = '#1E4D45';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-20, -12, 40, 28);
+    ctx.fillStyle = '#D8B77A';
+    ctx.fillRect(-14, -7, 28, 4);
+    ctx.fillRect(-14, 7, 28, 4);
+    ctx.strokeStyle = 'rgba(239, 227, 200, 0.58)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 3; i += 1) {
+      ctx.beginPath();
+      ctx.arc(-10 + i * 10, -22 - ((worldTime * 12 + i * 7) % 18), 7, 0, Math.PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function renderLobbyBackground() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = COLORS.void;
-    ctx.fillRect(0, 0, viewW, viewH);
     const gradient = ctx.createLinearGradient(0, 0, 0, viewH);
-    gradient.addColorStop(0, '#161319');
-    gradient.addColorStop(1, '#252229');
+    gradient.addColorStop(0, '#E8B84B');
+    gradient.addColorStop(0.58, '#C85A32');
+    gradient.addColorStop(1, '#8C2318');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, viewW, viewH);
     const driftX = Math.sin(uiTime * 0.25) * 8;
-    const driftY = Math.cos(uiTime * 0.19) * 5;
     ctx.save();
-    ctx.translate(driftX, driftY);
-    ctx.strokeStyle = 'rgba(82, 72, 87, 0.24)';
-    ctx.lineWidth = 1;
-    for (let x = -40; x < viewW + 40; x += 54) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x - 80, viewH);
-      ctx.stroke();
+    ctx.translate(driftX, 0);
+    ctx.strokeStyle = 'rgba(140, 35, 24, 0.28)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 54);
+    ctx.quadraticCurveTo(viewW / 2, 92, viewW, 54);
+    ctx.stroke();
+    const lanternColors = ['#B83227', '#F4C430', '#5EA69A', '#F2A7B5'];
+    for (let i = 0; i < 6; i += 1) {
+      const x = viewW * (0.08 + i * 0.16);
+      const y =  60 + Math.sin(uiTime * 1.4 + i) * 7;
+      drawLantern(x, y, lanternColors[i % lanternColors.length], 0.85, Math.sin(uiTime + i) * 0.08);
     }
-    for (let y = 40; y < viewH; y += 54) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(viewW, y);
-      ctx.stroke();
-    }
+    ctx.restore();
     const library = getPixelSpriteLibrary();
     const fireX = viewW * 0.72;
-    const fireY = viewH * 0.58;
+    const fireY = viewH * 0.62;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    const glow = ctx.createRadialGradient(fireX, fireY, 0, fireX, fireY, 150);
-    glow.addColorStop(0, 'rgba(255, 153, 51, 0.24)');
-    glow.addColorStop(1, 'rgba(217, 72, 20, 0)');
+    const glow = ctx.createRadialGradient(fireX, fireY, 0, fireX, fireY, 170);
+    glow.addColorStop(0, 'rgba(255, 241, 184, 0.42)');
+    glow.addColorStop(0.45, 'rgba(244, 196, 48, 0.18)');
+    glow.addColorStop(1, 'rgba(184, 50, 39, 0)');
     ctx.fillStyle = glow;
-    ctx.fillRect(fireX - 150, fireY - 150, 300, 300);
+    ctx.fillRect(fireX - 170, fireY - 170, 340, 340);
     ctx.restore();
     const fireFrame = Math.floor(uiTime * 8) % library.bonfire.length;
     drawPixelSprite(library.bonfire[fireFrame], fireX, fireY - 12, 0, { scale: 4 });
-    const knightX = fireX - 105;
+    drawBanhChung(fireX + 72, fireY + 18, 1.15);
+    drawLantern(fireX - 58, fireY - 48, '#B83227', 1.1, Math.sin(uiTime * 1.7) * 0.08);
+    const knightX = fireX - 125;
     const knightY = fireY + 34;
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.fillStyle = 'rgba(30, 26, 24, 0.28)';
     ctx.beginPath();
     ctx.ellipse(knightX, knightY + 18, 30, 10, 0, 0, Math.PI * 2);
     ctx.fill();
     const knightFrame = Math.floor(uiTime / 0.8) % library.playerIdle.length;
     drawPixelSprite(library.playerIdle[knightFrame], knightX, knightY, 0, { scale: 3, flipX: 1 });
-    for (let i = 0; i < 4; i += 1) {
-      const fogX = ((uiTime * (8 + i * 3) + i * 170) % (viewW + 240)) - 120;
-      const fogY = viewH * (0.25 + i * 0.14);
-      ctx.fillStyle = `rgba(155, 227, 245, ${0.018 + i * 0.006})`;
-      ctx.beginPath();
-      ctx.ellipse(fogX, fogY, 150, 24, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-    for (let i = 0; i < 36; i += 1) {
-      const x = (hash2(i, 11) * viewW + uiTime * (8 + hash2(i, 12) * 12)) % viewW;
-      const y = (hash2(i, 13) * viewH + uiTime * (10 + hash2(i, 14) * 14)) % viewH;
-      ctx.fillStyle = `rgba(230, 208, 166, ${0.12 + hash2(i, 15) * 0.25})`;
-      ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
+    for (let i = 0; i < 34; i += 1) {
+      const x = (hash2(i, 11) * viewW + uiTime * (12 + hash2(i, 12) * 18)) % (viewW + 30) - 15;
+      const y = (hash2(i, 13) * viewH + uiTime * (10 + hash2(i, 14) * 16)) % (viewH + 30) - 15;
+      ctx.fillStyle = i % 2 ? 'rgba(244, 196, 48, 0.62)' : 'rgba(242, 167, 181, 0.62)';
+      ctx.fillRect(Math.round(x), Math.round(y), 4, 3);
     }
     drawVignette();
   }
+
+  function renderTetFestivalBackground() {
+    renderLobbyBackground();
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 5; i += 1) {
+      const x = viewW * (0.15 + i * 0.17);
+      const y = viewH * (0.18 + (i % 2) * 0.16);
+      const radius = 18 + (Math.sin(uiTime * 3 + i) + 1) * 12;
+      ctx.strokeStyle = i % 2 ? '#F4C430' : '#F2A7B5';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.stroke();
+      for (let ray = 0; ray < 8; ray += 1) {
+        const angle = ray * Math.PI / 4 + uiTime;
+        ctx.beginPath();
+        ctx.moveTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
+        ctx.lineTo(x + Math.cos(angle) * (radius + 12), y + Math.sin(angle) * (radius + 12));
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
   function renderMenuBackground() {
     const lobbyBacked = uiState === UI_STATES.BOOT || uiState === UI_STATES.LOBBY || uiState === UI_STATES.STAGE_SELECT || uiState === UI_STATES.CONTROLS_HELP || (uiState === UI_STATES.SETTINGS && settingsReturnState !== UI_STATES.PAUSED);
-    if (lobbyBacked) renderLobbyBackground();
+    if (uiState === UI_STATES.GAME_COMPLETE) renderTetFestivalBackground();
+    else if (lobbyBacked) renderLobbyBackground();
     else render();
   }
 
@@ -3510,6 +4187,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     else if (uiState === UI_STATES.DEAD) goLobby();
     else if (uiState === UI_STATES.BOSS_VICTORY || uiState === UI_STATES.GAME_COMPLETE) goLobby();
     else if (uiState === UI_STATES.BONFIRE_MENU) closeBonfire();
+    else if (uiState === UI_STATES.BLESSING_MENU) return;
   }
 
   function clearInput() {
@@ -3620,7 +4298,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function canStartAction(type) {
     if (type === 'light') return player.stamina >= CONFIG.lightStamina;
     if (type === 'heavy') return player.stamina >= CONFIG.heavyStamina;
-    if (type === 'roll') return player.stamina >= CONFIG.rollStamina;
+    if (type === 'roll') return player.stamina >= getRollStaminaCost();
     if (type === 'heal') return player.estus > 0 && player.hp < getMaxHp();
     return false;
   }
@@ -3658,7 +4336,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       }
       player.facing = Math.atan2(dy, dx);
       player.action = { type, time: 0, phase: 'active', dirX: dx, dirY: dy, afterimageTimer: 0, source };
-      player.stamina -= CONFIG.rollStamina;
+      player.stamina -= getRollStaminaCost();
+      saveData.progress.rollCount = (saveData.progress.rollCount || 0) + 1;
+      persistSave();
       spawnDust(player.x, player.y, 6);
     } else if (type === 'heal') {
       resetCombo();
@@ -3700,27 +4380,42 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     processInputBuffer();
   }
 
+  function isPlayerInFront(enemy) {
+    const dx = player.x - enemy.x;
+    const dy = player.y - enemy.y;
+    return dx * Math.cos(enemy.facing) + dy * Math.sin(enemy.facing) > 0;
+  }
+
   function resolveAttackHits(attack) {
+    const range = getAttackRange(attack);
+    const damage = Math.round((attack.damage + getStrengthBonus()) * getDamageMultiplier());
     for (const target of world.targets) {
       if (target.dead) continue;
       const dx = target.x - player.x;
       const dy = target.y - player.y;
       const distance = Math.hypot(dx, dy);
       const targetRadius = target.r || 15;
-      if (distance > attack.range + targetRadius) continue;
+      if (distance > range + targetRadius) continue;
       const angle = Math.atan2(dy, dx);
       if (Math.abs(wrapAngle(angle - player.facing)) > attack.arc / 2) continue;
-      damageEnemy(target, attack.damage + getStrengthBonus());
+      if (target.def?.shield && isPlayerInFront(target)) {
+        spawnDamageNumber(target.x, target.y - 26, 'CHẶN', '#F4C430');
+        spawnSparks(target.x, target.y, '#F4C430', 5);
+        AudioEngine.play('click');
+        continue;
+      }
+      damageEnemy(target, damage);
     }
     for (const prop of world.props || []) {
       if (prop.dead) continue;
       const dx = prop.x - player.x;
       const dy = prop.y - player.y;
       const distance = Math.hypot(dx, dy);
-      if (distance > attack.range + prop.r) continue;
+      if (distance > range + prop.r) continue;
       const angle = Math.atan2(dy, dx);
       if (Math.abs(wrapAngle(angle - player.facing)) <= attack.arc / 2) breakProp(prop);
     }
+    let deflected = false;
     for (let i = projectiles.length - 1; i >= 0; i -= 1) {
       const projectile = projectiles[i];
       if (Math.hypot(projectile.vx, projectile.vy) > CONFIG.deflectSpeed) continue;
@@ -3728,14 +4423,20 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       const dy = projectile.y - player.y;
       const distance = Math.hypot(dx, dy);
       const radius = projectile.r || 6;
-      if (distance > attack.range + radius) continue;
+      if (distance > range + radius) continue;
       const angle = Math.atan2(dy, dx);
       if (Math.abs(wrapAngle(angle - player.facing)) > attack.arc / 2) continue;
       projectiles.splice(i, 1);
-      spawnSparks(projectile.x, projectile.y, '#ff9933', 10);
+      deflected = true;
+      spawnSparks(projectile.x, projectile.y, '#F4C430', 10);
       spawnParticle({ x: projectile.x, y: projectile.y, vx: 0, vy: 0, life: 0.12, size: 3, alpha: 1, color: '#ffffff', kind: 'spark' });
       AudioEngine.play('click');
       AudioEngine.haptic(4);
+      addHitstop(0.04);
+    }
+    if (deflected) {
+      saveData.progress.deflectCount = (saveData.progress.deflectCount || 0) + 1;
+      persistSave();
     }
   }
 
@@ -3746,7 +4447,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       y: player.y,
       angle: player.facing,
       arc: attack.arc,
-      range: attack.range,
+      range: getAttackRange(attack),
       life: 0.18,
       maxLife: 0.18
     });
@@ -3802,7 +4503,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function updateVitals(dt) {
     if (player.staminaDelay > 0) player.staminaDelay = Math.max(0, player.staminaDelay - dt);
-    else player.stamina = Math.min(getMaxStamina(), player.stamina + CONFIG.staminaRegen * dt);
+    else player.stamina = Math.min(getMaxStamina(), player.stamina + getStaminaRegen() * dt);
 
     if (player.delayedHpTimer > 0) player.delayedHpTimer = Math.max(0, player.delayedHpTimer - dt);
     else if (player.hpDelayed > player.hp) player.hpDelayed = Math.max(player.hp, player.hpDelayed - 70 * dt);
@@ -3951,6 +4652,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     bossHudElement.classList.toggle('hidden', !showBossHud);
     if (showBossHud) {
       bossNameElement.textContent = world.boss.def.name;
+      bossPhaseElement.textContent = ['I', 'II', 'III'][world.boss.phase - 1] || String(world.boss.phase);
       bossHpFillElement.style.width = `${clamp(world.boss.hp / world.boss.maxHp, 0, 1) * 100}%`;
       bossHpDelayedElement.style.width = `${clamp(world.boss.hpDelayed / world.boss.maxHp, 0, 1) * 100}%`;
     }
@@ -3973,7 +4675,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           cooldown = clamp((total - player.action.time) / total, 0, 1);
         }
       } else if (type === 'roll') {
-        unavailable = player.stamina < CONFIG.rollStamina;
+        unavailable = player.stamina < getRollStaminaCost();
         if (player.action?.type === 'roll') cooldown = clamp(1 - player.action.time / CONFIG.rollDuration, 0, 1);
       } else if (type === 'heal') {
         unavailable = player.estus <= 0 || player.hp >= getMaxHp();
@@ -3999,21 +4701,94 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     }
   }
 
+  function getCombatAnimation(entity, isBoss = false) {
+    const amplitude = isBoss ? 3.5 : 2.5;
+    const animation = {
+      offsetY: Math.sin(worldTime * (isBoss ? 4.5 : 6) + entity.x * 0.013) * amplitude,
+      tilt: clamp((entity.velocityX || 0) * 0.0008, -0.1, 0.1),
+      scaleX: 1,
+      scaleY: 1,
+      offsetX: 0
+    };
+    if (entity.state === 'WINDUP') {
+      animation.scaleX = 1.12;
+      animation.scaleY = 0.86;
+      animation.offsetX = Math.sin(worldTime * 45) * 1.5;
+    } else if (entity.state === 'ATTACK') {
+      animation.scaleX = 1.25;
+      animation.scaleY = 0.82;
+    } else if (entity.state === 'STUN') {
+      animation.tilt = Math.sin(worldTime * 18) * 0.12;
+    }
+    return animation;
+  }
+
+  function drawBossWeapon(boss) {
+    if (boss.dead) return;
+    const def = boss.def;
+    const attacking = boss.state === 'ATTACK';
+    const angle = boss.facing + (boss.state === 'WINDUP' ? -0.75 : attacking ? 0.65 : -0.25);
+    const distance = boss.r + 24;
+    const x = boss.x + Math.cos(angle) * distance;
+    const y = boss.y + Math.sin(angle) * distance;
+    if (def.weapon === 'fan' || def.weapon === 'axe' || def.weapon === 'claw') {
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      ctx.rotate(angle);
+      ctx.strokeStyle = def.bronze;
+      ctx.fillStyle = def.color;
+      ctx.lineWidth = 4;
+      if (def.weapon === 'fan') {
+        ctx.beginPath();
+        ctx.arc(0, 0, 25, -0.85, 0.85);
+        ctx.stroke();
+        for (let i = -2; i <= 2; i += 1) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(i * 0.35) * 25, Math.sin(i * 0.35) * 25);
+          ctx.stroke();
+        }
+      } else if (def.weapon === 'axe') {
+        ctx.fillRect(4, -5, 34, 10);
+        ctx.fillRect(28, -15, 12, 30);
+      } else {
+        for (let i = -1; i <= 1; i += 1) {
+          ctx.beginPath();
+          ctx.moveTo(0, i * 7);
+          ctx.lineTo( 30, i * 10);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    } else {
+      drawPixelSprite(getPixelSpriteLibrary().weapon, x, y, angle, { scale: def.weapon === 'staff' ? 3 : 2.4, alpha: 0.92 });
+    }
+  }
+
   function drawBoss() {
     const boss = world.boss;
     if (!boss || (boss.dead && boss.deathTimer <= 0)) return;
     const library = getPixelSpriteLibrary();
-    const sprite = library.bosses[boss.type] || library.bosses.ironbone;
+    const frames = library.bossFrames[boss.type] || [library.bosses[boss.type] || library.bosses.ironbone];
+    const sprite = frames[Math.floor(worldTime * 4) % frames.length];
     const alpha = boss.dead ? clamp(boss.deathTimer / 1.2, 0, 1) : 1;
+    const animation = getCombatAnimation(boss, true);
     ctx.save();
-    ctx.globalAlpha = alpha * 0.45;
-    ctx.fillStyle = '#000000';
+    ctx.globalAlpha = alpha * 0.32;
+    ctx.fillStyle = '#1E1A18';
     ctx.beginPath();
     ctx.ellipse(boss.x, boss.y + 25, boss.r + 8, 11, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(sprite, boss.x, boss.y, 0, { scale: 2, alpha, flash: boss.hitFlash > 0, flipX: Math.cos(boss.facing) < 0 ? -1 : 1 });
-    if (boss.phase === 2 && !boss.dead) {
+    drawPixelSprite(sprite, boss.x, boss.y, 0, {
+      scale: 2,
+      alpha,
+      flash: boss.hitFlash > 0,
+      flipX: Math.cos(boss.facing) < 0 ? -1 : 1,
+      ...animation
+    });
+    drawBossWeapon(boss);
+    if (boss.phase >= 2 && !boss.dead) {
       ctx.save();
       ctx.fillStyle = boss.def.eye;
       for (let i = 0; i < 6; i += 1) {
@@ -4024,7 +4799,16 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       }
       ctx.restore();
     }
+    if (boss.state === 'STUN' && !boss.dead) {
+      ctx.save();
+      ctx.fillStyle = '#F4C430';
+      ctx.font = 'bold 22px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦ ✦ ✦', boss.x, boss.y - boss.r - 22);
+      ctx.restore();
+    }
   }
+
   function drawBossTelegraph() {
     const boss = world.boss;
     if (!boss || boss.dead || boss.state !== 'WINDUP' || !boss.currentMove) return;
@@ -4032,8 +4816,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     const progress = clamp(boss.stateTime / move.telegraph, 0, 1);
     ctx.save();
     ctx.globalAlpha = 0.45 + progress * 0.45;
-    ctx.fillStyle = 'rgba(225, 45, 35, 0.28)';
-    ctx.strokeStyle = 'rgba(255, 120, 85, 0.9)';
+    ctx.fillStyle = 'rgba(184, 50, 39, 0.24)';
+    ctx.strokeStyle = 'rgba(244, 196, 48, 0.95)';
     ctx.lineWidth = 3;
     if (move.type === 'arc') {
       ctx.beginPath();
@@ -4056,14 +4840,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     } else if (move.type === 'volley') {
       const count = move.count || 3;
       for (let i = 0; i < count; i += 1) {
-        const angle = boss.facing + (i - (count - 1) / 2) * move.spread;
+        const angle = move.radial ? (i / count) * Math.PI * 2 : boss.facing + (i - (count - 1) / 2) * (move.spread || 0.18);
         ctx.beginPath();
         ctx.moveTo(boss.x, boss.y);
         ctx.lineTo(boss.x + Math.cos(angle) * 210, boss.y + Math.sin(angle) * 210);
         ctx.stroke();
       }
-    } else if (move.type === 'teleport') {
-      const destination = getBossTeleportDestination(boss);
+    } else if (move.type === 'teleport' || move.type === 'burrow') {
+      const destination = boss.teleportTarget || getBossTeleportDestination(boss);
       ctx.setLineDash([8, 8]);
       ctx.beginPath();
       ctx.moveTo(boss.x, boss.y);
@@ -4071,24 +4855,42 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.beginPath();
+      ctx.arc(destination.x, destination.y, move.type === 'burrow' ? move.radius || 125 : 120, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
       ctx.moveTo(destination.x, destination.y);
       ctx.arc(destination.x, destination.y, 120, destination.angle - Math.PI * 0.35, destination.angle + Math.PI * 0.35);
       ctx.closePath();
-      ctx.fill();
       ctx.stroke();
+    } else if (move.type === 'pool') {
+      const count = move.count || 3;
+      for (let i = 0; i < count; i += 1) {
+        const angle = (i / count) * Math.PI * 2;
+        const distance = i === 0 ? 0 : 70;
+        const x = (Number.isFinite(boss.targetX) ? boss.targetX : boss.x) + Math.cos(angle) * distance;
+        const y = (Number.isFinite(boss.targetY) ? boss.targetY : boss.y) + Math.sin(angle) * distance;
+        ctx.beginPath();
+        ctx.arc(x, y, move.radius || 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (move.type === 'rain') {
+      for (const target of boss.rainTargets || []) {
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, move.radius || 52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
     } else if (move.type === 'summon') {
-      for (let i = 0; i < (move.count || 2); i += 1) {
+      for (let i = 0; i < (move.summonCount || move.count || 2); i += 1) {
         const angle = boss.facing + (i === 0 ? -1 : 1) * Math.PI / 2;
         const x = boss.x + Math.cos(angle) * 70;
         const y = boss.y + Math.sin(angle) * 70;
-        ctx.fillStyle = 'rgba(225, 45, 35, 0.28)';
         ctx.beginPath();
         ctx.arc(x, y, 28, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#ff8a65';
-        ctx.font = 'bold 20px system-ui, sans-serif';
-        ctx.fillText('+', x, y + 7);
       }
     } else if (move.type === 'circle') {
       ctx.beginPath();
@@ -4099,7 +4901,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       ctx.arc(boss.x, boss.y, move.radius * progress, 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.fillStyle = '#ff8a65';
+    ctx.fillStyle = '#8C2318';
     ctx.font = 'bold 20px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('!', boss.x, boss.y - 54);
@@ -4110,14 +4912,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     const gate = world.mistGate;
     if (!gate.closed) return;
     ctx.save();
-    ctx.fillStyle = 'rgba(155, 227, 245, 0.16)';
+    ctx.fillStyle = 'rgba(184, 50, 39, 0.18)';
     ctx.fillRect(gate.x, gate.y, gate.w, gate.h);
-    ctx.strokeStyle = 'rgba(255, 120, 85, 0.85)';
+    ctx.strokeStyle = 'rgba(244, 196, 48, 0.95)';
     ctx.lineWidth = 3;
     ctx.strokeRect(gate.x, gate.y, gate.w, gate.h);
     for (let i = 0; i < 6; i += 1) {
       const y = gate.y + ((worldTime * 45 + i * 37) % gate.h);
-      ctx.fillStyle = `rgba(155, 227, 245, ${0.08 + i * 0.02})`;
+      ctx.fillStyle = `rgba(244, 196, 48, ${0.10 + i * 0.02})`;
       ctx.beginPath();
       ctx.ellipse(gate.x + gate.w / 2, y, 18, 8, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -4125,26 +4927,57 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.restore();
   }
 
+  function drawEnemyWeapon(enemy) {
+    if (enemy.dead) return;
+    const def = enemy.def;
+    const angle = enemy.facing + (enemy.state === 'WINDUP' ? -0.55 : enemy.state === 'ATTACK' ? 0.55 : -0.2);
+    const distance = enemy.r + 15;
+    const x = enemy.x + Math.cos(angle) * distance;
+    const y = enemy.y + Math.sin(angle) * distance;
+    if (def.shield) {
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      ctx.rotate(angle);
+      ctx.fillStyle = '#D8B77A';
+      ctx.strokeStyle = '#8C2318';
+      ctx.lineWidth = 3;
+      ctx.fillRect(-4, -15, 10, 30);
+      ctx.strokeRect(-4, -15, 10, 30);
+      ctx.restore();
+    } else {
+      drawPixelSprite(getPixelSpriteLibrary().weapon, x, y, angle, { scale: def.ranged ? 1.5 : 1.8, alpha: 0.88 });
+    }
+  }
+
   function drawEnemy(enemy) {
     if (enemy.dead && enemy.deathTimer <= 0) return;
     const library = getPixelSpriteLibrary();
     const sprite = library.enemies[enemy.type] || library.enemies.swordsman;
     const alpha = enemy.dead ? clamp(enemy.deathTimer / 0.45, 0, 1) : 1;
+    const animation = getCombatAnimation(enemy);
     ctx.save();
-    ctx.globalAlpha = alpha * 0.45;
-    ctx.fillStyle = '#000000';
+    ctx.globalAlpha = alpha * 0.32;
+    ctx.fillStyle = '#1E1A18';
     ctx.beginPath();
     ctx.ellipse(enemy.x, enemy.y + 14, enemy.def.radius + 5, 7, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(sprite, enemy.x, enemy.y, 0, { scale: 2.5, alpha, flash: enemy.hitFlash > 0, flipX: Math.cos(enemy.facing) < 0 ? -1 : 1 });
+    drawPixelSprite(sprite, enemy.x, enemy.y, 0, {
+      scale: 2.5,
+      alpha,
+      flash: enemy.hitFlash > 0,
+      flipX: Math.cos(enemy.facing) < 0 ? -1 : 1,
+      ...animation
+    });
+    drawEnemyWeapon(enemy);
     if (!enemy.dead && enemy.hp < enemy.maxHp) {
-      ctx.fillStyle = '#17141a';
+      ctx.fillStyle = '#1E1A18';
       ctx.fillRect(Math.round(enemy.x - 18), Math.round(enemy.y - 34), 36, 4);
-      ctx.fillStyle = '#b02626';
+      ctx.fillStyle = '#B83227';
       ctx.fillRect(Math.round(enemy.x - 18), Math.round(enemy.y - 34), Math.round(36 * (enemy.hp / enemy.maxHp)), 4);
     }
   }
+
   function drawEntities() {
     const entities = world.enemies.filter((enemy) => !enemy.dead || enemy.deathTimer > 0).map((enemy) => ({ y: enemy.y, draw: () => drawEnemy(enemy) }));
     if (world.boss && (!world.boss.dead || world.boss.deathTimer > 0)) entities.push({ y: world.boss.y, draw: drawBoss });
@@ -4162,46 +4995,48 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       if (enemy.dead || enemy.state !== 'WINDUP') continue;
       const def = enemy.def;
       const progress = clamp(enemy.stateTime / def.telegraph, 0, 1);
+      const style = def.attackStyle || (def.ranged ? 'ranged' : enemy.type === 'lancer' ? 'line' : 'melee');
       ctx.save();
       ctx.globalAlpha = 0.45 + progress * 0.45;
-      ctx.fillStyle = 'rgba(225, 45, 35, 0.28)';
-      ctx.strokeStyle = 'rgba(255, 120, 85, 0.9)';
+      ctx.fillStyle = 'rgba(184, 50, 39, 0.24)';
+      ctx.strokeStyle = 'rgba(244, 196, 48, 0.95)';
       ctx.lineWidth = 2;
-      if (enemy.type === 'swordsman') {
+      if (style === 'melee') {
         ctx.beginPath();
         ctx.moveTo(enemy.x, enemy.y);
-        ctx.arc(enemy.x, enemy.y, def.range, enemy.facing - def.arc / 2, enemy.facing + def.arc / 2);
+        ctx.arc(enemy.x, enemy.y, def.range || 62, enemy.facing - (def.arc || Math.PI * 0.6) / 2, enemy.facing + (def.arc || Math.PI * 0.6) / 2);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-      } else if (enemy.type === 'lancer') {
+      } else if (style === 'line' || style === 'lunge') {
+        const length = def.length || def.lungeDistance || 145;
+        const width = def.width || 36;
         ctx.translate(enemy.x, enemy.y);
         ctx.rotate(enemy.facing);
-        ctx.fillRect(0, -def.width / 2, def.length, def.width);
-        ctx.strokeRect(0, -def.width / 2, def.length, def.width);
+        ctx.fillRect(0, -width / 2, length, width);
+        ctx.strokeRect(0, -width / 2, length, width);
         ctx.beginPath();
-        ctx.moveTo(def.length - 14, 0);
-        ctx.lineTo(def.length, 0);
+        ctx.moveTo(length - 14, 0);
+        ctx.lineTo(length, 0);
         ctx.stroke();
       } else {
+        const angle = Number.isFinite(enemy.aimAngle) ? enemy.aimAngle : enemy.facing;
+        const targetX = Number.isFinite(enemy.targetX) ? enemy.targetX : player.x;
+        const targetY = Number.isFinite(enemy.targetY) ? enemy.targetY : player.y;
+        const count = def.projectileCount || 1;
+        for (let i = 0; i < count; i += 1) {
+          const shotAngle = angle + (i - (count - 1) / 2) * (def.spread || 0);
+          ctx.beginPath();
+          ctx.moveTo(enemy.x, enemy.y);
+          ctx.lineTo(enemy.x + Math.cos(shotAngle) * 260, enemy.y + Math.sin(shotAngle) * 260);
+          ctx.stroke();
+        }
         ctx.beginPath();
-        ctx.moveTo(enemy.x, enemy.y);
-        ctx.lineTo(player.x, player.y);
-        ctx.stroke();
-        const arrowAngle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
-        const arrowX = enemy.x + (player.x - enemy.x) * 0.65;
-        const arrowY = enemy.y + (player.y - enemy.y) * 0.65;
-        ctx.beginPath();
-        ctx.moveTo(arrowX - Math.cos(arrowAngle) * 11 - Math.sin(arrowAngle) * 6, arrowY - Math.sin(arrowAngle) * 11 + Math.cos(arrowAngle) * 6);
-        ctx.lineTo(arrowX, arrowY);
-        ctx.lineTo(arrowX - Math.cos(arrowAngle) * 11 + Math.sin(arrowAngle) * 6, arrowY - Math.sin(arrowAngle) * 11 - Math.cos(arrowAngle) * 6);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(player.x, player.y, 22 + progress * 8, 0, Math.PI * 2);
+        ctx.arc(targetX, targetY, 22 + progress * 8, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       }
-      ctx.fillStyle = '#ff8a65';
+      ctx.fillStyle = '#8C2318';
       ctx.font = 'bold 16px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('!', enemy.x, enemy.y - 42);
@@ -4214,7 +5049,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.globalCompositeOperation = 'lighter';
     for (const orb of soulOrbs) {
       const kind = orb.kind || 'souls';
-      const color = kind === 'heart' ? '#b02626' : kind === 'stamina' ? '#429452' : COLORS.souls;
+      const color = kind === 'heart' ? '#B83227' : kind === 'stamina' ? '#F4C430' : '#5EA69A';
       const pulse = 1 + Math.sin(orb.phase) * 0.15;
       ctx.fillStyle = color;
       const x = Math.round(orb.x);
@@ -4299,24 +5134,34 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       const angle = i * Math.PI * 2 / 10;
       const x = bonfire.x + Math.cos(angle) * (bonfire.r * 0.65);
       const y = bonfire.y + Math.sin(angle) * (bonfire.r * 0.38);
-      ctx.fillStyle = i % 2 ? '#484d56' : '#6b645f';
+      ctx.fillStyle = i % 2 ? '#8C2318' : '#D8B77A';
       ctx.fillRect(Math.round(x - 4), Math.round(y - 3), 8, 6);
     }
     ctx.restore();
     drawPixelSprite(library.bonfire[frame], bonfire.x, bonfire.y - 12, 0, { scale: 3 });
+    drawBanhChung(bonfire.x + 52, bonfire.y + 12, 0.9);
+    drawLantern(bonfire.x - 48, bonfire.y - 38, '#B83227', 0.9, Math.sin(worldTime * 1.8) * 0.08);
+    drawLantern(bonfire.x + 48, bonfire.y - 42, '#F4C430', 0.9, Math.sin(worldTime * 1.8 + 1) * 0.08);
   }
 
   function drawChest() {
     const chest = world.chest;
     const opened = isChestOpened();
     ctx.save();
-    ctx.globalAlpha = 0.45;
-    ctx.fillStyle = '#000000';
+    ctx.globalAlpha = 0.32;
+    ctx.fillStyle = '#1E1A18';
     ctx.beginPath();
     ctx.ellipse(chest.x, chest.y + 13, 25, 8, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(getPixelSpriteLibrary().props.chest, chest.x, chest.y, 0, { scale: 2.5, alpha: opened ? 0.62 : 1 });
+    drawPixelSprite(getPixelSpriteLibrary().props.lixi || getPixelSpriteLibrary().props.chest, chest.x, chest.y, 0, { scale: 3, alpha: opened ? 0.62 : 1 });
+    if (!opened) {
+      ctx.fillStyle = '#F4C430';
+      for (let i = 0; i < 4; i += 1) {
+        const angle = worldTime * 2 + i * Math.PI / 2;
+        ctx.fillRect(Math.round(chest.x + Math.cos(angle) * 28), Math.round(chest.y + Math.sin(angle) * 20), 3, 3);
+      }
+    }
   }
 
   function drawInteractables() {
@@ -4325,17 +5170,48 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
   function drawTorch(torch) {
     const library = getPixelSpriteLibrary();
+    const palette = world.palette || COLORS;
     const frame = Math.floor(worldTime * 10 + torch.x * 0.01) % library.torches.length;
-    drawPixelSprite(library.torches[frame], torch.x, torch.y - 8, 0, { scale: 3 });
+    drawPixelSprite(library.torches[frame], torch.x, torch.y - 18, 0, { scale: 1.8 });
+    drawLantern(torch.x, torch.y - 8, palette.accent || '#B83227', 0.65, Math.sin(worldTime * 2 + torch.x) * 0.06);
     ctx.save();
-    ctx.fillStyle = COLORS.fireBody;
+    ctx.fillStyle = '#F4C430';
     for (let i = 0; i < 2; i += 1) {
       const x = torch.x + Math.sin(worldTime * 3 + i * 4) * 7;
-      const y = torch.y - 20 - ((worldTime * 18 + i * 13) % 18);
+      const y = torch.y - 28 - ((worldTime * 18 + i * 13) % 18);
       ctx.fillRect(Math.round(x), Math.round(y), 2, 3);
     }
     ctx.restore();
   }
+
+  function drawStageDecor() {
+    const arena = world.bossArena;
+    if (!arena) return;
+    const palette = world.palette || COLORS;
+    for (const side of [0, 1]) {
+      const x = side === 0 ? arena.x + 34 : arena.x + arena.w - 34;
+      const y = arena.y + 86;
+      ctx.save();
+      ctx.fillStyle = palette.accent || '#B83227';
+      ctx.fillRect(Math.round(x - 12), Math.round(y), 24, 92);
+      ctx.strokeStyle = '#F4C430';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(Math.round(x - 12), Math.round(y), 24, 92);
+      ctx.fillStyle = '#F4C430';
+      ctx.fillRect(Math.round(x - 6), Math.round(y + 16), 12, 3);
+      ctx.fillRect(Math.round(x - 6), Math.round(y + 34), 12, 3);
+      ctx.fillRect(Math.round(x - 6), Math.round(y + 52), 12, 3);
+      ctx.restore();
+      drawLantern(x, y - 22, side === 0 ? '#B83227' : '#F4C430', 0.85, Math.sin(worldTime * 1.5 + side) * 0.07);
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const x = arena.x + 70 + (i % 4) * (arena.w - 140) / 3;
+      const y = i < 4 ? arena.y + 34 : arena.y + arena.h - 34;
+      ctx.fillStyle = i % 2 ? '#F4C430' : '#F2A7B5';
+      ctx.fillRect(Math.round(x), Math.round(y), 5, 4);
+    }
+  }
+
   function drawAfterimages() {
     const library = getPixelSpriteLibrary();
     for (const image of afterimages) {
@@ -4351,7 +5227,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     for (let i = 0; i < player.cloak.length; i += 1) {
       const segment = player.cloak[i];
       const size = 10 - i * 2;
-      ctx.fillStyle = i === 0 ? COLORS.cloak : i === 1 ? '#741c22' : '#5e181d';
+      ctx.fillStyle = i === 0 ? '#B83227' : i === 1 ? '#8C2318' : '#1E4D45';
       ctx.fillRect(Math.round(segment.x - size / 2), Math.round(segment.y - size / 2), size, size);
     }
     ctx.restore();
@@ -4432,33 +5308,89 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function drawProjectiles() {
     for (const projectile of projectiles) {
       const angle = Math.atan2(projectile.vy, projectile.vx);
+      const kind = projectile.kind || 'arrow';
       ctx.save();
-      ctx.translate(projectile.x, projectile.y);
+      ctx.translate(Math.round(projectile.x), Math.round(projectile.y));
       ctx.rotate(angle);
-      ctx.strokeStyle = 'rgba(255, 153, 51, 0.48)';
-      ctx.lineWidth = 4;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-22, 0);
-      ctx.lineTo(-7, 0);
-      ctx.stroke();
-      ctx.strokeStyle = COLORS.armorLight;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-13, 0);
-      ctx.lineTo(10, 0);
-      ctx.stroke();
-      ctx.fillStyle = COLORS.fireBody;
-      ctx.beginPath();
-      ctx.moveTo(16, 0);
-      ctx.lineTo(6, -5);
-      ctx.lineTo(6, 5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = COLORS.fireCore;
-      ctx.beginPath();
-      ctx.arc(9, 0, 2.2, 0, Math.PI * 2);
-      ctx.fill();
+      if (kind === 'fireball' || kind === 'firecracker') {
+        ctx.fillStyle = 'rgba(184, 50, 39, 0.28)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#B83227';
+        ctx.beginPath();
+        ctx.arc(0, 0, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#F4C430';
+        ctx.beginPath();
+        ctx.arc(2, 0, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF1B8';
+        ctx.fillRect(3, -2, 4, 4);
+      } else if (kind === 'lantern') {
+        ctx.fillStyle = 'rgba(244, 196, 48, 0.25)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 17, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#B83227';
+        ctx.fillRect(-8, -10, 16, 20);
+        ctx.strokeStyle = '#F4C430';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-8, -10, 16, 20);
+        ctx.fillStyle = '#FFF1B8';
+        ctx.fillRect(-3, -5, 6, 10);
+      } else if (kind === 'venom') {
+        ctx.fillStyle = 'rgba(46, 111, 101, 0.30)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#5EA69A';
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#D7E7E2';
+        ctx.fillRect(-2, -5, 4, 4);
+      } else if (kind === 'leaf' || kind === 'wind') {
+        ctx.fillStyle = kind === 'wind' ? '#5EA69A' : '#F2A7B5';
+        ctx.beginPath();
+        ctx.moveTo(13, 0);
+        ctx.lineTo(-7, -7);
+        ctx.lineTo(-3, 0);
+        ctx.lineTo(-7, 7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#2E6F65';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-8, 0);
+        ctx.lineTo(12, 0);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(184, 50, 39, 0.48)';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-22, 0);
+        ctx.lineTo(-7, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#D6DCE3';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-13, 0);
+        ctx.lineTo(10, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#F4C430';
+        ctx.beginPath();
+        ctx.moveTo(16, 0);
+        ctx.lineTo(6, -5);
+        ctx.lineTo(6, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#FFF1B8';
+        ctx.beginPath();
+        ctx.arc(9, 0, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
   }
@@ -4492,14 +5424,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         ctx.restore();
         continue;
       }
-      ctx.strokeStyle = effect.color || `rgba(214, 220, 227, ${alpha * 0.72})`;
+      ctx.strokeStyle = effect.color || `rgba(255, 241, 184, ${alpha * 0.92})`;
       ctx.globalAlpha = effect.color ? alpha * 0.72 : 1;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(effect.x, effect.y, effect.range, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
       ctx.stroke();
       if (!effect.color) {
-        ctx.strokeStyle = `rgba(155, 227, 245, ${alpha * 0.25})`;
+        ctx.strokeStyle = `rgba(244, 196, 48, ${alpha * 0.38})`;
         ctx.lineWidth = 8;
         ctx.beginPath();
         ctx.arc(effect.x, effect.y, effect.range - 5, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
@@ -4535,9 +5467,11 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function drawAsh() {
     for (const p of particles) {
       if (p.space !== 'screen') continue;
-      ctx.fillStyle = `rgba(230, 208, 166, ${p.alpha})`;
-      ctx.fillRect(p.x, p.y, p.size, p.size);
+      ctx.fillStyle = p.color || `rgba(244, 196, 48, ${p.alpha})`;
+      ctx.globalAlpha = p.alpha;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.max(2, Math.round(p.size)), Math.max(2, Math.round(p.size * 0.65)));
     }
+    ctx.globalAlpha = 1;
   }
 
   function drawVignette() {
@@ -4546,7 +5480,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72
     );
     gradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    gradient.addColorStop(1, 'rgba(0, 0, 0, 0.58)');
+    gradient.addColorStop(1, 'rgba(30, 26, 24, 0.28)');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, viewW, viewH);
   }
@@ -4602,15 +5536,15 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     miniCtx.strokeStyle = 'rgba(239, 227, 202, 0.25)';
     miniCtx.lineWidth = 1;
     miniCtx.strokeRect(ox + camera.x * scale, oy + camera.y * scale, view.width * scale, view.height * scale);
-    miniCtx.fillStyle = '#ff9933';
+    miniCtx.fillStyle = '#F4C430';
     miniCtx.beginPath();
     miniCtx.arc(ox + world.bonfire.x * scale, oy + world.bonfire.y * scale, 2, 0, Math.PI * 2);
     miniCtx.fill();
-    miniCtx.fillStyle = isChestOpened() ? '#7d6847' : '#f2c14e';
+    miniCtx.fillStyle = isChestOpened() ? '#8C2318' : '#F4C430';
     miniCtx.beginPath();
     miniCtx.arc(ox + world.chest.x * scale, oy + world.chest.y * scale, 1.8, 0, Math.PI * 2);
     miniCtx.fill();
-    miniCtx.fillStyle = '#ff4d2e';
+    miniCtx.fillStyle = '#B83227';
     for (const enemy of world.enemies) {
       if (enemy.dead) continue;
       miniCtx.beginPath();
@@ -4622,7 +5556,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       miniCtx.arc(ox + world.boss.x * scale, oy + world.boss.y * scale, 2.8, 0, Math.PI * 2);
       miniCtx.fill();
     }
-    miniCtx.fillStyle = '#9be3f5';
+    miniCtx.fillStyle = '#5EA69A';
     for (const orb of soulOrbs) {
       miniCtx.beginPath();
       miniCtx.arc(ox + orb.x * scale, oy + orb.y * scale, 1.2, 0, Math.PI * 2);
@@ -4661,6 +5595,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.save();
     ctx.translate(-cameraX, -cameraY);
     drawDecals();
+    drawWorldMechanics();
+    drawStageDecor();
     drawMistGate();
     drawTelegraphs();
     drawBossTelegraph();
@@ -4717,6 +5653,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       toastTimer = Math.max(0, toastTimer - dt);
       if (toastTimer === 0) toastElement.classList.remove('visible');
     }
+    if (stageBannerTimer > 0) {
+      stageBannerTimer = Math.max(0, stageBannerTimer - dt);
+      if (stageBannerTimer === 0) stageBannerElement.classList.add('hidden');
+    }
     if (uiState === UI_STATES.PLAYING) {
       if (player.dying) {
         deathSlowTimer -= dt;
@@ -4742,6 +5682,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       if (!player.dying) {
         updateEnemies(dt);
         updateBoss(dt);
+        updateWorldMechanics(dt);
         updateProjectiles(dt);
         updateSoulOrbs(dt);
         updateDamageNumbers(dt);
@@ -4796,6 +5737,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   window.addEventListener('touchstart', ensureAudio, { capture: true });
   window.addEventListener('popstate', handleHardwareBack);
 
+  buildStageCards();
   for (const button of document.querySelectorAll('[data-action]')) {
     button.addEventListener('click', (event) => {
       event.preventDefault();
