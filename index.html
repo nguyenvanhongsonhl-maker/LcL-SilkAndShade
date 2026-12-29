@@ -622,7 +622,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   .setting-row input[type="range"] { width: 110px; }
 }
 #toast {
-  position: absolute;
+  position: fixed;
+  z-index: 70;
   top: 18%;
   left: 50%;
   transform: translateX(-50%);
@@ -768,7 +769,6 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       <button type="button" class="icon-button" data-action="pause" aria-label="Tạm dừng">||</button>
     </div>
     <div id="fps-counter" class="hidden">FPS 60</div>
-    <div id="toast" role="status"></div>
     <div id="boss-hud" class="hidden">
       <div id="boss-name">Vệ Binh Thiết Cốt</div>
       <div class="bar boss-bar">
@@ -785,6 +785,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     <button type="button" class="touch-button" id="btn-act" aria-label="Uống Estus"><span class="button-label" id="act-label">ESTUS</span><span class="button-key" id="act-key">Q</span><span class="context-label" id="act-context-label"></span></button>
   </div>
 </div>
+<div id="toast" role="status"></div>
 <div id="ui-root">
   <section id="screen-lobby" class="screen lobby-screen hidden">
     <div class="lobby-brand">
@@ -911,6 +912,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         <span>Souls: <strong id="bonfire-souls">0</strong></span>
         <span>Nâng tiếp theo: <strong id="bonfire-cost">100</strong></span>
       </div>
+      <p class="keyboard-help">Nghỉ tại Lửa trại sẽ hồi máu, Estus và lưu điểm hồi sinh.</p>
       <div class="upgrade-row">
         <span>Sinh Lực<br><small id="upgrade-vit-level">Cấp 0</small></span>
         <span id="upgrade-vit-stats">HP 120 → 145</span>
@@ -1306,7 +1308,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   world.boss = null;
   world.bossActive = false;
   world.bossDefeated = false;
-  world.mistGate = { x: 2780, y: 590, w: 20, h: 220, closed: false };
+  world.mistGate = { x: 2700, y: 520, w: 120, h: 360, closed: false };
   const player = {
     x: world.spawn.x,
     y: world.spawn.y,
@@ -1599,6 +1601,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         if (resolveCircleCircle(body, pillar)) hit = true;
       }
       if (stage.mistGate?.closed && resolveCircleAabb(body, stage.mistGate)) hit = true;
+      if (stage.mistGate?.closed && body === player) {
+        const minX = stage.mistGate.x + stage.mistGate.w + body.r;
+        if (body.x < minX) {
+          body.x = minX;
+          hit = true;
+        }
+      }
       if (!hit) break;
     }
   }
@@ -1739,6 +1748,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     };
     world.bossActive = true;
     world.mistGate.closed = true;
+    collideWorld(player, world);
     world.targets = [...world.enemies, world.boss];
     showToast('CỔNG SƯƠNG ĐÃ ĐÓNG • BOSS XUẤT HIỆN');
     addScreenShake(12);
@@ -1901,7 +1911,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     saveData.progress.respawn = { stage: saveData.currentStage, x: world.bonfire.x, y: world.bonfire.y };
     saveData.progress.bonfireLit = true;
     persistSave();
-    showToast(firstRest ? 'ĐÃ THẮP LỬA TRẠI' : 'ĐÃ LƯU TẠI LỬA TRẠI');
+    showToast(firstRest ? 'ĐÃ THẮP LỬA TRẠI • ĐÃ LƯU' : 'ĐÃ LƯU TẠI LỬA TRẠI');
     clearInput();
     transitionTo(UI_STATES.BONFIRE_MENU);
   }
@@ -1980,7 +1990,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (interaction?.type === 'bonfire') {
       label.textContent = 'LỬA';
       key.textContent = 'Q';
-      context.textContent = 'Nghỉ ngơi';
+      context.textContent = 'Nghỉ & lưu';
       button.setAttribute('aria-label', 'Nghỉ tại Lửa trại');
     } else if (interaction?.type === 'chest') {
       label.textContent = saveData.progress.chestOpened ? 'ĐÃ MỞ' : 'MỞ';
