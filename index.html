@@ -702,6 +702,33 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 .upgrade-row small { color: rgba(239, 227, 202, 0.5); }
 .upgrade-row .ui-button { min-width: 46px; min-height: 42px; padding: 6px 12px; font-size: 20px; }
 .upgrade-row .ui-button:disabled { opacity: 0.35; }
+#boss-hud {
+  position: absolute;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  text-align: center;
+  pointer-events: none;
+}
+#boss-name {
+  margin-bottom: 5px;
+  color: #e6d0a6;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 8px #000;
+}
+.boss-bar { height: 14px; border-color: #a88952; }
+.boss-bar .bar-fill:not(.delayed) { background: #941d1d; }
+.boss-bar .delayed { background: #f2e3b0; }
+.victory-title { color: #f2c14e; }
+.boss-stats {
+  margin: 18px 0;
+  color: rgba(239, 227, 202, 0.72);
+  font-size: 13px;
+  line-height: 1.8;
+}
 </style>
 </head>
 <body>
@@ -742,6 +769,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     </div>
     <div id="fps-counter" class="hidden">FPS 60</div>
     <div id="toast" role="status"></div>
+    <div id="boss-hud" class="hidden">
+      <div id="boss-name">Vệ Binh Thiết Cốt</div>
+      <div class="bar boss-bar">
+        <div class="bar-fill delayed" id="boss-hp-delayed"></div>
+        <div class="bar-fill" id="boss-hp-fill"></div>
+      </div>
+    </div>
     <div class="bottom-hint">J chém • K nặng • Space lăn • Q estus • Esc tạm dừng</div>
   </div>
   <div id="touch-controls">
@@ -893,6 +927,17 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         <button type="button" class="ui-button" data-action="upgrade" data-stat="str" aria-label="Nâng Sức Mạnh">+</button>
       </div>
       <div class="menu-actions"><button type="button" class="ui-button primary" data-action="close-bonfire">ĐỨNG DẬY</button></div>
+    </div>
+  </section>
+
+  <section id="screen-victory" class="screen pause-screen hidden">
+    <div class="death-content">
+      <h2 class="death-title victory-title">BOSS FELLED</h2>
+      <p class="boss-stats" id="boss-stats"></p>
+      <div class="menu-actions">
+        <button type="button" class="ui-button primary" data-action="next-stage">SANG MÀN TIẾP</button>
+        <button type="button" class="ui-button" data-action="lobby-victory">VỀ SẢNH</button>
+      </div>
     </div>
   </section>
 
@@ -1067,6 +1112,19 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     }
   });
 
+  const BOSS_DEFS = Object.freeze({
+    ironbone: {
+      name: 'Vệ Binh Thiết Cốt', hp: 950, radius: 34, reward: 500, speed: 105,
+      color: '#2b2435', bronze: '#b08748', eye: '#ff5a26',
+      moves: [
+        { id: 'sweep', type: 'arc', telegraph: 0.70, active: 0.18, recover: 0.85, damage: 32, arc: 165 * Math.PI / 180, range: 135 },
+        { id: 'slam', type: 'line', telegraph: 0.82, active: 0.16, recover: 1.05, damage: 42, length: 185, width: 52 },
+        { id: 'lunge', type: 'lunge', telegraph: 0.68, active: 0.22, recover: 0.90, damage: 28, distance: 320 },
+        { id: 'judgment', type: 'circle', telegraph: 0.95, active: 0.20, recover: 1.15, damage: 38, radius: 165, phase: 2 }
+      ]
+    }
+  });
+
   const UI_TEXT = Object.freeze({
     portrait: 'Xoay ngang điện thoại để tiếp tục hành trình',
     stage: 'Màn 1 — Thành Trì Tro Tàn'
@@ -1111,7 +1169,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   });
 
   let settings = { ...DEFAULT_SETTINGS };
-  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
+  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
   let hasValidSave = false;
   let uiState = UI_STATES.BOOT;
   let settingsReturnState = UI_STATES.LOBBY;
@@ -1132,6 +1190,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     [UI_STATES.SETTINGS]: document.getElementById('screen-settings'),
     [UI_STATES.PAUSED]: document.getElementById('screen-pause'),
     [UI_STATES.BONFIRE_MENU]: document.getElementById('screen-bonfire'),
+    [UI_STATES.BOSS_VICTORY]: document.getElementById('screen-victory'),
     [UI_STATES.DEAD]: document.getElementById('screen-dead')
   };
   const hudElement = document.getElementById('hud');
@@ -1146,6 +1205,11 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   const toastElement = document.getElementById('toast');
   const deadSoulsElement = document.getElementById('dead-souls');
   const deadButtonsElement = document.getElementById('dead-buttons');
+  const bossHudElement = document.getElementById('boss-hud');
+  const bossNameElement = document.getElementById('boss-name');
+  const bossHpFillElement = document.getElementById('boss-hp-fill');
+  const bossHpDelayedElement = document.getElementById('boss-hp-delayed');
+  const bossStatsElement = document.getElementById('boss-stats');
 
   loadSave();
 
@@ -1204,6 +1268,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   let soulsPulse = 0;
   let deathSlowTimer = 0;
   let deathButtonTimer = 0;
+  let bossVictoryTimer = 0;
 
   function getUpgradeLevel(stat) {
     return saveData.progress.upgrades && Number.isFinite(Number(saveData.progress.upgrades[stat])) ? Number(saveData.progress.upgrades[stat]) : 0;
@@ -1238,7 +1303,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   world.spawnPoints = [...STAGE_DATA[0].enemies];
   world.enemies = [];
   world.targets = world.enemies;
+  world.boss = null;
   world.bossActive = false;
+  world.bossDefeated = false;
+  world.mistGate = { x: 2780, y: 590, w: 20, h: 220, closed: false };
   const player = {
     x: world.spawn.x,
     y: world.spawn.y,
@@ -1530,6 +1598,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       for (const pillar of stage.pillars) {
         if (resolveCircleCircle(body, pillar)) hit = true;
       }
+      if (stage.mistGate?.closed && resolveCircleAabb(body, stage.mistGate)) hit = true;
       if (!hit) break;
     }
   }
@@ -1637,6 +1706,183 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       if (slashEffects[i].life <= 0) slashEffects.splice(i, 1);
     }
     if (particles.length > CONFIG.maxParticles) particles.length = CONFIG.maxParticles;
+  }
+
+  function spawnBoss() {
+    if (world.boss || world.bossDefeated) return;
+    const def = BOSS_DEFS.ironbone;
+    world.boss = {
+      isBoss: true,
+      type: 'ironbone',
+      def,
+      x: 3300,
+      y: 700,
+      r: def.radius,
+      hp: def.hp,
+      maxHp: def.hp,
+      hpDelayed: def.hp,
+      delayedHpTimer: 0,
+      phase: 1,
+      state: 'IDLE',
+      stateTime: 0,
+      facing: Math.PI,
+      attackCooldown: 0.4,
+      moveCursor: 0,
+      currentMove: null,
+      hitFlash: 0,
+      dead: false,
+      deathTimer: 0,
+      lungeHit: false,
+      lungeDirX: -1,
+      lungeDirY: 0,
+      dustTimer: 0
+    };
+    world.bossActive = true;
+    world.mistGate.closed = true;
+    world.targets = [...world.enemies, world.boss];
+    showToast('CỔNG SƯƠNG ĐÃ ĐÓNG • BOSS XUẤT HIỆN');
+    addScreenShake(12);
+  }
+
+  function resetBossEncounter() {
+    world.boss = null;
+    world.bossActive = false;
+    world.mistGate.closed = false;
+    world.targets = world.enemies;
+    bossVictoryTimer = 0;
+  }
+
+  function updateBossTrigger() {
+    if (world.bossDefeated || world.boss || player.dying) return;
+    if (player.x > 2790 && player.y >= 260 && player.y <= 1140) spawnBoss();
+  }
+
+  function chooseBossMove(boss, distance) {
+    const moves = boss.def.moves.filter((move) => !move.phase || move.phase <= boss.phase);
+    let move;
+    if (distance > 240) move = moves.find((item) => item.type === 'lunge') || moves[boss.moveCursor % moves.length];
+    else move = moves[boss.moveCursor % moves.length];
+    boss.moveCursor = (boss.moveCursor + 1) % moves.length;
+    boss.currentMove = move;
+    boss.state = 'WINDUP';
+    boss.stateTime = 0;
+  }
+
+  function performBossAttack(boss) {
+    const move = boss.currentMove;
+    if (!move) return;
+    if (move.type === 'arc') {
+      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: '#ff5a26' });
+      if (playerInArc(boss, move.range, move.arc)) damagePlayer(move.damage, boss.x, boss.y);
+    } else if (move.type === 'line') {
+      slashEffects.push({ kind: 'line', x: boss.x, y: boss.y, angle: boss.facing, length: move.length, width: move.width, life: 0.22, maxLife: 0.22, color: '#ff5a26' });
+      const dx = player.x - boss.x;
+      const dy = player.y - boss.y;
+      const forward = dx * Math.cos(boss.facing) + dy * Math.sin(boss.facing);
+      const side = Math.abs(-dx * Math.sin(boss.facing) + dy * Math.cos(boss.facing));
+      if (forward > 0 && forward <= move.length + player.r && side <= move.width / 2 + player.r) damagePlayer(move.damage, boss.x, boss.y);
+    } else if (move.type === 'lunge') {
+      boss.lungeDirX = Math.cos(boss.facing);
+      boss.lungeDirY = Math.sin(boss.facing);
+      boss.lungeHit = false;
+      boss.dustTimer = 0;
+      spawnDust(boss.x, boss.y, 10);
+    } else if (move.type === 'circle') {
+      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius, life: 0.30, maxLife: 0.30, color: '#ff5a26' });
+      if (Math.hypot(player.x - boss.x, player.y - boss.y) <= move.radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
+    }
+  }
+
+  function updateBoss(dt) {
+    const boss = world.boss;
+    if (!boss) return;
+    if (boss.dead) {
+      boss.deathTimer = Math.max(0, boss.deathTimer - dt);
+      return;
+    }
+    if (boss.delayedHpTimer > 0) boss.delayedHpTimer = Math.max(0, boss.delayedHpTimer - dt);
+    else if (boss.hpDelayed > boss.hp) boss.hpDelayed = Math.max(boss.hp, boss.hpDelayed - 90 * dt);
+    else boss.hpDelayed = boss.hp;
+    boss.hitFlash = Math.max(0, boss.hitFlash - dt);
+    if (player.dying) return;
+
+    if (boss.hp <= boss.maxHp * 0.5 && boss.phase === 1) {
+      boss.phase = 2;
+      showToast('VỆ BINH THIẾT CỐT — PHA 2');
+      addScreenShake(12);
+      spawnSparks(boss.x, boss.y, '#ff5a26', 18);
+    }
+
+    const dx = player.x - boss.x;
+    const dy = player.y - boss.y;
+    const distance = Math.hypot(dx, dy);
+    const speed = boss.def.speed * (boss.phase === 2 ? 1.18 : 1);
+    const actionSpeed = boss.phase === 2 ? 1.18 : 1;
+    if (boss.state === 'IDLE') {
+      boss.stateTime += dt;
+      if (boss.stateTime >= 0.4) {
+        boss.state = 'CHASE';
+        boss.stateTime = 0;
+      }
+    } else if (boss.state === 'CHASE') {
+      boss.facing = Math.atan2(dy, dx);
+      boss.attackCooldown = Math.max(0, boss.attackCooldown - dt);
+      if (distance > 180) moveEnemy(boss, dx, dy, speed, dt);
+      if (boss.attackCooldown <= 0) chooseBossMove(boss, distance);
+    } else if (boss.state === 'WINDUP') {
+      boss.stateTime += dt * actionSpeed;
+      if (boss.stateTime >= boss.currentMove.telegraph) {
+        boss.state = 'ATTACK';
+        boss.stateTime = 0;
+        performBossAttack(boss);
+      }
+    } else if (boss.state === 'ATTACK') {
+      boss.stateTime += dt * actionSpeed;
+      const move = boss.currentMove;
+      if (move.type === 'lunge' && boss.stateTime <= move.active) {
+        const step = (move.distance / move.active) * dt * actionSpeed;
+        boss.x += boss.lungeDirX * step;
+        boss.y += boss.lungeDirY * step;
+        collideWorld(boss, world);
+        boss.dustTimer -= dt;
+        if (boss.dustTimer <= 0) {
+          spawnDust(boss.x, boss.y, 2);
+          boss.dustTimer = 0.06;
+        }
+        if (!boss.lungeHit && Math.hypot(player.x - boss.x, player.y - boss.y) < boss.r + player.r + 12) {
+          damagePlayer(move.damage, boss.x, boss.y);
+          boss.lungeHit = true;
+        }
+      }
+      if (boss.stateTime >= move.active) {
+        boss.state = 'RECOVER';
+        boss.stateTime = 0;
+      }
+    } else if (boss.state === 'RECOVER') {
+      boss.stateTime += dt * actionSpeed;
+      if (boss.stateTime >= boss.currentMove.recover) {
+        boss.state = 'CHASE';
+        boss.stateTime = 0;
+        boss.attackCooldown = 0.25;
+        boss.currentMove = null;
+      }
+    }
+  }
+
+  function showBossVictory() {
+    if (uiState === UI_STATES.BOSS_VICTORY) return;
+    uiState = UI_STATES.BOSS_VICTORY;
+    bossVictoryTimer = 0;
+    const kills = world.enemies.filter((enemy) => enemy.dead).length + 1;
+    if (!saveData.progress.bestTimes[1] || stageElapsed < saveData.progress.bestTimes[1]) saveData.progress.bestTimes[1] = stageElapsed;
+    persistSave();
+    bossStatsElement.textContent = `Thời gian: ${formatTime(stageElapsed)} • Quái đã hạ: ${kills} • Số lần chết: ${saveData.progress.deaths[1] || 0} • Souls thưởng: ${BOSS_DEFS.ironbone.reward}`;
+    syncUi();
+  }
+
+  function nextStageAfterVictory() {
+    transitionTo(UI_STATES.STAGE_SELECT);
+    showToast('Màn 2 sẽ mở ở Mốc 7');
   }
 
   function getNearbyInteraction() {
@@ -1842,13 +2088,30 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     spawnSparks(enemy.x, enemy.y, '#ff9933', amount >= 50 ? 10 : 6);
     addHitstop(amount >= 50 ? 0.065 : 0.035);
     addScreenShake(amount >= 50 ? 8 : 4);
+    if (enemy.isBoss) enemy.delayedHpTimer = 0.45;
     if (enemy.hp <= 0) {
       enemy.dead = true;
-      enemy.deathTimer = 0.45;
       enemy.state = 'DEAD';
-      spawnSoulOrb(enemy.x, enemy.y, enemy.def.reward);
-      addScreenShake(10);
-    } else {
+      if (enemy.isBoss) {
+        enemy.deathTimer = 1.2;
+        world.bossActive = false;
+        world.mistGate.closed = false;
+        world.bossDefeated = true;
+        bossVictoryTimer = 1.2;
+        player.souls += enemy.def.reward;
+        soulsPulse = 0.25;
+        saveData.progress.carriedSouls = player.souls;
+        saveData.progress.totalSouls += enemy.def.reward;
+        saveData.progress.bossDefeated = true;
+        persistSave();
+        showToast('BOSS FELLED');
+        addScreenShake(14);
+      } else {
+        enemy.deathTimer = 0.45;
+        spawnSoulOrb(enemy.x, enemy.y, enemy.def.reward);
+        addScreenShake(10);
+      }
+    } else if (!enemy.isBoss) {
       enemy.state = 'STAGGER';
       enemy.stateTime = 0;
     }
@@ -2058,6 +2321,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     }
     player.souls = 0;
     saveData.progress.carriedSouls = 0;
+    saveData.progress.deaths[saveData.currentStage] = (saveData.progress.deaths[saveData.currentStage] || 0) + 1;
     persistSave();
   }
 
@@ -2085,6 +2349,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     resetCombo();
     projectiles.length = 0;
     deathSlowTimer = 0;
+    resetBossEncounter();
     clearInput();
     updateCamera(0, true);
     transitionTo(UI_STATES.PLAYING);
@@ -2099,7 +2364,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function freshSaveData() {
-    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
+    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
   }
 
   function loadSave() {
@@ -2121,6 +2386,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           deathSoul: progress.deathSoul && typeof progress.deathSoul === 'object' ? progress.deathSoul : null,
           upgrades: { vit: 0, end: 0, str: 0, ...(progress.upgrades && typeof progress.upgrades === 'object' ? progress.upgrades : {}) },
           respawn: progress.respawn && typeof progress.respawn === 'object' ? progress.respawn : null,
+          bossDefeated: Boolean(progress.bossDefeated),
           bonfireLit: Boolean(progress.bonfireLit),
           chestOpened: Boolean(progress.chestOpened),
           estusBonus: Math.max(0, Number(progress.estusBonus) || 0),
@@ -2274,6 +2540,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function goLobby() {
+    resetBossEncounter();
     clearInput();
     transitionTo(UI_STATES.LOBBY);
   }
@@ -2303,7 +2570,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     decals.length = 0;
     damageNumbers.length = 0;
     deathSoulOrb = saveData.progress.deathSoul && saveData.progress.deathSoul.stage === stageId ? { ...saveData.progress.deathSoul } : null;
-    world.bossActive = false;
+    resetBossEncounter();
+    world.bossDefeated = false;
     stageElapsed = 0;
     clearInput();
     updateCamera(0, true);
@@ -2418,6 +2686,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     else if (action === 'delete-progress') deleteProgress();
     else if (action === 'upgrade') upgradeStat(button.dataset.stat);
     else if (action === 'close-bonfire') closeBonfire();
+    else if (action === 'next-stage') nextStageAfterVictory();
+    else if (action === 'lobby-victory') goLobby();
     else if (action === 'respawn-dead') respawnAfterDeath();
     else if (action === 'lobby-dead') goLobby();
     else if (action === 'confirm-cancel') closeConfirm();
@@ -2573,6 +2843,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     else if (uiState === UI_STATES.PLAYING) pauseGame();
     else if (uiState === UI_STATES.PAUSED) resumeGame();
     else if (uiState === UI_STATES.DEAD) goLobby();
+    else if (uiState === UI_STATES.BOSS_VICTORY) goLobby();
     else if (uiState === UI_STATES.BONFIRE_MENU) closeBonfire();
   }
 
@@ -2962,6 +3233,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ui.soulsCount.textContent = String(player.souls);
     ui.soulsCount.style.transform = soulsPulse > 0 ? 'scale(1.25)' : 'scale(1)';
     updateInteractionHud();
+    const showBossHud = world.bossActive && world.boss && !world.boss.dead && (uiState === UI_STATES.PLAYING || uiState === UI_STATES.PAUSED);
+    bossHudElement.classList.toggle('hidden', !showBossHud);
+    if (showBossHud) {
+      bossNameElement.textContent = world.boss.def.name;
+      bossHpFillElement.style.width = `${clamp(world.boss.hp / world.boss.maxHp, 0, 1) * 100}%`;
+      bossHpDelayedElement.style.width = `${clamp(world.boss.hpDelayed / world.boss.maxHp, 0, 1) * 100}%`;
+    }
 
     for (const [type, button] of Object.entries(ui.buttons)) {
       let unavailable = false;
@@ -3005,6 +3283,117 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       ctx.fill();
       ctx.restore();
     }
+  }
+
+  function drawBoss() {
+    const boss = world.boss;
+    if (!boss || (boss.dead && boss.deathTimer <= 0)) return;
+    const def = boss.def;
+    ctx.save();
+    ctx.globalAlpha = boss.dead ? boss.deathTimer / 1.2 : 1;
+    ctx.translate(boss.x, boss.y);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    ctx.beginPath();
+    ctx.ellipse(0, 24, 40, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.rotate(boss.facing);
+    ctx.fillStyle = boss.hitFlash > 0 ? COLORS.armorLight : def.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 30, 38, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = def.bronze;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, 0, 31, -1.2, 1.2);
+    ctx.stroke();
+    ctx.fillStyle = def.bronze;
+    ctx.beginPath();
+    ctx.arc(4, -29, 10, 0, Math.PI * 2);
+    ctx.arc(4, 29, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = def.eye;
+    ctx.beginPath();
+    ctx.arc(20, -7, 3.5, 0, Math.PI * 2);
+    ctx.arc(20, 7, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = boss.phase === 2 ? COLORS.fireBody : COLORS.armorLight;
+    ctx.lineWidth = boss.phase === 2 ? 8 : 5;
+    ctx.globalAlpha *= boss.phase === 2 ? 0.35 : 1;
+    ctx.beginPath();
+    ctx.moveTo(12, 0);
+    ctx.lineTo(58, 0);
+    ctx.stroke();
+    ctx.globalAlpha = boss.dead ? boss.deathTimer / 1.2 : 1;
+    ctx.strokeStyle = boss.phase === 2 ? COLORS.fireCore : COLORS.armorLight;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(12, 0);
+    ctx.lineTo(58, 0);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBossTelegraph() {
+    const boss = world.boss;
+    if (!boss || boss.dead || boss.state !== 'WINDUP' || !boss.currentMove) return;
+    const move = boss.currentMove;
+    const progress = clamp(boss.stateTime / move.telegraph, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = 0.45 + progress * 0.45;
+    ctx.fillStyle = 'rgba(225, 45, 35, 0.28)';
+    ctx.strokeStyle = 'rgba(255, 120, 85, 0.9)';
+    ctx.lineWidth = 3;
+    if (move.type === 'arc') {
+      ctx.beginPath();
+      ctx.moveTo(boss.x, boss.y);
+      ctx.arc(boss.x, boss.y, move.range, boss.facing - move.arc / 2, boss.facing + move.arc / 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (move.type === 'line' || move.type === 'lunge') {
+      const length = move.type === 'lunge' ? move.distance : move.length;
+      const width = move.type === 'lunge' ? 70 : move.width;
+      ctx.translate(boss.x, boss.y);
+      ctx.rotate(boss.facing);
+      ctx.fillRect(0, -width / 2, length, width);
+      ctx.strokeRect(0, -width / 2, length, width);
+      ctx.beginPath();
+      ctx.moveTo(length - 18, 0);
+      ctx.lineTo(length, 0);
+      ctx.stroke();
+    } else if (move.type === 'circle') {
+      ctx.beginPath();
+      ctx.arc(boss.x, boss.y, move.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(boss.x, boss.y, move.radius * progress, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#ff8a65';
+    ctx.font = 'bold 20px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('!', boss.x, boss.y - 54);
+    ctx.restore();
+  }
+
+  function drawMistGate() {
+    const gate = world.mistGate;
+    if (!gate.closed) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(155, 227, 245, 0.16)';
+    ctx.fillRect(gate.x, gate.y, gate.w, gate.h);
+    ctx.strokeStyle = 'rgba(255, 120, 85, 0.85)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(gate.x, gate.y, gate.w, gate.h);
+    for (let i = 0; i < 6; i += 1) {
+      const y = gate.y + ((worldTime * 45 + i * 37) % gate.h);
+      ctx.fillStyle = `rgba(155, 227, 245, ${0.08 + i * 0.02})`;
+      ctx.beginPath();
+      ctx.ellipse(gate.x + gate.w / 2, y, 18, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   function drawEnemy(enemy) {
@@ -3084,6 +3473,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function drawEntities() {
     const entities = world.enemies.filter((enemy) => !enemy.dead || enemy.deathTimer > 0).map((enemy) => ({ y: enemy.y, draw: () => drawEnemy(enemy) }));
+    if (world.boss && (!world.boss.dead || world.boss.deathTimer > 0)) entities.push({ y: world.boss.y, draw: drawBoss });
     entities.push({ y: player.y, draw: drawPlayer });
     entities.sort((a, b) => a.y - b.y);
     for (const entity of entities) entity.draw();
@@ -3465,6 +3855,18 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     for (const effect of slashEffects) {
       const alpha = clamp(effect.life / effect.maxLife, 0, 1);
       ctx.save();
+      if (effect.kind === 'circle') {
+        ctx.strokeStyle = effect.color || '#ff5a26';
+        ctx.globalAlpha = alpha * 0.8;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(effect.x, effect.y, effect.radius * (1.1 - alpha * 0.1), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(225, 45, 35, 0.18)';
+        ctx.fill();
+        ctx.restore();
+        continue;
+      }
       if (effect.kind === 'line') {
         ctx.translate(effect.x, effect.y);
         ctx.rotate(effect.angle);
@@ -3598,6 +4000,11 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       miniCtx.arc(ox + enemy.x * scale, oy + enemy.y * scale, 1.5, 0, Math.PI * 2);
       miniCtx.fill();
     }
+    if (world.boss && !world.boss.dead) {
+      miniCtx.beginPath();
+      miniCtx.arc(ox + world.boss.x * scale, oy + world.boss.y * scale, 2.8, 0, Math.PI * 2);
+      miniCtx.fill();
+    }
     miniCtx.fillStyle = '#9be3f5';
     for (const orb of soulOrbs) {
       miniCtx.beginPath();
@@ -3633,8 +4040,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.translate(-camera.x, -camera.y);
     drawDecals();
     drawInteractables();
+    drawMistGate();
     for (const torch of world.torches) drawTorch(torch);
     drawTelegraphs();
+    drawBossTelegraph();
     drawEntities();
     drawWorldParticles();
     drawSlashEffects();
@@ -3703,11 +4112,17 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       stageElapsed += dt;
       soulsPulse = Math.max(0, soulsPulse - dt);
       updatePlayer(dt);
+      updateBossTrigger();
       if (!player.dying) {
         updateEnemies(dt);
+        updateBoss(dt);
         updateProjectiles(dt);
         updateSoulOrbs(dt);
         updateDamageNumbers(dt);
+      }
+      if (bossVictoryTimer > 0) {
+        bossVictoryTimer = Math.max(0, bossVictoryTimer - dt);
+        if (bossVictoryTimer === 0) showBossVictory();
       }
       updateScreenShake(dt);
       render();
