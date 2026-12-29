@@ -172,6 +172,7 @@ body {
   pointer-events: auto;
   touch-action: none;
   transition: transform 0.06s linear, filter 0.06s linear, border-color 0.06s linear;
+  scale: var(--button-scale, 1);
   --cooldown-angle: 0deg;
 }
 .touch-button::after {
@@ -275,6 +276,351 @@ body {
   .map-panel { transform: scale(0.82); transform-origin: top right; }
   .button-label { font-size: 10px; }
 }
+.hidden { display: none !important; }
+#ui-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.menu-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 4, 6, 0.68);
+  backdrop-filter: blur(2px);
+}
+.pause-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 4, 6, 0.68);
+  backdrop-filter: blur(3px);
+}
+.ui-button, .icon-button, .settings-tab {
+  border: 1px solid var(--line);
+  background: rgba(18, 15, 20, 0.82);
+  color: var(--cream);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 0.06s linear, filter 0.06s linear, border-color 0.06s linear, background 0.06s linear;
+}
+.ui-button {
+  min-width: 180px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 7px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.ui-button small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(239, 227, 202, 0.58);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.ui-button:hover, .icon-button:hover, .settings-tab:hover {
+  border-color: #d4b16e;
+  background: rgba(38, 30, 34, 0.92);
+}
+.ui-button:active, .icon-button:active, .settings-tab:active {
+  transform: scale(0.93);
+  filter: brightness(1.22);
+  border-color: #f2c14e;
+}
+.ui-button:disabled, .icon-button:disabled, .settings-tab:disabled {
+  opacity: 0.42;
+  filter: grayscale(0.7);
+  cursor: default;
+}
+.ui-button.danger { border-color: #a83b3b; color: #f0b4a8; }
+.ui-button.primary { border-color: #d4b16e; color: #fff1b8; }
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.lobby-brand {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: var(--gold);
+  pointer-events: none;
+}
+.lobby-brand h1 {
+  margin: 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-shadow: 0 4px 18px #000;
+}
+.lobby-brand p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  opacity: 0.72;
+}
+.brand-line {
+  width: 180px;
+  height: 1px;
+  margin: 16px auto 0;
+  background: linear-gradient(90deg, transparent, #d4b16e, transparent);
+}
+.lobby-menu {
+  position: absolute;
+  left: calc(24px + env(safe-area-inset-left));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 240px;
+}
+.lobby-menu .ui-button { width: 240px; text-align: left; }
+.lobby-badge {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+  color: rgba(239, 227, 202, 0.68);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.lobby-tools {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  display: flex;
+  gap: 10px;
+}
+.version-label {
+  position: absolute;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  color: rgba(239, 227, 202, 0.45);
+  font-size: 11px;
+}
+.first-hint {
+  position: absolute;
+  left: calc(16px + env(safe-area-inset-left));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  color: rgba(239, 227, 202, 0.45);
+  font-size: 11px;
+}
+.menu-heading {
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  text-align: center;
+}
+.menu-card {
+  width: min(760px, 92vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 22px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(18, 15, 20, 0.94);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.menu-card.centered { text-align: center; }
+.menu-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.stage-cards {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.stage-card {
+  width: 220px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(7, 6, 7, 0.72);
+  text-align: left;
+}
+.stage-card.locked { opacity: 0.55; }
+.stage-thumb {
+  height: 88px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(82, 72, 87, 0.7);
+}
+.stage-card h3 {
+  margin: 0 0 6px;
+  color: var(--cream);
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+.stage-card p { margin: 5px 0; color: rgba(239, 227, 202, 0.65); font-size: 11px; }
+.stage-status { color: #f2c14e; font-size: 11px; }
+.stage-card .ui-button { width: 100%; min-width: 0; margin-top: 10px; }
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.control-item {
+  min-height: 74px;
+  padding: 12px;
+  border: 1px solid rgba(125, 104, 71, 0.65);
+  border-radius: 8px;
+  background: rgba(7, 6, 7, 0.45);
+}
+.control-item strong { display: block; color: var(--gold); margin-bottom: 5px; }
+.control-item span { color: rgba(239, 227, 202, 0.72); font-size: 12px; }
+.keyboard-help {
+  padding: 12px;
+  color: rgba(239, 227, 202, 0.72);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.keyboard-help kbd {
+  display: inline-block;
+  min-width: 28px;
+  margin: 2px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #252229;
+  color: var(--cream);
+  text-align: center;
+}
+.settings-card { width: min(820px, 94vw); }
+.settings-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.settings-tab {
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.settings-tab.active { border-color: #f2c14e; color: #fff1b8; }
+.settings-panel { display: grid; gap: 4px; }
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 46px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(125, 104, 71, 0.22);
+  color: rgba(239, 227, 202, 0.82);
+  font-size: 12px;
+}
+.setting-row input[type="range"] { width: 160px; accent-color: #d4b16e; }
+.setting-row select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #252229;
+  color: var(--cream);
+}
+.setting-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: #d4b16e; }
+.setting-value { min-width: 42px; color: #f2c14e; text-align: right; }
+.pause-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(300px, 86vw);
+  margin: auto;
+}
+.pause-menu .ui-button { width: 100%; }
+.pause-summary {
+  margin-top: 18px;
+  color: rgba(239, 227, 202, 0.62);
+  font-size: 11px;
+  text-align: center;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 4, 6, 0.78);
+  pointer-events: auto;
+}
+.modal-card {
+  width: min(440px, 92vw);
+  padding: 22px;
+  border: 1px solid #a88952;
+  border-radius: 10px;
+  background: #18141b;
+  color: var(--cream);
+  text-align: center;
+}
+.modal-card h2 { margin: 0 0 10px; color: #f2c14e; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 500; }
+.modal-card p { color: rgba(239, 227, 202, 0.72); font-size: 13px; line-height: 1.6; }
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #070607;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s linear;
+}
+#fade.visible { opacity: 1; pointer-events: auto; transition-duration: 0.22s; }
+#fps-counter {
+  position: absolute;
+  top: calc(100px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  color: rgba(155, 227, 245, 0.72);
+  font: 10px system-ui, sans-serif;
+  pointer-events: none;
+}
+.hud-tools {
+  position: absolute;
+  top: calc(100px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+.hud-tools + #fps-counter { top: calc(154px + env(safe-area-inset-top)); }
+body.left-handed #btn-atk { right: auto; left: calc(24px + env(safe-area-inset-left)); }
+body.left-handed #btn-roll { right: auto; left: calc(112px + env(safe-area-inset-left)); }
+body.left-handed #btn-heavy { right: auto; left: calc(34px + env(safe-area-inset-left)); }
+body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-left)); }
+@media (max-width: 700px) {
+  .lobby-menu { width: 210px; }
+  .lobby-menu .ui-button { width: 210px; min-width: 0; padding: 10px 16px; }
+  .lobby-brand { top: 8%; }
+  .menu-card { padding: 14px; }
+  .stage-card { width: 180px; }
+  .stage-thumb { height: 64px; }
+  .controls-grid { grid-template-columns: 1fr; }
+  .setting-row { font-size: 11px; }
+  .setting-row input[type="range"] { width: 110px; }
+}
 </style>
 </head>
 <body>
@@ -304,9 +650,14 @@ body {
     </div>
     <div class="panel map-panel">
       <canvas id="minimap" width="276" height="128"></canvas>
-      <div class="map-label">MINI-MAP • MỐC 2</div>
+      <div class="map-label">MINI-MAP • MỐC 3</div>
     </div>
-    <div class="bottom-hint">J chém • K nặng • Space lăn • Q estus • Esc sẽ có ở Mốc 3</div>
+    <div class="hud-tools">
+      <button type="button" class="icon-button" data-action="mute" aria-label="Bật tắt âm thanh">♪</button>
+      <button type="button" class="icon-button" data-action="pause" aria-label="Tạm dừng">||</button>
+    </div>
+    <div id="fps-counter" class="hidden">FPS 60</div>
+    <div class="bottom-hint">J chém • K nặng • Space lăn • Q estus • Esc tạm dừng</div>
   </div>
   <div id="touch-controls">
     <button type="button" class="touch-button" id="btn-atk" aria-label="Chém nhẹ"><span class="button-label">CHÉM</span><span class="button-key">J</span></button>
@@ -315,6 +666,136 @@ body {
     <button type="button" class="touch-button" id="btn-act" aria-label="Uống Estus"><span class="button-label">ESTUS</span><span class="button-key">Q</span></button>
   </div>
 </div>
+<div id="ui-root">
+  <section id="screen-lobby" class="screen lobby-screen hidden">
+    <div class="lobby-brand">
+      <h1>ASHEN CITADEL</h1>
+      <p>Thành Trì Tro Tàn</p>
+      <div class="brand-line"></div>
+    </div>
+    <div class="lobby-badge" id="lobby-badge"></div>
+    <div class="lobby-tools">
+      <button type="button" class="icon-button" data-action="mute" aria-label="Bật tắt âm thanh">♪</button>
+      <button type="button" class="icon-button" data-action="controls" aria-label="Hướng dẫn điều khiển">?</button>
+    </div>
+    <div class="lobby-menu">
+      <button type="button" class="ui-button primary hidden" id="btn-continue" data-action="continue">TIẾP TỤC<small id="continue-detail"></small></button>
+      <button type="button" class="ui-button" data-action="new-game">CHƠI MỚI</button>
+      <button type="button" class="ui-button" data-action="stages">CHỌN MÀN</button>
+      <button type="button" class="ui-button" data-action="settings">CÀI ĐẶT</button>
+    </div>
+    <div class="first-hint" id="first-hint">Chạm để kích hoạt âm thanh</div>
+    <div class="version-label">v1.0.0 • Offline Ready</div>
+  </section>
+
+  <section id="screen-stages" class="screen menu-screen hidden">
+    <div class="menu-card">
+      <button type="button" class="icon-button" data-action="lobby" aria-label="Quay lại">←</button>
+      <h2 class="menu-heading">CHỌN MÀN</h2>
+      <div class="stage-cards">
+        <article class="stage-card" id="stage-card-1" data-stage-card="1">
+          <div class="stage-thumb" style="background:linear-gradient(135deg,#252229,#3d3640 55%,#d94814)"></div>
+          <h3>Màn 1 — Thành Trì Tro Tàn</h3>
+          <p>Boss: Vệ Binh Thiết Cốt</p>
+          <div class="stage-status" id="stage-status-1"></div>
+          <p id="stage-stats-1">Chưa chơi</p>
+          <button type="button" class="ui-button primary" id="play-stage-1" data-action="play-stage" data-stage="1">CHƠI</button>
+        </article>
+        <article class="stage-card locked" id="stage-card-2" data-stage-card="2">
+          <div class="stage-thumb" style="background:linear-gradient(135deg,#1d1a20,#2d3b2d 55%,#429452)"></div>
+          <h3>Màn 2 — Hầm Mộ Lửa Nguội</h3>
+          <p>Boss: Hiệp Sĩ Bóng Đêm</p>
+          <div class="stage-status" id="stage-status-2"></div>
+          <p id="stage-stats-2">Hạ Boss màn trước để mở</p>
+          <button type="button" class="ui-button" id="play-stage-2" data-action="play-stage" data-stage="2" disabled>ĐÃ KHÓA</button>
+        </article>
+        <article class="stage-card locked" id="stage-card-3" data-stage-card="3">
+          <div class="stage-thumb" style="background:linear-gradient(135deg,#2b2435,#484d56 55%,#b08748)"></div>
+          <h3>Màn 3 — Điện Thờ Tro Vương</h3>
+          <p>Boss: Tro Vương Cổ Đại</p>
+          <div class="stage-status" id="stage-status-3"></div>
+          <p id="stage-stats-3">Hạ Boss màn trước để mở</p>
+          <button type="button" class="ui-button" id="play-stage-3" data-action="play-stage" data-stage="3" disabled>ĐÃ KHÓA</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-controls" class="screen menu-screen hidden">
+    <div class="menu-card centered">
+      <h2 class="menu-heading">HƯỚNG DẪN ĐIỀU KHIỂN</h2>
+      <div class="controls-grid">
+        <div class="control-item"><strong>Joystick trái</strong><span>Di chuyển 8 hướng • chạm để tạo tâm nổi</span></div>
+        <div class="control-item"><strong>CHÉM • J</strong><span>Combo 3 nhát</span></div>
+        <div class="control-item"><strong>LĂN • Space</strong><span>Lăn né có bất tử ngắn</span></div>
+        <div class="control-item"><strong>NẶNG • K</strong><span>Phá thế, sát thương cao</span></div>
+        <div class="control-item"><strong>ESTUS • Q/E</strong><span>Uống máu • tương tác sẽ mở ở Mốc 5</span></div>
+        <div class="control-item"><strong>TẠM DỪNG • Esc</strong><span>Đóng băng toàn bộ thế giới</span></div>
+      </div>
+      <div class="keyboard-help">
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> di chuyển &nbsp; <kbd>J</kbd> chém &nbsp; <kbd>K</kbd> nặng<br>
+        <kbd>Space</kbd> lăn &nbsp; <kbd>Q</kbd>/<kbd>E</kbd> estus &nbsp; <kbd>Esc</kbd> pause
+      </div>
+      <div class="menu-actions"><button type="button" class="ui-button primary" data-action="close-controls">ĐÃ HIỂU</button></div>
+    </div>
+  </section>
+
+  <section id="screen-settings" class="screen menu-screen hidden">
+    <div class="menu-card settings-card">
+      <h2 class="menu-heading">CÀI ĐẶT</h2>
+      <div class="settings-tabs">
+        <button type="button" class="settings-tab active" data-action="settings-tab" data-tab="audio">Âm thanh & Hình ảnh</button>
+        <button type="button" class="settings-tab" data-action="settings-tab" data-tab="touch">Điều khiển cảm ứng</button>
+        <button type="button" class="settings-tab" data-action="settings-tab" data-tab="data">Dữ liệu</button>
+      </div>
+      <div class="settings-panel" id="settings-panel-audio">
+        <label class="setting-row"><span>Âm thanh hiệu ứng (SFX)</span><input type="checkbox" id="set-sfx"></label>
+        <label class="setting-row"><span>Mức SFX <span class="setting-value" id="value-sfx-volume"></span></span><input type="range" id="set-sfx-volume" min="0" max="100"></label>
+        <label class="setting-row"><span>Âm nền (Ambient / Lửa trại)</span><input type="checkbox" id="set-ambient"></label>
+        <label class="setting-row"><span>Mức âm nền <span class="setting-value" id="value-ambient-volume"></span></span><input type="range" id="set-ambient-volume" min="0" max="100"></label>
+        <label class="setting-row"><span>Độ rung màn hình</span><select id="set-shake"><option value="off">Tắt</option><option value="medium">Vừa</option><option value="strong">Mạnh</option></select></label>
+        <label class="setting-row"><span>Rung điện thoại (Haptics)</span><input type="checkbox" id="set-haptics"></label>
+        <label class="setting-row"><span>Hiệu ứng hạt môi trường</span><select id="set-particles"><option value="high">Cao</option><option value="low">Thấp</option></select></label>
+        <label class="setting-row"><span>Hiện bộ đếm FPS</span><input type="checkbox" id="set-fps"></label>
+      </div>
+      <div class="settings-panel hidden" id="settings-panel-touch">
+        <label class="setting-row"><span>Kiểu Joystick</span><select id="set-joystick"><option value="floating">Tự nổi (Floating)</option><option value="fixed">Cố định góc trái</option></select></label>
+        <label class="setting-row"><span>Kích thước nút cảm ứng</span><select id="set-button-scale"><option value="0.85">Nhỏ</option><option value="1">Vừa</option><option value="1.18">Lớn</option></select></label>
+        <label class="setting-row"><span>Độ mờ nút khi chơi <span class="setting-value" id="value-button-opacity"></span></span><input type="range" id="set-button-opacity" min="35" max="95"></label>
+        <label class="setting-row"><span>Hỗ trợ tự ngắm (Soft Lock-on)</span><input type="checkbox" id="set-auto-aim"></label>
+        <label class="setting-row"><span>Đảo bên Joystick/Nút (Tay trái)</span><input type="checkbox" id="set-left-handed"></label>
+      </div>
+      <div class="settings-panel hidden" id="settings-panel-data">
+        <div class="setting-row"><span>Khôi phục cài đặt mặc định</span><button type="button" class="ui-button" data-action="restore-settings">KHÔI PHỤC</button></div>
+        <div class="setting-row"><span>Xóa toàn bộ tiến trình</span><button type="button" class="ui-button danger" data-action="delete-progress">XÓA VĨNH VIỄN</button></div>
+        <p class="keyboard-help">Hành động xóa dữ liệu yêu cầu xác nhận hai bước và không thể hoàn tác.</p>
+      </div>
+      <div class="menu-actions"><button type="button" class="ui-button primary" data-action="close-settings">QUAY LẠI</button></div>
+    </div>
+  </section>
+
+  <section id="screen-pause" class="screen pause-screen hidden">
+    <div class="pause-menu">
+      <h2 class="menu-heading">TẠM DỪNG</h2>
+      <button type="button" class="ui-button primary" data-action="resume">TIẾP TỤC</button>
+      <button type="button" class="ui-button" data-action="respawn">HỒI SINH TẠI LỬA TRẠI</button>
+      <button type="button" class="ui-button" data-action="settings">CÀI ĐẶT</button>
+      <button type="button" class="ui-button" data-action="lobby">VỀ SẢNH CHÍNH</button>
+      <div class="pause-summary" id="pause-summary"></div>
+    </div>
+  </section>
+</div>
+<div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2 id="confirm-title">XÁC NHẬN</h2>
+    <p id="confirm-message"></p>
+    <div class="menu-actions">
+      <button type="button" class="ui-button" data-action="confirm-cancel">HỦY</button>
+      <button type="button" class="ui-button danger" id="confirm-ok" data-action="confirm-ok">XÁC NHẬN</button>
+    </div>
+  </div>
+</div>
+<div id="fade"></div>
 <div id="rotate-overlay" role="status">
   <svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
     <rect x="25" y="8" width="22" height="56" rx="4" stroke="currentColor" stroke-width="2"/>
@@ -322,7 +803,7 @@ body {
     <path d="M60 42C67 34 65 23 57 17M57 17L64 18M57 17L56 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <strong>Xoay ngang điện thoại để tiếp tục hành trình</strong>
-  <small>ASHEN CITADEL • MỐC 2</small>
+  <small>ASHEN CITADEL • MỐC 3</small>
 </div>
 <script>
 (() => {
@@ -441,6 +922,78 @@ body {
     portrait: 'Xoay ngang điện thoại để tiếp tục hành trình',
     stage: 'Màn 1 — Thành Trì Tro Tàn'
   });
+
+  const UI_STATES = Object.freeze({
+    BOOT: 'BOOT',
+    LOBBY: 'LOBBY',
+    STAGE_SELECT: 'STAGE_SELECT',
+    SETTINGS: 'SETTINGS',
+    CONTROLS_HELP: 'CONTROLS_HELP',
+    PLAYING: 'PLAYING',
+    PAUSED: 'PAUSED',
+    BONFIRE_MENU: 'BONFIRE_MENU',
+    DEAD: 'DEAD',
+    BOSS_VICTORY: 'BOSS_VICTORY',
+    GAME_COMPLETE: 'GAME_COMPLETE'
+  });
+
+  const STAGE_CARDS = Object.freeze([
+    { id: 1, name: 'Thành Trì Tro Tàn', boss: 'Vệ Binh Thiết Cốt' },
+    { id: 2, name: 'Hầm Mộ Lửa Nguội', boss: 'Hiệp Sĩ Bóng Đêm' },
+    { id: 3, name: 'Điện Thờ Tro Vương', boss: 'Tro Vương Cổ Đại' }
+  ]);
+
+  const SAVE_KEY = 'ashen_citadel_save_v2';
+  const DEFAULT_SETTINGS = Object.freeze({
+    sfx: true,
+    sfxVolume: 80,
+    ambient: true,
+    ambientVolume: 55,
+    shake: 'medium',
+    haptics: true,
+    particles: 'high',
+    showFps: false,
+    joystick: 'floating',
+    buttonScale: 1,
+    buttonOpacity: 82,
+    autoAim: true,
+    leftHanded: false,
+    muted: false
+  });
+
+  let settings = { ...DEFAULT_SETTINGS };
+  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, bestTimes: {}, deaths: {} } };
+  let hasValidSave = false;
+  let uiState = UI_STATES.BOOT;
+  let settingsReturnState = UI_STATES.LOBBY;
+  let controlsReturnState = UI_STATES.LOBBY;
+  let settingsTab = 'audio';
+  let stageElapsed = 0;
+  let uiTime = 0;
+  let transitionTimer = null;
+  let confirmCallback = null;
+  let fpsFrames = 0;
+  let fpsElapsed = 0;
+  let fpsValue = 60;
+
+  const screenElements = {
+    [UI_STATES.LOBBY]: document.getElementById('screen-lobby'),
+    [UI_STATES.STAGE_SELECT]: document.getElementById('screen-stages'),
+    [UI_STATES.CONTROLS_HELP]: document.getElementById('screen-controls'),
+    [UI_STATES.SETTINGS]: document.getElementById('screen-settings'),
+    [UI_STATES.PAUSED]: document.getElementById('screen-pause')
+  };
+  const hudElement = document.getElementById('hud');
+  const touchControlsElement = document.getElementById('touch-controls');
+  const fadeElement = document.getElementById('fade');
+  const confirmModal = document.getElementById('confirm-modal');
+  const confirmTitle = document.getElementById('confirm-title');
+  const confirmMessage = document.getElementById('confirm-message');
+  const confirmOk = document.getElementById('confirm-ok');
+  const fpsCounter = document.getElementById('fps-counter');
+  const pauseSummary = document.getElementById('pause-summary');
+
+  loadSave();
 
   const canvas = document.getElementById('game-canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
@@ -804,7 +1357,8 @@ body {
     particles = [];
     afterimages = [];
     slashEffects = [];
-    for (let i = 0; i < 48; i += 1) {
+    const count = settings.particles === 'low' ? 20 : 48;
+    for (let i = 0; i < count; i += 1) {
       particles.push({
         space: 'screen',
         kind: 'ash',
@@ -882,6 +1436,459 @@ body {
     if (particles.length > CONFIG.maxParticles) particles.length = CONFIG.maxParticles;
   }
 
+  function freshSaveData() {
+    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, bestTimes: {}, deaths: {} } };
+  }
+
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || parsed.version !== 2) return;
+      const progress = parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {};
+      saveData = {
+        version: 2,
+        started: Boolean(parsed.started),
+        currentStage: clamp(Number(parsed.currentStage) || 1, 1, 3),
+        progress: {
+          unlockedStage: clamp(Number(progress.unlockedStage) || 1, 1, 3),
+          totalSouls: Math.max(0, Number(progress.totalSouls) || 0),
+          totalUpgrades: Math.max(0, Number(progress.totalUpgrades) || 0),
+          bestTimes: progress.bestTimes && typeof progress.bestTimes === 'object' ? progress.bestTimes : {},
+          deaths: progress.deaths && typeof progress.deaths === 'object' ? progress.deaths : {}
+        }
+      };
+      settings = { ...DEFAULT_SETTINGS, ...(parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}) };
+      settings.buttonScale = clamp(Number(settings.buttonScale) || 1, 0.85, 1.18);
+      settings.buttonOpacity = clamp(Number(settings.buttonOpacity) || 82, 35, 95);
+      hasValidSave = Boolean(parsed.started);
+    } catch {}
+  }
+
+  function persistSave() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        version: 2,
+        started: saveData.started,
+        currentStage: saveData.currentStage,
+        progress: saveData.progress,
+        settings
+      }));
+    } catch {}
+  }
+
+  function formatTime(seconds) {
+    const total = Math.max(0, Math.floor(seconds));
+    return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+  }
+
+  function syncMuteButtons() {
+    for (const button of document.querySelectorAll('[data-action="mute"]')) {
+      button.textContent = settings.muted ? '×' : '♪';
+      button.setAttribute('aria-label', settings.muted ? 'Bật âm thanh' : 'Tắt âm thanh');
+    }
+  }
+
+  function syncLobby() {
+    const continueButton = document.getElementById('btn-continue');
+    continueButton.classList.toggle('hidden', !hasValidSave);
+    document.getElementById('continue-detail').textContent = hasValidSave ? `Màn ${saveData.currentStage} • Cấp ${1 + saveData.progress.totalUpgrades}` : '';
+    document.getElementById('lobby-badge').textContent = hasValidSave ? `Tổng Souls: ${saveData.progress.totalSouls} • Kỷ lục: ${formatTime(saveData.progress.bestTimes[1] || 0)}` : '';
+    document.getElementById('first-hint').classList.toggle('hidden', hasValidSave);
+    syncMuteButtons();
+  }
+
+  function syncStageSelect() {
+    for (const card of STAGE_CARDS) {
+      const unlocked = card.id <= saveData.progress.unlockedStage;
+      const best = saveData.progress.bestTimes[card.id];
+      const status = document.getElementById(`stage-status-${card.id}`);
+      const stats = document.getElementById(`stage-stats-${card.id}`);
+      const button = document.getElementById(`play-stage-${card.id}`);
+      const cardElement = document.getElementById(`stage-card-${card.id}`);
+      status.textContent = unlocked ? best ? '♛ ĐÃ CHINH PHỤC' : '● SẴN SÀNG' : '⚿ ĐÃ KHÓA';
+      stats.textContent = unlocked ? best ? `Nhanh nhất: ${formatTime(best)} • Số lần chết: ${saveData.progress.deaths[card.id] || 0}` : 'Chưa chơi' : 'Hạ Boss màn trước để mở';
+      button.disabled = !unlocked;
+      button.textContent = unlocked ? 'CHƠI' : 'ĐÃ KHÓA';
+      cardElement.classList.toggle('locked', !unlocked);
+    }
+  }
+
+  function syncSettingValueLabels() {
+    document.getElementById('value-sfx-volume').textContent = `${settings.sfxVolume}%`;
+    document.getElementById('value-ambient-volume').textContent = `${settings.ambientVolume}%`;
+    document.getElementById('value-button-opacity').textContent = `${settings.buttonOpacity}%`;
+  }
+
+  function syncSettingsUI() {
+    const values = {
+      'set-sfx': settings.sfx,
+      'set-sfx-volume': settings.sfxVolume,
+      'set-ambient': settings.ambient,
+      'set-ambient-volume': settings.ambientVolume,
+      'set-shake': settings.shake,
+      'set-haptics': settings.haptics,
+      'set-particles': settings.particles,
+      'set-fps': settings.showFps,
+      'set-joystick': settings.joystick,
+      'set-button-scale': String(settings.buttonScale),
+      'set-button-opacity': settings.buttonOpacity,
+      'set-auto-aim': settings.autoAim,
+      'set-left-handed': settings.leftHanded
+    };
+    for (const [id, value] of Object.entries(values)) {
+      const element = document.getElementById(id);
+      if (element.type === 'checkbox') element.checked = Boolean(value);
+      else element.value = value;
+    }
+    for (const tab of document.querySelectorAll('[data-action="settings-tab"]')) {
+      tab.classList.toggle('active', tab.dataset.tab === settingsTab);
+    }
+    for (const tab of ['audio', 'touch', 'data']) {
+      document.getElementById(`settings-panel-${tab}`).classList.toggle('hidden', settingsTab !== tab);
+    }
+    syncSettingValueLabels();
+  }
+
+  function applySettings(resetParticles = false) {
+    document.body.classList.toggle('left-handed', settings.leftHanded);
+    touchControlsElement.style.setProperty('--button-scale', String(settings.buttonScale));
+    touchControlsElement.style.opacity = String(settings.buttonOpacity / 100);
+    fpsCounter.classList.toggle('hidden', !settings.showFps);
+    if (resetParticles && floorCache) seedAsh();
+    syncMuteButtons();
+  }
+
+  function updatePauseSummary() {
+    pauseSummary.textContent = `Màn ${saveData.currentStage} • Souls: ${saveData.progress.totalSouls} • Bình Estus: ${player.estus}/${CONFIG.estusMax} • Thời gian: ${formatTime(stageElapsed)}`;
+  }
+
+  function syncUi() {
+    for (const [state, element] of Object.entries(screenElements)) element.classList.toggle('hidden', state !== uiState);
+    const showHud = uiState === UI_STATES.PLAYING || uiState === UI_STATES.PAUSED;
+    hudElement.classList.toggle('hidden', !showHud);
+    touchControlsElement.classList.toggle('hidden', uiState !== UI_STATES.PLAYING);
+    if (uiState === UI_STATES.LOBBY) syncLobby();
+    if (uiState === UI_STATES.STAGE_SELECT) syncStageSelect();
+    if (uiState === UI_STATES.SETTINGS) syncSettingsUI();
+    if (uiState === UI_STATES.PAUSED) updatePauseSummary();
+    document.body.dataset.uiState = uiState;
+  }
+
+  function transitionTo(nextState, addHistory = true) {
+    if (transitionTimer || nextState === uiState) return;
+    fadeElement.classList.add('visible');
+    transitionTimer = setTimeout(() => {
+      uiState = nextState;
+      syncUi();
+      fadeElement.classList.remove('visible');
+      transitionTimer = null;
+      lastTime = performance.now();
+      if (addHistory && ![UI_STATES.PLAYING, UI_STATES.LOBBY, UI_STATES.BOOT].includes(nextState)) {
+        try {
+          history.pushState({ ashenCitadel: nextState }, '');
+        } catch {}
+      }
+    }, 220);
+  }
+
+  function openSettings() {
+    settingsReturnState = uiState === UI_STATES.PAUSED ? UI_STATES.PAUSED : UI_STATES.LOBBY;
+    transitionTo(UI_STATES.SETTINGS);
+  }
+
+  function openControls() {
+    controlsReturnState = uiState === UI_STATES.PAUSED ? UI_STATES.PAUSED : UI_STATES.LOBBY;
+    transitionTo(UI_STATES.CONTROLS_HELP);
+  }
+
+  function goLobby() {
+    clearInput();
+    transitionTo(UI_STATES.LOBBY);
+  }
+
+  function startStage(stageId) {
+    if (stageId !== 1 || stageId > saveData.progress.unlockedStage) return;
+    saveData.currentStage = stageId;
+    saveData.started = true;
+    hasValidSave = true;
+    persistSave();
+    player.x = world.spawn.x;
+    player.y = world.spawn.y;
+    player.hp = CONFIG.maxHp;
+    player.hpDelayed = CONFIG.maxHp;
+    player.stamina = CONFIG.maxStamina;
+    player.estus = CONFIG.estusMax;
+    player.action = null;
+    player.delayedHpTimer = 0;
+    resetCombo();
+    world.targets = [];
+    world.bossActive = false;
+    stageElapsed = 0;
+    clearInput();
+    updateCamera(0, true);
+    transitionTo(UI_STATES.PLAYING);
+  }
+
+  function pauseGame() {
+    if (uiState !== UI_STATES.PLAYING) return;
+    clearInput();
+    transitionTo(UI_STATES.PAUSED);
+  }
+
+  function resumeGame() {
+    if (uiState !== UI_STATES.PAUSED) return;
+    transitionTo(UI_STATES.PLAYING);
+  }
+
+  function requestRespawn() {
+    openConfirm('HỒI SINH TẠI LỬA TRẠI', 'Nhân vật sẽ trở về điểm hồi sinh gần nhất và hồi đầy HP, Stamina?', 'HỒI SINH', () => {
+      player.x = world.spawn.x;
+      player.y = world.spawn.y;
+      player.hp = CONFIG.maxHp;
+      player.hpDelayed = CONFIG.maxHp;
+      player.stamina = CONFIG.maxStamina;
+      player.action = null;
+      resetCombo();
+      clearInput();
+      updateCamera(0, true);
+      transitionTo(UI_STATES.PLAYING);
+    });
+  }
+
+  function requestLobby() {
+    if (uiState === UI_STATES.PAUSED && world.bossActive) {
+      openConfirm('VỀ SẢNH CHÍNH', 'Bạn đang ở giữa trận Boss. Rời đấu trường sẽ mất tiến trình trận này?', 'RỜI ĐẤU TRƯỜNG', goLobby);
+    } else goLobby();
+  }
+
+  function requestNewGame() {
+    if (!hasValidSave) {
+      startStage(1);
+      return;
+    }
+    openConfirm('CHƠI MỚI', 'Bắt đầu mới sẽ ghi đè tiến trình cũ?', 'BẮT ĐẦU', () => {
+      saveData = freshSaveData();
+      startStage(1);
+    });
+  }
+
+  function openConfirm(title, message, label, callback) {
+    confirmTitle.textContent = title;
+    confirmMessage.textContent = message;
+    confirmOk.textContent = label;
+    confirmCallback = callback;
+    confirmModal.classList.remove('hidden');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.add('hidden');
+    confirmCallback = null;
+  }
+
+  function acceptConfirm() {
+    const callback = confirmCallback;
+    closeConfirm();
+    if (callback) callback();
+  }
+
+  function restoreSettings() {
+    settings = { ...DEFAULT_SETTINGS };
+    applySettings(true);
+    persistSave();
+    syncSettingsUI();
+  }
+
+  function deleteProgress() {
+    openConfirm('XÓA TOÀN BỘ TIẾN TRÌNH', 'Hành động không thể hoàn tác. Toàn bộ save và cài đặt sẽ bị xóa.', 'XÓA VĨNH VIỄN', () => {
+      try {
+        localStorage.removeItem(SAVE_KEY);
+      } catch {}
+      saveData = freshSaveData();
+      settings = { ...DEFAULT_SETTINGS };
+      hasValidSave = false;
+      applySettings(true);
+      goLobby();
+    });
+  }
+
+  function handleUiAction(action, button) {
+    if (action === 'continue') startStage(saveData.currentStage);
+    else if (action === 'new-game') requestNewGame();
+    else if (action === 'stages') transitionTo(UI_STATES.STAGE_SELECT);
+    else if (action === 'settings') openSettings();
+    else if (action === 'controls') openControls();
+    else if (action === 'lobby') requestLobby();
+    else if (action === 'play-stage') startStage(Number(button.dataset.stage));
+    else if (action === 'close-controls') transitionTo(controlsReturnState);
+    else if (action === 'close-settings') transitionTo(settingsReturnState);
+    else if (action === 'resume') resumeGame();
+    else if (action === 'respawn') requestRespawn();
+    else if (action === 'pause') pauseGame();
+    else if (action === 'mute') {
+      settings.muted = !settings.muted;
+      applySettings();
+      persistSave();
+    } else if (action === 'settings-tab') {
+      settingsTab = button.dataset.tab;
+      syncSettingsUI();
+    } else if (action === 'restore-settings') restoreSettings();
+    else if (action === 'delete-progress') deleteProgress();
+    else if (action === 'confirm-cancel') closeConfirm();
+    else if (action === 'confirm-ok') acceptConfirm();
+  }
+
+  function handleSettingInput(event) {
+    const target = event.target;
+    const id = target.id;
+    if (!id.startsWith('set-')) return;
+    if (id === 'set-sfx') settings.sfx = target.checked;
+    else if (id === 'set-sfx-volume') settings.sfxVolume = Number(target.value);
+    else if (id === 'set-ambient') settings.ambient = target.checked;
+    else if (id === 'set-ambient-volume') settings.ambientVolume = Number(target.value);
+    else if (id === 'set-shake') settings.shake = target.value;
+    else if (id === 'set-haptics') settings.haptics = target.checked;
+    else if (id === 'set-particles') settings.particles = target.value;
+    else if (id === 'set-fps') settings.showFps = target.checked;
+    else if (id === 'set-joystick') settings.joystick = target.value;
+    else if (id === 'set-button-scale') settings.buttonScale = Number(target.value);
+    else if (id === 'set-button-opacity') settings.buttonOpacity = Number(target.value);
+    else if (id === 'set-auto-aim') settings.autoAim = target.checked;
+    else if (id === 'set-left-handed') settings.leftHanded = target.checked;
+    applySettings(id === 'set-particles');
+    persistSave();
+    syncSettingValueLabels();
+  }
+
+  function renderLobbyBackground() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = COLORS.void;
+    ctx.fillRect(0, 0, viewW, viewH);
+    const gradient = ctx.createLinearGradient(0, 0, 0, viewH);
+    gradient.addColorStop(0, '#161319');
+    gradient.addColorStop(1, '#252229');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, viewW, viewH);
+    const driftX = Math.sin(uiTime * 0.25) * 8;
+    const driftY = Math.cos(uiTime * 0.19) * 5;
+    ctx.save();
+    ctx.translate(driftX, driftY);
+    ctx.strokeStyle = 'rgba(82, 72, 87, 0.24)';
+    ctx.lineWidth = 1;
+    for (let x = -40; x < viewW + 40; x += 54) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x - 80, viewH);
+      ctx.stroke();
+    }
+    for (let y = 40; y < viewH; y += 54) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(viewW, y);
+      ctx.stroke();
+    }
+    const fireX = viewW * 0.72;
+    const fireY = viewH * 0.58;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const glow = ctx.createRadialGradient(fireX, fireY, 0, fireX, fireY, 150);
+    glow.addColorStop(0, 'rgba(255, 153, 51, 0.24)');
+    glow.addColorStop(1, 'rgba(217, 72, 20, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(fireX - 150, fireY - 150, 300, 300);
+    ctx.restore();
+    ctx.strokeStyle = '#484d56';
+    ctx.lineWidth = 9;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(fireX - 24, fireY + 18);
+    ctx.lineTo(fireX + 24, fireY + 4);
+    ctx.moveTo(fireX - 20, fireY + 2);
+    ctx.lineTo(fireX + 22, fireY + 20);
+    ctx.stroke();
+    const flicker = 1 + 0.08 * Math.sin(uiTime * 7.3) + 0.04 * Math.sin(uiTime * 17.1);
+    ctx.fillStyle = COLORS.fireHalo;
+    ctx.beginPath();
+    ctx.ellipse(fireX, fireY - 24, 18 * flicker, 42 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.fireBody;
+    ctx.beginPath();
+    ctx.ellipse(fireX, fireY - 28, 10 * flicker, 28 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.fireCore;
+    ctx.beginPath();
+    ctx.ellipse(fireX, fireY - 30, 5, 15 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const knightX = fireX - 105;
+    const knightY = fireY + 34;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(knightX, knightY + 18, 30, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.cloak;
+    ctx.lineWidth = 13;
+    ctx.beginPath();
+    ctx.moveTo(knightX - 8, knightY - 4);
+    ctx.lineTo(knightX - 28, knightY + 22);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.armorDark;
+    ctx.beginPath();
+    ctx.ellipse(knightX, knightY, 18, 24, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.armor;
+    ctx.beginPath();
+    ctx.arc(knightX + 8, knightY - 17, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.armorLight;
+    ctx.beginPath();
+    ctx.arc(knightX + 11, knightY - 20, 4, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 4; i += 1) {
+      const fogX = ((uiTime * (8 + i * 3) + i * 170) % (viewW + 240)) - 120;
+      const fogY = viewH * (0.25 + i * 0.14);
+      ctx.fillStyle = `rgba(155, 227, 245, ${0.018 + i * 0.006})`;
+      ctx.beginPath();
+      ctx.ellipse(fogX, fogY, 150, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    for (let i = 0; i < 36; i += 1) {
+      const x = (hash2(i, 11) * viewW + uiTime * (8 + hash2(i, 12) * 12)) % viewW;
+      const y = (hash2(i, 13) * viewH + uiTime * (10 + hash2(i, 14) * 14)) % viewH;
+      ctx.fillStyle = `rgba(230, 208, 166, ${0.12 + hash2(i, 15) * 0.25})`;
+      ctx.fillRect(x, y, 1.5, 1.5);
+    }
+    drawVignette();
+  }
+
+  function renderMenuBackground() {
+    const lobbyBacked = uiState === UI_STATES.BOOT || uiState === UI_STATES.LOBBY || uiState === UI_STATES.STAGE_SELECT || uiState === UI_STATES.CONTROLS_HELP || (uiState === UI_STATES.SETTINGS && settingsReturnState !== UI_STATES.PAUSED);
+    if (lobbyBacked) renderLobbyBackground();
+    else render();
+  }
+
+  function updateFps(dt) {
+    fpsFrames += 1;
+    fpsElapsed += dt;
+    if (fpsElapsed >= 0.5) {
+      fpsValue = Math.round(fpsFrames / fpsElapsed);
+      fpsFrames = 0;
+      fpsElapsed = 0;
+      fpsCounter.textContent = `FPS ${fpsValue}`;
+    }
+  }
+
+  function handleHardwareBack() {
+    if (!confirmModal.classList.contains('hidden')) {
+      closeConfirm();
+    } else if (uiState === UI_STATES.SETTINGS) transitionTo(settingsReturnState);
+    else if (uiState === UI_STATES.CONTROLS_HELP) transitionTo(controlsReturnState);
+    else if (uiState === UI_STATES.STAGE_SELECT) goLobby();
+    else if (uiState === UI_STATES.PLAYING) pauseGame();
+    else if (uiState === UI_STATES.PAUSED) resumeGame();
+  }
+
   function clearInput() {
     keys.clear();
     activeTouches.clear();
@@ -947,7 +1954,7 @@ body {
   }
 
   function applySoftLock(source) {
-    if (source !== 'touch' || !CONFIG.autoAim) return;
+    if (source !== 'touch' || !settings.autoAim) return;
     const joystickActive = joystick && Math.hypot(joystick.dx, joystick.dy) > CONFIG.joystickDeadzone;
     let best = null;
     let bestDistance = Infinity;
@@ -1518,7 +2525,26 @@ body {
   }
 
   function drawJoystick() {
-    if (!joystick || !joystick.active) return;
+    const fixed = settings.joystick === 'fixed';
+    if (!joystick || !joystick.active) {
+      if (!fixed) return;
+      const x = settings.leftHanded ? viewW - 90 : 90;
+      const y = viewH - 90;
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = 'rgba(18, 15, 20, 0.32)';
+      ctx.strokeStyle = 'rgba(239, 227, 202, 0.34)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, CONFIG.joystickRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, CONFIG.joystickKnob, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     const dx = joystick.dx;
     const dy = joystick.dy;
     const magnitude = Math.hypot(dx, dy);
@@ -1604,14 +2630,28 @@ body {
       clearInput();
       return;
     }
-    worldTime += dt;
-    updatePlayer(dt);
-    render();
+    uiTime += dt;
+    updateFps(dt);
+    if (uiState === UI_STATES.PLAYING) {
+      worldTime += dt;
+      stageElapsed += dt;
+      updatePlayer(dt);
+      render();
+    } else {
+      renderMenuBackground();
+    }
   }
 
   window.addEventListener('keydown', (event) => {
-    if (controlledKeys.has(event.code)) event.preventDefault();
+    if (controlledKeys.has(event.code) || event.code === 'Escape') event.preventDefault();
     if (event.repeat) return;
+    if (event.code === 'Escape') {
+      if (uiState === UI_STATES.PLAYING) pauseGame();
+      else if (uiState === UI_STATES.PAUSED) resumeGame();
+      else handleHardwareBack();
+      return;
+    }
+    if (uiState !== UI_STATES.PLAYING) return;
     keys.add(event.code);
     if (event.code === 'KeyJ') queueInput('light', 'keyboard');
     else if (event.code === 'KeyK') queueInput('heavy', 'keyboard');
@@ -1630,9 +2670,25 @@ body {
     lastTime = performance.now();
   });
   document.addEventListener('contextmenu', (event) => event.preventDefault());
+  window.addEventListener('popstate', handleHardwareBack);
+
+  for (const button of document.querySelectorAll('[data-action]')) {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      const now = performance.now();
+      if (Number(button.dataset.cooldownUntil || 0) > now) return;
+      button.dataset.cooldownUntil = String(now + 250);
+      handleUiAction(button.dataset.action, button);
+    });
+  }
+
+  const settingsScreen = document.getElementById('screen-settings');
+  settingsScreen.addEventListener('input', handleSettingInput);
+  settingsScreen.addEventListener('change', handleSettingInput);
 
   canvas.addEventListener('mousedown', (event) => {
     event.preventDefault();
+    if (uiState !== UI_STATES.PLAYING) return;
     if (event.button === 0) queueInput('light', 'mouse');
     else if (event.button === 2) queueInput('heavy', 'mouse');
   });
@@ -1640,6 +2696,7 @@ body {
   for (const [type, button] of Object.entries(ui.buttons)) {
     button.addEventListener('pointerdown', (event) => {
       event.preventDefault();
+      if (uiState !== UI_STATES.PLAYING) return;
       button.classList.add('pressed');
       if (typeof button.setPointerCapture === 'function') {
         try {
@@ -1656,12 +2713,15 @@ body {
 
   canvas.addEventListener('touchstart', (event) => {
     event.preventDefault();
+    if (uiState !== UI_STATES.PLAYING) return;
     for (const touch of event.changedTouches) {
-      if (!joystick && touch.clientX < viewW * 0.5) {
+      const inJoystickZone = settings.leftHanded ? touch.clientX > viewW * 0.5 : touch.clientX < viewW * 0.5;
+      if (!joystick && inJoystickZone) {
+        const fixed = settings.joystick === 'fixed';
         const next = {
           id: touch.identifier,
-          originX: touch.clientX,
-          originY: touch.clientY,
+          originX: fixed ? settings.leftHanded ? viewW - 90 : 90 : touch.clientX,
+          originY: fixed ? viewH - 90 : touch.clientY,
           dx: 0,
           dy: 0,
           active: true
@@ -1702,7 +2762,10 @@ body {
   floorCache = buildFloorCache(world);
   miniBase = buildMiniBase(world);
   resize();
+  applySettings(true);
+  syncUi();
   updateHud();
+  setTimeout(() => transitionTo(UI_STATES.LOBBY), 100);
   requestAnimationFrame(frame);
 })();
 </script>
