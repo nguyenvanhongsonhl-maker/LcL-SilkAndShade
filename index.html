@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>ASHEN CITADEL — Mốc 1</title>
+<style>
+:root {
+  color-scheme: dark;
+  --void: #070607;
+  --gold: #e6d0a6;
+  --cream: #efe3ca;
+  --line: #7d6847;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--void);
+}
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--void);
+}
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--cream);
+}
+.panel {
+  position: absolute;
+  background: rgba(18, 15, 20, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.stage-panel {
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  min-width: 230px;
+  padding: 10px 14px;
+}
+.stage-kicker {
+  color: var(--gold);
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+.stage-title {
+  margin-top: 3px;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 17px;
+}
+.control-hint {
+  margin-top: 5px;
+  color: rgba(239, 227, 202, 0.62);
+  font-size: 11px;
+}
+.map-panel {
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  padding: 8px;
+}
+#minimap {
+  display: block;
+  width: 138px;
+  height: 64px;
+  border-radius: 4px;
+  background: var(--void);
+  opacity: 0.82;
+}
+.map-label {
+  margin-top: 4px;
+  color: rgba(239, 227, 202, 0.55);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-align: right;
+}
+.bottom-hint {
+  position: absolute;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  border: 1px solid rgba(125, 104, 71, 0.65);
+  border-radius: 999px;
+  background: rgba(18, 15, 20, 0.72);
+  color: rgba(239, 227, 202, 0.72);
+  font-size: 11px;
+  white-space: nowrap;
+}
+#rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px;
+  background: var(--void);
+  color: var(--gold);
+  text-align: center;
+}
+#rotate-overlay svg {
+  width: 72px;
+  height: 72px;
+  opacity: 0.9;
+}
+#rotate-overlay strong {
+  max-width: 320px;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#rotate-overlay small {
+  color: rgba(230, 208, 166, 0.45);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+@media (orientation: portrait) {
+  #rotate-overlay { display: flex; }
+}
+@media (max-width: 600px) {
+  .stage-panel { min-width: 0; padding: 8px 10px; }
+  .stage-title { font-size: 14px; }
+  .control-hint { display: none; }
+  .map-panel { transform: scale(0.88); transform-origin: top right; }
+  .bottom-hint { font-size: 10px; }
+}
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="game-canvas" aria-label="Bản đồ Thành Trì Tro Tàn"></canvas>
+  <div id="hud">
+    <div class="panel stage-panel">
+      <div class="stage-kicker">ASHEN CITADEL</div>
+      <div class="stage-title" id="stage-title">Màn 1 — Thành Trì Tro Tàn</div>
+      <div class="control-hint">WASD / mũi tên hoặc joystick bên trái</div>
+    </div>
+    <div class="panel map-panel">
+      <canvas id="minimap" width="276" height="128"></canvas>
+      <div class="map-label">MINI-MAP • MỐC 1</div>
+    </div>
+    <div class="bottom-hint">Di chuyển để kiểm tra hành lang nối khít và trượt tường</div>
+  </div>
+</div>
+<div id="rotate-overlay" role="status">
+  <svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
+    <rect x="25" y="8" width="22" height="56" rx="4" stroke="currentColor" stroke-width="2"/>
+    <path d="M12 30C5 38 7 49 15 55M15 55L8 54M15 55L16 47" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60 42C67 34 65 23 57 17M57 17L64 18M57 17L56 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <strong>Xoay ngang điện thoại để tiếp tục hành trình</strong>
+  <small>ASHEN CITADEL • MỐC 1</small>
+</div>
+<script>
+(() => {
+  'use strict';
+
+  const CONFIG = Object.freeze({
+    grid: 20,
+    playerRadius: 15,
+    playerSpeed: 225,
+    maxDpr: 2,
+    maxParticles: 120,
+    cameraSmooth: 9,
+    joystickRadius: 62,
+    joystickKnob: 26,
+    joystickDeadzone: 10
+  });
+
+  const COLORS = Object.freeze({
+    void: '#070607',
+    floor: '#252229',
+    floorAlt: '#2c2830',
+    floorDark: '#1d1a20',
+    path: '#3d3640',
+    grout: '#17141a',
+    moss: '#2d3b2d',
+    mossLight: '#3e4c36',
+    wallTop: '#161319',
+    wallFront: '#322c35',
+    wallEdge: '#524857',
+    fireCore: '#fff1b8',
+    fireBody: '#ff9933',
+    fireHalo: '#d94814',
+    armor: '#989fa8',
+    armorLight: '#d6dce3',
+    armorDark: '#484d56',
+    cloak: '#8a2228'
+  });
+
+  const STAGE_DATA = Object.freeze([
+    {
+      id: 1,
+      name: 'Thành Trì Tro Tàn',
+      width: 3800,
+      height: 1400,
+      spawn: { x: 260, y: 700 },
+      floors: [
+        { name: 'Khu A — Bậc Thềm Khởi Đầu', x: 120, y: 440, w: 500, h: 520 },
+        { name: 'Hành lang A→B', x: 620, y: 580, w: 80, h: 240 },
+        { name: 'Khu B — Sân Ngoại Vi', x: 700, y: 360, w: 880, h: 680 },
+        { name: 'Hành lang B→Hốc phụ', x: 1150, y: 300, w: 180, h: 60 },
+        { name: 'Hốc phụ — Rương Cổ', x: 1110, y: 140, w: 260, h: 160 },
+        { name: 'Hành lang B→C', x: 1580, y: 580, w: 80, h: 240 },
+        { name: 'Khu C — Cầu Đá Đổ', x: 1660, y: 500, w: 600, h: 400 },
+        { name: 'Hành lang C→D', x: 2260, y: 580, w: 60, h: 240 },
+        { name: 'Khu D — Sân Lửa Trại', x: 2320, y: 460, w: 360, h: 480 },
+        { name: 'Hành lang Cổng Sương D→E', x: 2680, y: 590, w: 60, h: 220 },
+        { name: 'Khu E — Đấu Trường Boss', x: 2740, y: 260, w: 960, h: 880 }
+      ],
+      pillars: [
+        { x: 1000, y: 500, r: 34 },
+        { x: 1000, y: 900, r: 34 },
+        { x: 1350, y: 500, r: 34 },
+        { x: 1350, y: 900, r: 34 },
+        { x: 2860, y: 380, r: 34 },
+        { x: 2860, y: 1020, r: 34 },
+        { x: 3580, y: 380, r: 34 },
+        { x: 3580, y: 1020, r: 34 }
+      ],
+      torches: [
+        { x: 420, y: 600 }, { x: 420, y: 800 },
+        { x: 900, y: 560 }, { x: 900, y: 840 },
+        { x: 1400, y: 560 }, { x: 1400, y: 840 },
+        { x: 1900, y: 580 }, { x: 1900, y: 820 },
+        { x: 2160, y: 580 }, { x: 2160, y: 820 },
+        { x: 2460, y: 540 }, { x: 2460, y: 860 },
+        { x: 2900, y: 420 }, { x: 2900, y: 980 },
+        { x: 3400, y: 420 }, { x: 3400, y: 980 }
+      ],
+      paths: [
+        { x: 120, y: 652, w: 3580, h: 96 },
+        { x: 1200, y: 140, w: 80, h: 512 }
+      ]
+    }
+  ]);
+
+  const UI_TEXT = Object.freeze({
+    portrait: 'Xoay ngang điện thoại để tiếp tục hành trình',
+    stage: 'Màn 1 — Thành Trì Tro Tàn'
+  });
+
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const miniCanvas = document.getElementById('minimap');
+  const miniCtx = miniCanvas.getContext('2d');
+  const stageTitle = document.getElementById('stage-title');
+  const keys = new Set();
+  const activeTouches = new Map();
+  const controlledKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+
+  let joystick = null;
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let dpr = 1;
+  let worldTime = 0;
+  let lastTime = performance.now();
+  let floorCache = null;
+  let miniBase = null;
+  let miniTransform = null;
+  let particles = [];
+
+  const world = createWorld(STAGE_DATA[0]);
+  const player = {
+    x: world.spawn.x,
+    y: world.spawn.y,
+    r: CONFIG.playerRadius,
+    facing: 0,
+    moving: false
+  };
+  const camera = { x: 0, y: 0 };
+
+  stageTitle.textContent = UI_TEXT.stage;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function hash2(x, y) {
+    let h = Math.imul((x | 0) + 1013, 374761393) ^ Math.imul((y | 0) + 9176, 668265263);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  }
+
+  function createWorld(data) {
+    const grid = CONFIG.grid;
+    const cols = data.width / grid;
+    const rows = data.height / grid;
+    const walkable = new Uint8Array(cols * rows);
+    const wallMap = new Map();
+
+    for (let gy = 0; gy < rows; gy += 1) {
+      for (let gx = 0; gx < cols; gx += 1) {
+        const cx = gx * grid + grid / 2;
+        const cy = gy * grid + grid / 2;
+        const inside = data.floors.some((floor) =>
+          cx >= floor.x && cx <= floor.x + floor.w && cy >= floor.y && cy <= floor.y + floor.h
+        );
+        if (inside) walkable[gy * cols + gx] = 1;
+      }
+    }
+
+    const isWalkable = (gx, gy) => gx >= 0 && gy >= 0 && gx < cols && gy < rows && walkable[gy * cols + gx] === 1;
+
+    for (let gy = 0; gy < rows; gy += 1) {
+      for (let gx = 0; gx < cols; gx += 1) {
+        if (isWalkable(gx, gy)) continue;
+        let adjacent = false;
+        for (let oy = -1; oy <= 1 && !adjacent; oy += 1) {
+          for (let ox = -1; ox <= 1; ox += 1) {
+            if ((ox !== 0 || oy !== 0) && isWalkable(gx + ox, gy + oy)) {
+              adjacent = true;
+              break;
+            }
+          }
+        }
+        if (adjacent) {
+          wallMap.set(`${gx},${gy}`, { x: gx * grid, y: gy * grid, w: grid, h: grid });
+        }
+      }
+    }
+
+    return { ...data, cols, rows, walkable, wallMap };
+  }
+
+  function buildFloorCache(stage) {
+    const cache = document.createElement('canvas');
+    cache.width = stage.width;
+    cache.height = stage.height;
+    const c = cache.getContext('2d', { alpha: false });
+    const tile = 40;
+
+    c.fillStyle = COLORS.void;
+    c.fillRect(0, 0, stage.width, stage.height);
+
+    for (const floor of stage.floors) {
+      c.save();
+      c.beginPath();
+      c.rect(floor.x, floor.y, floor.w, floor.h);
+      c.clip();
+      c.fillStyle = COLORS.floor;
+      c.fillRect(floor.x, floor.y, floor.w, floor.h);
+      for (let y = floor.y; y < floor.y + floor.h; y += tile) {
+        for (let x = floor.x; x < floor.x + floor.w; x += tile) {
+          const n = hash2(x, y);
+          c.fillStyle = n > 0.66 ? COLORS.floorAlt : n < 0.33 ? COLORS.floorDark : COLORS.floor;
+          c.fillRect(x + 1, y + 1, tile - 2, tile - 2);
+          if (n > 0.93) {
+            c.strokeStyle = COLORS.grout;
+            c.lineWidth = 1;
+            c.beginPath();
+            c.moveTo(x + 8, y + 7);
+            c.lineTo(x + 18, y + 19);
+            c.lineTo(x + 14, y + 32);
+            c.stroke();
+          }
+        }
+      }
+      c.restore();
+      c.strokeStyle = COLORS.grout;
+      c.lineWidth = 2;
+      c.strokeRect(floor.x + 1, floor.y + 1, floor.w - 2, floor.h - 2);
+    }
+
+    for (const path of stage.paths) {
+      c.fillStyle = COLORS.path;
+      c.fillRect(path.x, path.y, path.w, path.h);
+      c.strokeStyle = COLORS.grout;
+      c.lineWidth = 1;
+      for (let x = path.x; x <= path.x + path.w; x += tile) {
+        c.beginPath();
+        c.moveTo(x, path.y);
+        c.lineTo(x, path.y + path.h);
+        c.stroke();
+      }
+      for (let y = path.y; y <= path.y + path.h; y += tile) {
+        c.beginPath();
+        c.moveTo(path.x, y);
+        c.lineTo(path.x + path.w, y);
+        c.stroke();
+      }
+      c.strokeStyle = COLORS.wallEdge;
+      c.lineWidth = 2;
+      c.strokeRect(path.x + 1, path.y + 1, path.w - 2, path.h - 2);
+    }
+
+    for (let i = 0; i < 180; i += 1) {
+      const floor = stage.floors[Math.floor(hash2(i, 71) * stage.floors.length)];
+      const x = floor.x + hash2(i, 113) * floor.w;
+      const y = floor.y + hash2(i, 197) * floor.h;
+      c.fillStyle = i % 3 === 0 ? COLORS.mossLight : COLORS.moss;
+      c.globalAlpha = 0.42;
+      c.beginPath();
+      c.ellipse(x, y, 5 + hash2(i, 31) * 13, 3 + hash2(i, 47) * 7, hash2(i, 59) * Math.PI, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+
+    for (const wall of stage.wallMap.values()) {
+      c.fillStyle = COLORS.wallTop;
+      c.fillRect(wall.x, wall.y, wall.w, wall.h);
+      c.strokeStyle = COLORS.wallFront;
+      c.lineWidth = 1;
+      c.strokeRect(wall.x + 0.5, wall.y + 0.5, wall.w - 1, wall.h - 1);
+    }
+
+    for (const pillar of stage.pillars) {
+      c.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      c.beginPath();
+      c.ellipse(pillar.x + 5, pillar.y + 9, pillar.r + 5, pillar.r * 0.65, 0, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = COLORS.wallFront;
+      c.beginPath();
+      c.arc(pillar.x, pillar.y, pillar.r, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = COLORS.wallEdge;
+      c.lineWidth = 3;
+      c.stroke();
+      c.fillStyle = COLORS.wallTop;
+      c.beginPath();
+      c.arc(pillar.x - 5, pillar.y - 6, pillar.r * 0.55, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    for (const torch of stage.torches) {
+      c.fillStyle = COLORS.grout;
+      c.beginPath();
+      c.arc(torch.x, torch.y, 9, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = COLORS.wallEdge;
+      c.beginPath();
+      c.arc(torch.x, torch.y, 4, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    return cache;
+  }
+
+  function buildMiniBase(stage) {
+    const base = document.createElement('canvas');
+    base.width = 276;
+    base.height = 128;
+    const c = base.getContext('2d');
+    const scale = Math.min(138 / stage.width, 64 / stage.height);
+    const ox = (138 - stage.width * scale) / 2;
+    const oy = (64 - stage.height * scale) / 2;
+    c.scale(2, 2);
+    c.fillStyle = COLORS.void;
+    c.fillRect(0, 0, 138, 64);
+    c.fillStyle = COLORS.path;
+    for (const floor of stage.floors) {
+      c.fillRect(ox + floor.x * scale, oy + floor.y * scale, floor.w * scale, floor.h * scale);
+    }
+    c.fillStyle = COLORS.wallEdge;
+    for (const path of stage.paths) {
+      c.fillRect(ox + path.x * scale, oy + path.y * scale, path.w * scale, Math.max(1, path.h * scale));
+    }
+    c.fillStyle = '#6b645f';
+    for (const pillar of stage.pillars) {
+      c.beginPath();
+      c.arc(ox + pillar.x * scale, oy + pillar.y * scale, 1.2, 0, Math.PI * 2);
+      c.fill();
+    }
+    miniTransform = { scale, ox, oy };
+    return base;
+  }
+
+  function resolveCircleAabb(body, box) {
+    const nearestX = clamp(body.x, box.x, box.x + box.w);
+    const nearestY = clamp(body.y, box.y, box.y + box.h);
+    let dx = body.x - nearestX;
+    let dy = body.y - nearestY;
+    const distSq = dx * dx + dy * dy;
+    if (distSq >= body.r * body.r) return false;
+
+    if (distSq < 0.000001) {
+      const left = body.x - box.x;
+      const right = box.x + box.w - body.x;
+      const top = body.y - box.y;
+      const bottom = box.y + box.h - body.y;
+      const nearest = Math.min(left, right, top, bottom);
+      if (nearest === left) body.x = box.x - body.r;
+      else if (nearest === right) body.x = box.x + box.w + body.r;
+      else if (nearest === top) body.y = box.y - body.r;
+      else body.y = box.y + box.h + body.r;
+      return true;
+    }
+
+    const dist = Math.sqrt(distSq);
+    const push = body.r - dist;
+    dx /= dist;
+    dy /= dist;
+    body.x += dx * push;
+    body.y += dy * push;
+    return true;
+  }
+
+  function resolveCircleCircle(body, obstacle) {
+    let dx = body.x - obstacle.x;
+    let dy = body.y - obstacle.y;
+    const minDist = body.r + obstacle.r;
+    const distSq = dx * dx + dy * dy;
+    if (distSq >= minDist * minDist) return false;
+    if (distSq < 0.000001) {
+      dx = 1;
+      dy = 0;
+    }
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    const push = minDist - dist;
+    body.x += (dx / dist) * push;
+    body.y += (dy / dist) * push;
+    return true;
+  }
+
+  function collideWorld(body, stage) {
+    const grid = CONFIG.grid;
+    for (let iteration = 0; iteration < 3; iteration += 1) {
+      let hit = false;
+      const minX = Math.floor((body.x - body.r) / grid) - 1;
+      const maxX = Math.floor((body.x + body.r) / grid) + 1;
+      const minY = Math.floor((body.y - body.r) / grid) - 1;
+      const maxY = Math.floor((body.y + body.r) / grid) + 1;
+      for (let gy = minY; gy <= maxY; gy += 1) {
+        for (let gx = minX; gx <= maxX; gx += 1) {
+          const wall = stage.wallMap.get(`${gx},${gy}`);
+          if (wall && resolveCircleAabb(body, wall)) hit = true;
+        }
+      }
+      for (const pillar of stage.pillars) {
+        if (resolveCircleCircle(body, pillar)) hit = true;
+      }
+      if (!hit) break;
+    }
+  }
+
+  function clearInput() {
+    keys.clear();
+    activeTouches.clear();
+    joystick = null;
+    player.moving = false;
+  }
+
+  function readMove() {
+    let x = 0;
+    let y = 0;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) x -= 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) x += 1;
+    if (keys.has('KeyW') || keys.has('ArrowUp')) y -= 1;
+    if (keys.has('KeyS') || keys.has('ArrowDown')) y += 1;
+
+    if (joystick && joystick.active) {
+      const dx = joystick.dx;
+      const dy = joystick.dy;
+      const magnitude = Math.hypot(dx, dy);
+      if (magnitude > CONFIG.joystickDeadzone) {
+        const strength = Math.min(magnitude / CONFIG.joystickRadius, 1);
+        x += (dx / magnitude) * strength;
+        y += (dy / magnitude) * strength;
+      }
+    }
+
+    const length = Math.hypot(x, y);
+    if (length > 1) {
+      x /= length;
+      y /= length;
+    }
+    return { x, y };
+  }
+
+  function updateCamera(dt, snap = false) {
+    let targetX = player.x - viewW / 2;
+    let targetY = player.y - viewH / 2;
+    targetX = viewW >= world.width ? (world.width - viewW) / 2 : clamp(targetX, 0, world.width - viewW);
+    targetY = viewH >= world.height ? (world.height - viewH) / 2 : clamp(targetY, 0, world.height - viewH);
+    if (snap) {
+      camera.x = targetX;
+      camera.y = targetY;
+      return;
+    }
+    const blend = 1 - Math.exp(-CONFIG.cameraSmooth * dt);
+    camera.x += (targetX - camera.x) * blend;
+    camera.y += (targetY - camera.y) * blend;
+  }
+
+  function seedAsh() {
+    particles = [];
+    const count = Math.min(72, CONFIG.maxParticles);
+    for (let i = 0; i < count; i += 1) {
+      particles.push({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        vx: -8 - Math.random() * 14,
+        vy: 7 + Math.random() * 13,
+        size: 0.7 + Math.random() * 1.5,
+        alpha: 0.12 + Math.random() * 0.28
+      });
+    }
+  }
+
+  function updateAsh(dt) {
+    for (const p of particles) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < -4) p.x = viewW + 4;
+      if (p.y > viewH + 4) p.y = -4;
+    }
+    if (particles.length > CONFIG.maxParticles) particles.length = CONFIG.maxParticles;
+  }
+
+  function update(dt) {
+    const move = readMove();
+    player.moving = Math.abs(move.x) + Math.abs(move.y) > 0.001;
+    if (player.moving) {
+      player.x += move.x * CONFIG.playerSpeed * dt;
+      player.y += move.y * CONFIG.playerSpeed * dt;
+      player.facing = Math.atan2(move.y, move.x);
+    }
+    collideWorld(player, world);
+    player.x = clamp(player.x, player.r, world.width - player.r);
+    player.y = clamp(player.y, player.r, world.height - player.r);
+    updateCamera(dt);
+    updateAsh(dt);
+  }
+
+  function drawTorch(torch) {
+    const flicker = 1 + 0.08 * Math.sin(worldTime * 7.3 + torch.x * 0.01) + 0.04 * Math.sin(worldTime * 17.1 + torch.x * 0.02);
+    ctx.fillStyle = COLORS.fireHalo;
+    ctx.beginPath();
+    ctx.ellipse(torch.x, torch.y - 9, 7 * flicker, 13 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.fireBody;
+    ctx.beginPath();
+    ctx.ellipse(torch.x, torch.y - 10, 4 * flicker, 9 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.fireCore;
+    ctx.beginPath();
+    ctx.ellipse(torch.x, torch.y - 11, 2, 4.5 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawPlayer() {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(0, 13, 18, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.cloak;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-8, 7);
+    ctx.lineTo(-17, 15);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.armorDark;
+    ctx.beginPath();
+    ctx.arc(0, 0, player.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.armor;
+    ctx.beginPath();
+    ctx.arc(-2, -2, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.armorLight;
+    ctx.beginPath();
+    ctx.arc(-5, -5, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.rotate(player.facing);
+    ctx.strokeStyle = COLORS.armorLight;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(5, 0);
+    ctx.lineTo(25, 0);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLighting() {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const torch of world.torches) {
+      const x = torch.x - camera.x;
+      const y = torch.y - camera.y - 8;
+      if (x < -120 || y < -120 || x > viewW + 120 || y > viewH + 120) continue;
+      const flicker = 1 + 0.08 * Math.sin(worldTime * 7.3 + torch.x * 0.01) + 0.04 * Math.sin(worldTime * 17.1 + torch.x * 0.02);
+      const radius = 92 * flicker;
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, 'rgba(255, 153, 51, 0.20)');
+      gradient.addColorStop(0.45, 'rgba(217, 72, 20, 0.08)');
+      gradient.addColorStop(1, 'rgba(217, 72, 20, 0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+    ctx.restore();
+  }
+
+  function drawAsh() {
+    for (const p of particles) {
+      ctx.fillStyle = `rgba(230, 208, 166, ${p.alpha})`;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+    }
+  }
+
+  function drawVignette() {
+    const gradient = ctx.createRadialGradient(
+      viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.25,
+      viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72
+    );
+    gradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    gradient.addColorStop(1, 'rgba(0, 0, 0, 0.58)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, viewW, viewH);
+  }
+
+  function drawJoystick() {
+    if (!joystick || !joystick.active) return;
+    const dx = joystick.dx;
+    const dy = joystick.dy;
+    const magnitude = Math.hypot(dx, dy);
+    const scale = magnitude > CONFIG.joystickRadius ? CONFIG.joystickRadius / magnitude : 1;
+    const knobX = joystick.originX + dx * scale;
+    const knobY = joystick.originY + dy * scale;
+    ctx.fillStyle = 'rgba(18, 15, 20, 0.32)';
+    ctx.strokeStyle = 'rgba(239, 227, 202, 0.34)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(joystick.originX, joystick.originY, CONFIG.joystickRadius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(239, 227, 202, 0.24)';
+    ctx.strokeStyle = 'rgba(239, 227, 202, 0.58)';
+    ctx.beginPath();
+    ctx.arc(knobX, knobY, CONFIG.joystickKnob, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function renderMiniMap() {
+    miniCtx.setTransform(2, 0, 0, 2, 0, 0);
+    miniCtx.clearRect(0, 0, 138, 64);
+    miniCtx.drawImage(miniBase, 0, 0, 138, 64);
+    const { scale, ox, oy } = miniTransform;
+    miniCtx.strokeStyle = 'rgba(239, 227, 202, 0.25)';
+    miniCtx.lineWidth = 1;
+    miniCtx.strokeRect(ox + camera.x * scale, oy + camera.y * scale, viewW * scale, viewH * scale);
+    miniCtx.fillStyle = '#ffffff';
+    miniCtx.beginPath();
+    miniCtx.arc(ox + player.x * scale, oy + player.y * scale, 2.2, 0, Math.PI * 2);
+    miniCtx.fill();
+  }
+
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = COLORS.void;
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    const sx = clamp(camera.x, 0, world.width);
+    const sy = clamp(camera.y, 0, world.height);
+    const sw = Math.min(viewW, world.width - sx);
+    const sh = Math.min(viewH, world.height - sy);
+    if (sw > 0 && sh > 0) {
+      ctx.drawImage(floorCache, sx, sy, sw, sh, sx - camera.x, sy - camera.y, sw, sh);
+    }
+
+    ctx.save();
+    ctx.translate(-camera.x, -camera.y);
+    for (const torch of world.torches) drawTorch(torch);
+    drawPlayer();
+    ctx.restore();
+
+    drawLighting();
+    drawAsh();
+    drawVignette();
+    drawJoystick();
+    renderMiniMap();
+  }
+
+  function resize() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, CONFIG.maxDpr);
+    canvas.width = Math.max(1, Math.round(viewW * dpr));
+    canvas.height = Math.max(1, Math.round(viewH * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedAsh();
+    updateCamera(0, true);
+  }
+
+  function isPortrait() {
+    return window.innerHeight > window.innerWidth;
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+    lastTime = now;
+    if (document.hidden || isPortrait()) {
+      clearInput();
+      return;
+    }
+    worldTime += dt;
+    update(dt);
+    render();
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (controlledKeys.has(event.code)) event.preventDefault();
+    keys.add(event.code);
+  });
+  window.addEventListener('keyup', (event) => keys.delete(event.code));
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => {
+    clearInput();
+    resize();
+  });
+  window.addEventListener('blur', clearInput);
+  document.addEventListener('visibilitychange', () => {
+    clearInput();
+    lastTime = performance.now();
+  });
+  document.addEventListener('contextmenu', (event) => event.preventDefault());
+
+  canvas.addEventListener('touchstart', (event) => {
+    event.preventDefault();
+    for (const touch of event.changedTouches) {
+      if (!joystick && touch.clientX < viewW * 0.5) {
+        const next = {
+          id: touch.identifier,
+          originX: touch.clientX,
+          originY: touch.clientY,
+          dx: 0,
+          dy: 0,
+          active: true
+        };
+        joystick = next;
+        activeTouches.set(touch.identifier, next);
+      }
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (event) => {
+    event.preventDefault();
+    for (const touch of event.changedTouches) {
+      const current = activeTouches.get(touch.identifier);
+      if (!current || !joystick || joystick.id !== touch.identifier) continue;
+      let dx = touch.clientX - current.originX;
+      let dy = touch.clientY - current.originY;
+      const magnitude = Math.hypot(dx, dy);
+      if (magnitude > CONFIG.joystickRadius) {
+        dx = (dx / magnitude) * CONFIG.joystickRadius;
+        dy = (dy / magnitude) * CONFIG.joystickRadius;
+      }
+      current.dx = dx;
+      current.dy = dy;
+    }
+  }, { passive: false });
+
+  const endTouch = (event) => {
+    event.preventDefault();
+    for (const touch of event.changedTouches) {
+      activeTouches.delete(touch.identifier);
+      if (joystick && joystick.id === touch.identifier) joystick = null;
+    }
+  };
+  canvas.addEventListener('touchend', endTouch, { passive: false });
+  canvas.addEventListener('touchcancel', endTouch, { passive: false });
+
+  floorCache = buildFloorCache(world);
+  miniBase = buildMiniBase(world);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
