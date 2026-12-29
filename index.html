@@ -1308,7 +1308,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   world.boss = null;
   world.bossActive = false;
   world.bossDefeated = false;
-  world.mistGate = { x: 2740, y: 590, w: 20, h: 220, closed: false };
+  world.mistGate = { x: 2700, y: 590, w: 20, h: 220, closed: false };
   const player = {
     x: world.spawn.x,
     y: world.spawn.y,
@@ -3389,18 +3389,18 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function drawMistGate() {
     const gate = world.mistGate;
-    const closed = gate.closed;
+    if (!gate.closed) return;
     ctx.save();
-    ctx.fillStyle = closed ? 'rgba(155, 227, 245, 0.16)' : 'rgba(155, 227, 245, 0.055)';
+    ctx.fillStyle = 'rgba(155, 227, 245, 0.16)';
     ctx.fillRect(gate.x, gate.y, gate.w, gate.h);
-    ctx.strokeStyle = closed ? 'rgba(255, 120, 85, 0.85)' : 'rgba(155, 227, 245, 0.24)';
-    ctx.lineWidth = closed ? 3 : 1.5;
+    ctx.strokeStyle = 'rgba(255, 120, 85, 0.85)';
+    ctx.lineWidth = 3;
     ctx.strokeRect(gate.x, gate.y, gate.w, gate.h);
     for (let i = 0; i < 6; i += 1) {
       const y = gate.y + ((worldTime * 45 + i * 37) % gate.h);
-      ctx.fillStyle = closed ? `rgba(155, 227, 245, ${0.08 + i * 0.02})` : `rgba(155, 227, 245, ${0.025 + i * 0.008})`;
+      ctx.fillStyle = `rgba(155, 227, 245, ${0.08 + i * 0.02})`;
       ctx.beginPath();
-      ctx.ellipse(gate.x + gate.w / 2, y, closed ? 18 : 12, closed ? 8 : 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(gate.x + gate.w / 2, y, 18, 8, 0, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
