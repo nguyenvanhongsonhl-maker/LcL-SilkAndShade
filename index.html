@@ -661,6 +661,47 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   from { opacity: 0; letter-spacing: 0.35em; }
   to { opacity: 1; letter-spacing: 0.18em; }
 }
+.context-label {
+  position: absolute;
+  bottom: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f2c14e;
+  font-size: 9px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.touch-button.context-active {
+  border-color: #f2c14e;
+  animation: context-pulse 1s ease-in-out infinite;
+}
+@keyframes context-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+.bonfire-screen { justify-content: flex-end; }
+.bonfire-card { width: min(430px, 92vw); margin-right: 4vw; }
+.bonfire-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #f2c14e;
+  font-size: 12px;
+}
+.upgrade-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 46px;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  border-bottom: 1px solid rgba(125, 104, 71, 0.25);
+  color: rgba(239, 227, 202, 0.82);
+  font-size: 12px;
+}
+.upgrade-row small { color: rgba(239, 227, 202, 0.5); }
+.upgrade-row .ui-button { min-width: 46px; min-height: 42px; padding: 6px 12px; font-size: 20px; }
+.upgrade-row .ui-button:disabled { opacity: 0.35; }
 </style>
 </head>
 <body>
@@ -707,7 +748,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     <button type="button" class="touch-button" id="btn-atk" aria-label="Chém nhẹ"><span class="button-label">CHÉM</span><span class="button-key">J</span></button>
     <button type="button" class="touch-button" id="btn-roll" aria-label="Lăn né"><span class="button-label">LĂN</span><span class="button-key">SPACE</span></button>
     <button type="button" class="touch-button" id="btn-heavy" aria-label="Chém nặng"><span class="button-label">NẶNG</span><span class="button-key">K</span></button>
-    <button type="button" class="touch-button" id="btn-act" aria-label="Uống Estus"><span class="button-label">ESTUS</span><span class="button-key">Q</span></button>
+    <button type="button" class="touch-button" id="btn-act" aria-label="Uống Estus"><span class="button-label" id="act-label">ESTUS</span><span class="button-key" id="act-key">Q</span><span class="context-label" id="act-context-label"></span></button>
   </div>
 </div>
 <div id="ui-root">
@@ -826,6 +867,32 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       <button type="button" class="ui-button" data-action="settings">CÀI ĐẶT</button>
       <button type="button" class="ui-button" data-action="lobby">VỀ SẢNH CHÍNH</button>
       <div class="pause-summary" id="pause-summary"></div>
+    </div>
+  </section>
+
+  <section id="screen-bonfire" class="screen menu-screen bonfire-screen hidden">
+    <div class="menu-card bonfire-card">
+      <h2 class="menu-heading">LỬA TRẠI</h2>
+      <div class="bonfire-stats">
+        <span>Souls: <strong id="bonfire-souls">0</strong></span>
+        <span>Nâng tiếp theo: <strong id="bonfire-cost">100</strong></span>
+      </div>
+      <div class="upgrade-row">
+        <span>Sinh Lực<br><small id="upgrade-vit-level">Cấp 0</small></span>
+        <span id="upgrade-vit-stats">HP 120 → 145</span>
+        <button type="button" class="ui-button" data-action="upgrade" data-stat="vit" aria-label="Nâng Sinh Lực">+</button>
+      </div>
+      <div class="upgrade-row">
+        <span>Thể Lực<br><small id="upgrade-end-level">Cấp 0</small></span>
+        <span id="upgrade-end-stats">Stamina 100 → 114</span>
+        <button type="button" class="ui-button" data-action="upgrade" data-stat="end" aria-label="Nâng Thể Lực">+</button>
+      </div>
+      <div class="upgrade-row">
+        <span>Sức Mạnh<br><small id="upgrade-str-level">Cấp 0</small></span>
+        <span id="upgrade-str-stats">Sát thương 24 → 30</span>
+        <button type="button" class="ui-button" data-action="upgrade" data-stat="str" aria-label="Nâng Sức Mạnh">+</button>
+      </div>
+      <div class="menu-actions"><button type="button" class="ui-button primary" data-action="close-bonfire">ĐỨNG DẬY</button></div>
     </div>
   </section>
 
@@ -975,7 +1042,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         { type: 'swordsman', x: 1250, y: 700 },
         { type: 'lancer', x: 1900, y: 700 },
         { type: 'mage', x: 2150, y: 700 }
-      ]
+      ],
+      bonfire: { x: 2500, y: 700, r: 75 },
+      chest: { x: 1240, y: 220, r: 55 }
     }
   ]);
 
@@ -1042,7 +1111,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   });
 
   let settings = { ...DEFAULT_SETTINGS };
-  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, bestTimes: {}, deaths: {} } };
+  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
   let hasValidSave = false;
   let uiState = UI_STATES.BOOT;
   let settingsReturnState = UI_STATES.LOBBY;
@@ -1062,6 +1131,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     [UI_STATES.CONTROLS_HELP]: document.getElementById('screen-controls'),
     [UI_STATES.SETTINGS]: document.getElementById('screen-settings'),
     [UI_STATES.PAUSED]: document.getElementById('screen-pause'),
+    [UI_STATES.BONFIRE_MENU]: document.getElementById('screen-bonfire'),
     [UI_STATES.DEAD]: document.getElementById('screen-dead')
   };
   const hudElement = document.getElementById('hud');
@@ -1135,6 +1205,35 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   let deathSlowTimer = 0;
   let deathButtonTimer = 0;
 
+  function getUpgradeLevel(stat) {
+    return saveData.progress.upgrades && Number.isFinite(Number(saveData.progress.upgrades[stat])) ? Number(saveData.progress.upgrades[stat]) : 0;
+  }
+
+  function getMaxHp() {
+    return CONFIG.maxHp + getUpgradeLevel('vit') * 25;
+  }
+
+  function getMaxStamina() {
+    return CONFIG.maxStamina + getUpgradeLevel('end') * 14;
+  }
+
+  function getStrengthBonus() {
+    return getUpgradeLevel('str') * 6;
+  }
+
+  function getMaxEstus() {
+    return CONFIG.estusMax + (saveData.progress.estusBonus || 0);
+  }
+
+  function getUpgradeCost() {
+    return 100 + (saveData.progress.totalUpgrades || 0) * 60;
+  }
+
+  function getRespawnPoint() {
+    const point = saveData.progress.respawn;
+    return point && point.stage === saveData.currentStage ? { x: point.x, y: point.y } : { x: world.spawn.x, y: world.spawn.y };
+  }
+
   const world = createWorld(STAGE_DATA[0]);
   world.spawnPoints = [...STAGE_DATA[0].enemies];
   world.enemies = [];
@@ -1148,10 +1247,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     moving: false,
     velocityX: 0,
     velocityY: 0,
-    hp: CONFIG.maxHp,
-    hpDelayed: CONFIG.maxHp,
-    stamina: CONFIG.maxStamina,
-    estus: CONFIG.estusMax,
+    hp: getMaxHp(),
+    hpDelayed: getMaxHp(),
+    stamina: getMaxStamina(),
+    estus: getMaxEstus(),
     souls: 0,
     dying: false,
     hitInvuln: 0,
@@ -1540,6 +1639,116 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (particles.length > CONFIG.maxParticles) particles.length = CONFIG.maxParticles;
   }
 
+  function getNearbyInteraction() {
+    if (uiState !== UI_STATES.PLAYING || player.dying) return null;
+    if (Math.hypot(player.x - world.bonfire.x, player.y - world.bonfire.y) <= world.bonfire.r) return { type: 'bonfire' };
+    if (Math.hypot(player.x - world.chest.x, player.y - world.chest.y) <= world.chest.r) return { type: 'chest' };
+    return null;
+  }
+
+  function restAtBonfire() {
+    const firstRest = !saveData.progress.respawn;
+    player.hp = getMaxHp();
+    player.hpDelayed = getMaxHp();
+    player.stamina = getMaxStamina();
+    player.estus = getMaxEstus();
+    saveData.progress.respawn = { stage: saveData.currentStage, x: world.bonfire.x, y: world.bonfire.y };
+    saveData.progress.bonfireLit = true;
+    persistSave();
+    showToast(firstRest ? 'ĐÃ THẮP LỬA TRẠI' : 'ĐÃ LƯU TẠI LỬA TRẠI');
+    clearInput();
+    transitionTo(UI_STATES.BONFIRE_MENU);
+  }
+
+  function openChest() {
+    if (saveData.progress.chestOpened) {
+      showToast('RƯƠNG ĐÃ MỞ');
+      return;
+    }
+    saveData.progress.chestOpened = true;
+    saveData.progress.estusBonus = (saveData.progress.estusBonus || 0) + 1;
+    player.estus = Math.min(getMaxEstus(), player.estus + 1);
+    persistSave();
+    showToast('NHẶT ĐƯỢC +1 BÌNH ESTUS');
+    spawnSparks(world.chest.x, world.chest.y, '#f2c14e', 14);
+  }
+
+  function interact() {
+    const interaction = getNearbyInteraction();
+    if (!interaction) return false;
+    if (interaction.type === 'bonfire') restAtBonfire();
+    else openChest();
+    return true;
+  }
+
+  function syncBonfireUI() {
+    const cost = getUpgradeCost();
+    document.getElementById('bonfire-souls').textContent = String(player.souls);
+    document.getElementById('bonfire-cost').textContent = String(cost);
+    const rows = [
+      { stat: 'vit', current: getMaxHp(), next: getMaxHp() + 25, label: 'HP' },
+      { stat: 'end', current: getMaxStamina(), next: getMaxStamina() + 14, label: 'Stamina' },
+      { stat: 'str', current: 24 + getStrengthBonus(), next: 24 + getStrengthBonus() + 6, label: 'Sát thương' }
+    ];
+    for (const row of rows) {
+      document.getElementById(`upgrade-${row.stat}-level`).textContent = `Cấp ${getUpgradeLevel(row.stat)}`;
+      document.getElementById(`upgrade-${row.stat}-stats`).textContent = `${row.label} ${row.current} → ${row.next}`;
+    }
+    for (const button of document.querySelectorAll('[data-action="upgrade"]')) button.disabled = player.souls < cost;
+  }
+
+  function upgradeStat(stat) {
+    if (!['vit', 'end', 'str'].includes(stat)) return;
+    const cost = getUpgradeCost();
+    if (player.souls < cost) {
+      showToast('KHÔNG ĐỦ SOULS');
+      showButtonError('heal');
+      return;
+    }
+    player.souls -= cost;
+    saveData.progress.carriedSouls = player.souls;
+    if (!saveData.progress.upgrades) saveData.progress.upgrades = { vit: 0, end: 0, str: 0 };
+    saveData.progress.upgrades[stat] = getUpgradeLevel(stat) + 1;
+    saveData.progress.totalUpgrades = (saveData.progress.totalUpgrades || 0) + 1;
+    if (stat === 'vit') {
+      player.hp = getMaxHp();
+      player.hpDelayed = getMaxHp();
+    } else if (stat === 'end') player.stamina = getMaxStamina();
+    persistSave();
+    syncBonfireUI();
+    updateHud();
+    showToast('ĐÃ NÂNG CẤP');
+  }
+
+  function closeBonfire() {
+    transitionTo(UI_STATES.PLAYING);
+  }
+
+  function updateInteractionHud() {
+    const interaction = getNearbyInteraction();
+    const button = ui.buttons.heal;
+    const label = document.getElementById('act-label');
+    const key = document.getElementById('act-key');
+    const context = document.getElementById('act-context-label');
+    button.classList.toggle('context-active', Boolean(interaction));
+    if (interaction?.type === 'bonfire') {
+      label.textContent = 'LỬA';
+      key.textContent = 'Q';
+      context.textContent = 'Nghỉ ngơi';
+      button.setAttribute('aria-label', 'Nghỉ tại Lửa trại');
+    } else if (interaction?.type === 'chest') {
+      label.textContent = saveData.progress.chestOpened ? 'ĐÃ MỞ' : 'MỞ';
+      key.textContent = 'Q';
+      context.textContent = saveData.progress.chestOpened ? 'Rương trống' : 'Mở rương';
+      button.setAttribute('aria-label', 'Tương tác rương');
+    } else {
+      label.textContent = 'ESTUS';
+      key.textContent = 'Q';
+      context.textContent = '';
+      button.setAttribute('aria-label', 'Uống Estus');
+    }
+  }
+
   function spawnEnemies() {
     world.enemies.length = 0;
     for (const spawn of world.spawnPoints) {
@@ -1861,12 +2070,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function respawnAfterDeath() {
-    player.x = world.spawn.x;
-    player.y = world.spawn.y;
-    player.hp = CONFIG.maxHp;
-    player.hpDelayed = CONFIG.maxHp;
-    player.stamina = CONFIG.maxStamina;
-    player.estus = CONFIG.estusMax;
+    const respawnPoint = getRespawnPoint();
+    player.x = respawnPoint.x;
+    player.y = respawnPoint.y;
+    player.hp = getMaxHp();
+    player.hpDelayed = getMaxHp();
+    player.stamina = getMaxStamina();
+    player.estus = getMaxEstus();
     player.souls = saveData.progress.carriedSouls || 0;
     player.dying = false;
     player.hitInvuln = 0;
@@ -1888,7 +2098,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function freshSaveData() {
-    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, bestTimes: {}, deaths: {} } };
+    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
   }
 
   function loadSave() {
@@ -1908,6 +2118,11 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           totalUpgrades: Math.max(0, Number(progress.totalUpgrades) || 0),
           carriedSouls: Math.max(0, Number(progress.carriedSouls) || 0),
           deathSoul: progress.deathSoul && typeof progress.deathSoul === 'object' ? progress.deathSoul : null,
+          upgrades: { vit: 0, end: 0, str: 0, ...(progress.upgrades && typeof progress.upgrades === 'object' ? progress.upgrades : {}) },
+          respawn: progress.respawn && typeof progress.respawn === 'object' ? progress.respawn : null,
+          bonfireLit: Boolean(progress.bonfireLit),
+          chestOpened: Boolean(progress.chestOpened),
+          estusBonus: Math.max(0, Number(progress.estusBonus) || 0),
           bestTimes: progress.bestTimes && typeof progress.bestTimes === 'object' ? progress.bestTimes : {},
           deaths: progress.deaths && typeof progress.deaths === 'object' ? progress.deaths : {}
         }
@@ -2014,7 +2229,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function updatePauseSummary() {
-    pauseSummary.textContent = `Màn ${saveData.currentStage} • Souls: ${saveData.progress.totalSouls} • Bình Estus: ${player.estus}/${CONFIG.estusMax} • Thời gian: ${formatTime(stageElapsed)}`;
+    pauseSummary.textContent = `Màn ${saveData.currentStage} • Souls: ${saveData.progress.totalSouls} • Bình Estus: ${player.estus}/${getMaxEstus()} • Thời gian: ${formatTime(stageElapsed)}`;
   }
 
   function syncUi() {
@@ -2026,6 +2241,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (uiState === UI_STATES.STAGE_SELECT) syncStageSelect();
     if (uiState === UI_STATES.SETTINGS) syncSettingsUI();
     if (uiState === UI_STATES.PAUSED) updatePauseSummary();
+    if (uiState === UI_STATES.BONFIRE_MENU) syncBonfireUI();
     document.body.dataset.uiState = uiState;
   }
 
@@ -2067,12 +2283,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     saveData.started = true;
     hasValidSave = true;
     persistSave();
-    player.x = world.spawn.x;
-    player.y = world.spawn.y;
-    player.hp = CONFIG.maxHp;
-    player.hpDelayed = CONFIG.maxHp;
-    player.stamina = CONFIG.maxStamina;
-    player.estus = CONFIG.estusMax;
+    const respawnPoint = getRespawnPoint();
+    player.x = respawnPoint.x;
+    player.y = respawnPoint.y;
+    player.hp = getMaxHp();
+    player.hpDelayed = getMaxHp();
+    player.stamina = getMaxStamina();
+    player.estus = getMaxEstus();
     player.action = null;
     player.delayedHpTimer = 0;
     player.souls = saveData.progress.carriedSouls || 0;
@@ -2105,11 +2322,13 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function requestRespawn() {
     openConfirm('HỒI SINH TẠI LỬA TRẠI', 'Nhân vật sẽ trở về điểm hồi sinh gần nhất và hồi đầy HP, Stamina?', 'HỒI SINH', () => {
-      player.x = world.spawn.x;
-      player.y = world.spawn.y;
-      player.hp = CONFIG.maxHp;
-      player.hpDelayed = CONFIG.maxHp;
-      player.stamina = CONFIG.maxStamina;
+      const respawnPoint = getRespawnPoint();
+      player.x = respawnPoint.x;
+      player.y = respawnPoint.y;
+      player.hp = getMaxHp();
+      player.hpDelayed = getMaxHp();
+      player.stamina = getMaxStamina();
+      player.estus = getMaxEstus();
       player.action = null;
       resetCombo();
       clearInput();
@@ -2196,6 +2415,8 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       syncSettingsUI();
     } else if (action === 'restore-settings') restoreSettings();
     else if (action === 'delete-progress') deleteProgress();
+    else if (action === 'upgrade') upgradeStat(button.dataset.stat);
+    else if (action === 'close-bonfire') closeBonfire();
     else if (action === 'respawn-dead') respawnAfterDeath();
     else if (action === 'lobby-dead') goLobby();
     else if (action === 'confirm-cancel') closeConfirm();
@@ -2351,6 +2572,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     else if (uiState === UI_STATES.PLAYING) pauseGame();
     else if (uiState === UI_STATES.PAUSED) resumeGame();
     else if (uiState === UI_STATES.DEAD) goLobby();
+    else if (uiState === UI_STATES.BONFIRE_MENU) closeBonfire();
   }
 
   function clearInput() {
@@ -2457,7 +2679,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (type === 'light') return player.stamina >= CONFIG.lightStamina;
     if (type === 'heavy') return player.stamina >= CONFIG.heavyStamina;
     if (type === 'roll') return player.stamina >= CONFIG.rollStamina;
-    if (type === 'heal') return player.estus > 0 && player.hp < CONFIG.maxHp;
+    if (type === 'heal') return player.estus > 0 && player.hp < getMaxHp();
     return false;
   }
 
@@ -2542,7 +2764,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       if (distance > attack.range + targetRadius) continue;
       const angle = Math.atan2(dy, dx);
       if (Math.abs(wrapAngle(angle - player.facing)) > attack.arc / 2) continue;
-      damageEnemy(target, attack.damage);
+      damageEnemy(target, attack.damage + getStrengthBonus());
     }
   }
 
@@ -2579,7 +2801,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
     if (action.type === 'heal') {
       if (action.time >= CONFIG.healDuration) {
-        player.hp = Math.min(CONFIG.maxHp, player.hp + CONFIG.healAmount);
+        player.hp = Math.min(getMaxHp(), player.hp + CONFIG.healAmount);
         player.hpDelayed = player.hp;
         player.action = null;
       }
@@ -2609,7 +2831,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function updateVitals(dt) {
     if (player.staminaDelay > 0) player.staminaDelay = Math.max(0, player.staminaDelay - dt);
-    else player.stamina = Math.min(CONFIG.maxStamina, player.stamina + CONFIG.staminaRegen * dt);
+    else player.stamina = Math.min(getMaxStamina(), player.stamina + CONFIG.staminaRegen * dt);
 
     if (player.delayedHpTimer > 0) player.delayedHpTimer = Math.max(0, player.delayedHpTimer - dt);
     else if (player.hpDelayed > player.hp) player.hpDelayed = Math.max(player.hp, player.hpDelayed - 70 * dt);
@@ -2730,14 +2952,15 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function updateHud() {
-    ui.hpFill.style.width = `${clamp(player.hp / CONFIG.maxHp, 0, 1) * 100}%`;
-    ui.hpDelayed.style.width = `${clamp(player.hpDelayed / CONFIG.maxHp, 0, 1) * 100}%`;
-    ui.hpText.textContent = `${Math.ceil(player.hp)} / ${CONFIG.maxHp}`;
-    ui.staminaFill.style.width = `${clamp(player.stamina / CONFIG.maxStamina, 0, 1) * 100}%`;
+    ui.hpFill.style.width = `${clamp(player.hp / getMaxHp(), 0, 1) * 100}%`;
+    ui.hpDelayed.style.width = `${clamp(player.hpDelayed / getMaxHp(), 0, 1) * 100}%`;
+    ui.hpText.textContent = `${Math.ceil(player.hp)} / ${getMaxHp()}`;
+    ui.staminaFill.style.width = `${clamp(player.stamina / getMaxStamina(), 0, 1) * 100}%`;
     ui.staminaText.textContent = String(Math.floor(player.stamina));
     ui.estusCount.textContent = String(player.estus);
     ui.soulsCount.textContent = String(player.souls);
     ui.soulsCount.style.transform = soulsPulse > 0 ? 'scale(1.25)' : 'scale(1)';
+    updateInteractionHud();
 
     for (const [type, button] of Object.entries(ui.buttons)) {
       let unavailable = false;
@@ -2760,7 +2983,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         unavailable = player.stamina < CONFIG.rollStamina;
         if (player.action?.type === 'roll') cooldown = clamp(1 - player.action.time / CONFIG.rollDuration, 0, 1);
       } else if (type === 'heal') {
-        unavailable = player.estus <= 0 || player.hp >= CONFIG.maxHp;
+        unavailable = player.estus <= 0 || player.hp >= getMaxHp();
         if (player.action?.type === 'heal') cooldown = clamp(1 - player.action.time / CONFIG.healDuration, 0, 1);
       }
       if (unavailable) cooldown = 1;
@@ -2949,7 +3172,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function drawLowHpWarning() {
-    if (player.hp <= 0 || player.hp / CONFIG.maxHp >= 0.25) return;
+    if (player.hp <= 0 || player.hp / getMaxHp() >= 0.25) return;
     const pulse = 0.5 + 0.5 * Math.sin(worldTime * 6);
     const gradient = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.25, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72);
     gradient.addColorStop(0, 'rgba(120, 10, 15, 0)');
@@ -2957,6 +3180,66 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     gradient.addColorStop(1, `rgba(120, 10, 15, ${0.18 + pulse * 0.22})`);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, viewW, viewH);
+  }
+
+  function drawInteractables() {
+    const bonfire = world.bonfire;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(242, 193, 78, 0.16)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(bonfire.x, bonfire.y, bonfire.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = '#484d56';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(bonfire.x - 24, bonfire.y + 14);
+    ctx.lineTo(bonfire.x + 24, bonfire.y + 2);
+    ctx.moveTo(bonfire.x - 20, bonfire.y);
+    ctx.lineTo(bonfire.x + 22, bonfire.y + 16);
+    ctx.stroke();
+    const flicker = 1 + 0.08 * Math.sin(worldTime * 7.3) + 0.04 * Math.sin(worldTime * 17.1);
+    ctx.fillStyle = COLORS.fireHalo;
+    ctx.beginPath();
+    ctx.ellipse(bonfire.x, bonfire.y - 24, 18 * flicker, 40 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.fireBody;
+    ctx.beginPath();
+    ctx.ellipse(bonfire.x, bonfire.y - 28, 10 * flicker, 27 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.fireCore;
+    ctx.beginPath();
+    ctx.ellipse(bonfire.x, bonfire.y - 30, 5, 14 * flicker, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    const chest = world.chest;
+    const opened = saveData.progress.chestOpened;
+    ctx.save();
+    ctx.translate(chest.x, chest.y);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(0, 13, 25, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4a3731';
+    ctx.fillRect(-20, -10, 40, 24);
+    ctx.strokeStyle = '#b08748';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-20, -10, 40, 24);
+    ctx.fillStyle = opened ? '#252229' : '#b08748';
+    if (opened) {
+      ctx.save();
+      ctx.translate(0, -12);
+      ctx.rotate(-0.45);
+      ctx.fillRect(-20, -8, 40, 8);
+      ctx.restore();
+    } else {
+      ctx.fillRect(-20, -16, 40, 8);
+      ctx.fillStyle = '#f2c14e';
+      ctx.fillRect(-3, -5, 6, 8);
+    }
+    ctx.restore();
   }
 
   function drawTorch(torch) {
@@ -3257,6 +3540,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     miniCtx.strokeStyle = 'rgba(239, 227, 202, 0.25)';
     miniCtx.lineWidth = 1;
     miniCtx.strokeRect(ox + camera.x * scale, oy + camera.y * scale, viewW * scale, viewH * scale);
+    miniCtx.fillStyle = '#ff9933';
+    miniCtx.beginPath();
+    miniCtx.arc(ox + world.bonfire.x * scale, oy + world.bonfire.y * scale, 2, 0, Math.PI * 2);
+    miniCtx.fill();
+    miniCtx.fillStyle = saveData.progress.chestOpened ? '#7d6847' : '#f2c14e';
+    miniCtx.beginPath();
+    miniCtx.arc(ox + world.chest.x * scale, oy + world.chest.y * scale, 1.8, 0, Math.PI * 2);
+    miniCtx.fill();
     miniCtx.fillStyle = '#ff4d2e';
     for (const enemy of world.enemies) {
       if (enemy.dead) continue;
@@ -3298,6 +3589,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.save();
     ctx.translate(-camera.x, -camera.y);
     drawDecals();
+    drawInteractables();
     for (const torch of world.torches) drawTorch(torch);
     drawTelegraphs();
     drawEntities();
@@ -3398,7 +3690,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (event.code === 'KeyJ') queueInput('light', 'keyboard');
     else if (event.code === 'KeyK') queueInput('heavy', 'keyboard');
     else if (event.code === 'Space' || event.code === 'ShiftLeft' || event.code === 'ShiftRight') queueInput('roll', 'keyboard');
-    else if (event.code === 'KeyQ' || event.code === 'KeyE') queueInput('heal', 'keyboard');
+    else if (event.code === 'KeyQ' || event.code === 'KeyE') {
+      if (!interact()) queueInput('heal', 'keyboard');
+    }
   });
   window.addEventListener('keyup', (event) => keys.delete(event.code));
   window.addEventListener('resize', resize);
@@ -3445,6 +3739,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           button.setPointerCapture(event.pointerId);
         } catch {}
       }
+      if (type === 'heal' && interact()) return;
       queueInput(type, 'touch');
     });
     const release = () => button.classList.remove('pressed');
