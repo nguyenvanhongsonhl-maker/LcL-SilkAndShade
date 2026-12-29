@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ASHEN CITADEL — Mốc 1</title>
+<title>ASHEN CITADEL — Mốc 2</title>
 <style>
 :root {
   color-scheme: dark;
@@ -44,12 +44,12 @@ body {
   width: 100%;
   height: 100%;
 }
-#hud {
+#hud, #touch-controls {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  color: var(--cream);
 }
+#hud { color: var(--cream); }
 .panel {
   position: absolute;
   background: rgba(18, 15, 20, 0.82);
@@ -79,6 +79,50 @@ body {
   color: rgba(239, 227, 202, 0.62);
   font-size: 11px;
 }
+.player-panel {
+  top: calc(102px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  width: 230px;
+  padding: 10px 12px;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  color: rgba(239, 227, 202, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.bar-row.stamina-label { margin-top: 8px; }
+.bar {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 20, 26, 0.9);
+  border-radius: 3px;
+  background: #17141a;
+}
+.bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transition: width 0.08s linear;
+}
+.hp-bar .bar-fill:not(.delayed) { background: #b02626; }
+.hp-bar .delayed { background: rgba(242, 193, 78, 0.72); }
+.stamina-bar .bar-fill { background: #429452; }
+.estus-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: #f2c14e;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.estus-row svg { width: 18px; height: 18px; }
+.estus-row strong { margin-left: auto; font-size: 16px; }
 .map-panel {
   top: calc(12px + env(safe-area-inset-top));
   right: calc(12px + env(safe-area-inset-right));
@@ -112,6 +156,87 @@ body {
   font-size: 11px;
   white-space: nowrap;
 }
+.touch-button {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(18, 15, 20, 0.82);
+  color: var(--cream);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  pointer-events: auto;
+  touch-action: none;
+  transition: transform 0.06s linear, filter 0.06s linear, border-color 0.06s linear;
+  --cooldown-angle: 0deg;
+}
+.touch-button::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(rgba(7, 6, 7, 0.72) var(--cooldown-angle), transparent 0);
+  pointer-events: none;
+}
+.touch-button:hover {
+  border-color: #d4b16e;
+  background: rgba(38, 30, 34, 0.92);
+}
+.touch-button.pressed, .touch-button:active {
+  transform: scale(0.93);
+  filter: brightness(1.22);
+  border-color: #f2c14e;
+}
+.touch-button.unavailable {
+  opacity: 0.42;
+  filter: grayscale(0.7);
+  border-color: #6b645f;
+}
+.touch-button.error {
+  border-color: #e12d23;
+  animation: error-shake 0.18s linear;
+}
+.button-label, .button-key {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.button-label { font-size: 11px; font-weight: 600; }
+.button-key { color: rgba(239, 227, 202, 0.55); font-size: 8px; }
+#btn-atk {
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 74px;
+  height: 74px;
+}
+#btn-roll {
+  right: calc(112px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 58px;
+  height: 58px;
+}
+#btn-heavy {
+  right: calc(34px + env(safe-area-inset-right));
+  bottom: calc(112px + env(safe-area-inset-bottom));
+  width: 54px;
+  height: 54px;
+}
+#btn-act {
+  right: calc(112px + env(safe-area-inset-right));
+  bottom: calc(112px + env(safe-area-inset-bottom));
+  width: 52px;
+  height: 52px;
+}
+#btn-act .button-label { color: #f2c14e; }
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
 #rotate-overlay {
   position: fixed;
   inset: 0;
@@ -126,11 +251,7 @@ body {
   color: var(--gold);
   text-align: center;
 }
-#rotate-overlay svg {
-  width: 72px;
-  height: 72px;
-  opacity: 0.9;
-}
+#rotate-overlay svg { width: 72px; height: 72px; opacity: 0.9; }
 #rotate-overlay strong {
   max-width: 320px;
   font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -146,12 +267,13 @@ body {
 @media (orientation: portrait) {
   #rotate-overlay { display: flex; }
 }
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .stage-panel { min-width: 0; padding: 8px 10px; }
   .stage-title { font-size: 14px; }
-  .control-hint { display: none; }
-  .map-panel { transform: scale(0.88); transform-origin: top right; }
-  .bottom-hint { font-size: 10px; }
+  .control-hint, .bottom-hint { display: none; }
+  .player-panel { top: calc(82px + env(safe-area-inset-top)); width: 190px; }
+  .map-panel { transform: scale(0.82); transform-origin: top right; }
+  .button-label { font-size: 10px; }
 }
 </style>
 </head>
@@ -162,13 +284,35 @@ body {
     <div class="panel stage-panel">
       <div class="stage-kicker">ASHEN CITADEL</div>
       <div class="stage-title" id="stage-title">Màn 1 — Thành Trì Tro Tàn</div>
-      <div class="control-hint">WASD / mũi tên hoặc joystick bên trái</div>
+      <div class="control-hint">WASD / joystick • J chém • K nặng • Space lăn • Q estus</div>
+    </div>
+    <div class="panel player-panel">
+      <div class="bar-row"><span>HP</span><span id="hp-text">120 / 120</span></div>
+      <div class="bar hp-bar">
+        <div class="bar-fill delayed" id="hp-delayed"></div>
+        <div class="bar-fill" id="hp-fill"></div>
+      </div>
+      <div class="bar-row stamina-label"><span>STAMINA</span><span id="stamina-text">100</span></div>
+      <div class="bar stamina-bar"><div class="bar-fill" id="stamina-fill"></div></div>
+      <div class="estus-row">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 3h6M10 3v5l-5 8c-1 2 0 5 3 5h8c3 0 4-3 3-5l-5-8V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>ESTUS</span><strong id="estus-count">4</strong>
+      </div>
     </div>
     <div class="panel map-panel">
       <canvas id="minimap" width="276" height="128"></canvas>
-      <div class="map-label">MINI-MAP • MỐC 1</div>
+      <div class="map-label">MINI-MAP • MỐC 2</div>
     </div>
-    <div class="bottom-hint">Di chuyển để kiểm tra hành lang nối khít và trượt tường</div>
+    <div class="bottom-hint">J chém • K nặng • Space lăn • Q estus • Esc sẽ có ở Mốc 3</div>
+  </div>
+  <div id="touch-controls">
+    <button type="button" class="touch-button" id="btn-atk" aria-label="Chém nhẹ"><span class="button-label">CHÉM</span><span class="button-key">J</span></button>
+    <button type="button" class="touch-button" id="btn-roll" aria-label="Lăn né"><span class="button-label">LĂN</span><span class="button-key">SPACE</span></button>
+    <button type="button" class="touch-button" id="btn-heavy" aria-label="Chém nặng"><span class="button-label">NẶNG</span><span class="button-key">K</span></button>
+    <button type="button" class="touch-button" id="btn-act" aria-label="Uống Estus"><span class="button-label">ESTUS</span><span class="button-key">Q</span></button>
   </div>
 </div>
 <div id="rotate-overlay" role="status">
@@ -178,7 +322,7 @@ body {
     <path d="M60 42C67 34 65 23 57 17M57 17L64 18M57 17L56 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <strong>Xoay ngang điện thoại để tiếp tục hành trình</strong>
-  <small>ASHEN CITADEL • MỐC 1</small>
+  <small>ASHEN CITADEL • MỐC 2</small>
 </div>
 <script>
 (() => {
@@ -193,7 +337,34 @@ body {
     cameraSmooth: 9,
     joystickRadius: 62,
     joystickKnob: 26,
-    joystickDeadzone: 10
+    joystickDeadzone: 10,
+    maxHp: 120,
+    maxStamina: 100,
+    staminaRegen: 38,
+    staminaDelay: 0.55,
+    lightStamina: 15,
+    heavyStamina: 28,
+    rollStamina: 24,
+    rollSpeed: 490,
+    rollDuration: 0.34,
+    rollIFrameStart: 0.03,
+    rollIFrameEnd: 0.25,
+    healDuration: 0.60,
+    healAmount: 55,
+    estusMax: 4,
+    inputBufferTime: 0.14,
+    comboWindow: 0.38,
+    softLockRange: 165,
+    softLockAngle: 75 * Math.PI / 180,
+    autoAim: true,
+    attacks: {
+      light: [
+        { windup: 0.10, active: 0.09, recovery: 0.16, arc: 110 * Math.PI / 180, range: 62, damage: 24 },
+        { windup: 0.10, active: 0.10, recovery: 0.18, arc: 145 * Math.PI / 180, range: 68, damage: 24 },
+        { windup: 0.14, active: 0.12, recovery: 0.24, arc: 55 * Math.PI / 180, range: 84, damage: 32 }
+      ],
+      heavy: { windup: 0.36, active: 0.12, recovery: 0.28, arc: 170 * Math.PI / 180, range: 78, damage: 52 }
+    }
   });
 
   const COLORS = Object.freeze({
@@ -214,7 +385,9 @@ body {
     armor: '#989fa8',
     armorLight: '#d6dce3',
     armorDark: '#484d56',
-    cloak: '#8a2228'
+    cloak: '#8a2228',
+    souls: '#9be3f5',
+    estus: '#f2c14e'
   });
 
   const STAGE_DATA = Object.freeze([
@@ -274,11 +447,31 @@ body {
   const miniCanvas = document.getElementById('minimap');
   const miniCtx = miniCanvas.getContext('2d');
   const stageTitle = document.getElementById('stage-title');
+  const ui = {
+    hpFill: document.getElementById('hp-fill'),
+    hpDelayed: document.getElementById('hp-delayed'),
+    hpText: document.getElementById('hp-text'),
+    staminaFill: document.getElementById('stamina-fill'),
+    staminaText: document.getElementById('stamina-text'),
+    estusCount: document.getElementById('estus-count'),
+    buttons: {
+      light: document.getElementById('btn-atk'),
+      roll: document.getElementById('btn-roll'),
+      heavy: document.getElementById('btn-heavy'),
+      heal: document.getElementById('btn-act')
+    }
+  };
+  const touchButtons = Object.values(ui.buttons);
   const keys = new Set();
   const activeTouches = new Map();
-  const controlledKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+  const buttonErrors = { light: 0, roll: 0, heavy: 0, heal: 0 };
+  const controlledKeys = new Set([
+    'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    'KeyJ', 'KeyK', 'KeyQ', 'KeyE', 'Space', 'ShiftLeft', 'ShiftRight'
+  ]);
 
   let joystick = null;
+  let inputBuffer = null;
   let viewW = window.innerWidth;
   let viewH = window.innerHeight;
   let dpr = 1;
@@ -288,14 +481,35 @@ body {
   let miniBase = null;
   let miniTransform = null;
   let particles = [];
+  let afterimages = [];
+  let slashEffects = [];
 
   const world = createWorld(STAGE_DATA[0]);
+  world.targets = [];
   const player = {
     x: world.spawn.x,
     y: world.spawn.y,
     r: CONFIG.playerRadius,
     facing: 0,
-    moving: false
+    moving: false,
+    velocityX: 0,
+    velocityY: 0,
+    hp: CONFIG.maxHp,
+    hpDelayed: CONFIG.maxHp,
+    stamina: CONFIG.maxStamina,
+    estus: CONFIG.estusMax,
+    action: null,
+    comboIndex: 0,
+    comboWindow: 0,
+    staminaDelay: 0,
+    delayedHpTimer: 0,
+    dustTimer: 0,
+    runTime: 0,
+    cloak: [
+      { x: world.spawn.x - 12, y: world.spawn.y },
+      { x: world.spawn.x - 20, y: world.spawn.y },
+      { x: world.spawn.x - 28, y: world.spawn.y }
+    ]
   };
   const camera = { x: 0, y: 0 };
 
@@ -303,6 +517,10 @@ body {
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
+  }
+
+  function wrapAngle(angle) {
+    return Math.atan2(Math.sin(angle), Math.cos(angle));
   }
 
   function hash2(x, y) {
@@ -343,9 +561,7 @@ body {
             }
           }
         }
-        if (adjacent) {
-          wallMap.set(`${gx},${gy}`, { x: gx * grid, y: gy * grid, w: grid, h: grid });
-        }
+        if (adjacent) wallMap.set(`${gx},${gy}`, { x: gx * grid, y: gy * grid, w: grid, h: grid });
       }
     }
 
@@ -531,10 +747,10 @@ body {
     const distSq = dx * dx + dy * dy;
     if (distSq >= minDist * minDist) return false;
     if (distSq < 0.000001) {
-      dx = 1;
-      dy = 0;
+      body.x = obstacle.x - minDist;
+      return true;
     }
-    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    const dist = Math.sqrt(distSq);
     const push = minDist - dist;
     body.x += (dx / dist) * push;
     body.y += (dy / dist) * push;
@@ -562,11 +778,119 @@ body {
     }
   }
 
+  function spawnParticle(values) {
+    const particle = {
+      space: 'world',
+      kind: 'dust',
+      vx: 0,
+      vy: 0,
+      life: 0.4,
+      size: 2,
+      alpha: 0.5,
+      color: '#6b645f',
+      ...values
+    };
+    particle.maxLife = values.maxLife || particle.life;
+    if (particles.length >= CONFIG.maxParticles) {
+      let index = particles.findIndex((item) => item.space === 'world');
+      if (index < 0) index = 0;
+      particles[index] = particle;
+    } else {
+      particles.push(particle);
+    }
+  }
+
+  function seedAsh() {
+    particles = [];
+    afterimages = [];
+    slashEffects = [];
+    for (let i = 0; i < 48; i += 1) {
+      particles.push({
+        space: 'screen',
+        kind: 'ash',
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        vx: -8 - Math.random() * 14,
+        vy: 7 + Math.random() * 13,
+        size: 0.7 + Math.random() * 1.5,
+        alpha: 0.12 + Math.random() * 0.28,
+        life: Infinity,
+        maxLife: Infinity
+      });
+    }
+  }
+
+  function spawnDust(x, y, count = 3) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 18 + Math.random() * 32;
+      spawnParticle({
+        x: x + Math.cos(angle) * 8,
+        y: y + 10 + Math.sin(angle) * 5,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 8,
+        life: 0.28 + Math.random() * 0.22,
+        size: 1.5 + Math.random() * 2.5,
+        alpha: 0.42,
+        color: '#6b645f'
+      });
+    }
+  }
+
+  function spawnHealParticles() {
+    for (let i = 0; i < 12; i += 1) {
+      const angle = (i / 12) * Math.PI * 2;
+      spawnParticle({
+        x: player.x + Math.cos(angle) * 18,
+        y: player.y + Math.sin(angle) * 18,
+        vx: -Math.sin(angle) * 46,
+        vy: Math.cos(angle) * 46,
+        life: CONFIG.healDuration,
+        size: 2.2,
+        alpha: 0.85,
+        color: COLORS.estus,
+        kind: 'heal'
+      });
+    }
+  }
+
+  function updateParticles(dt) {
+    for (let i = particles.length - 1; i >= 0; i -= 1) {
+      const p = particles[i];
+      if (p.space === 'screen') {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.x < -4) p.x = viewW + 4;
+        if (p.y > viewH + 4) p.y = -4;
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= Math.exp(-2.2 * dt);
+      p.vy *= Math.exp(-2.2 * dt);
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = afterimages.length - 1; i >= 0; i -= 1) {
+      afterimages[i].life -= dt;
+      if (afterimages[i].life <= 0) afterimages.splice(i, 1);
+    }
+    for (let i = slashEffects.length - 1; i >= 0; i -= 1) {
+      slashEffects[i].life -= dt;
+      if (slashEffects[i].life <= 0) slashEffects.splice(i, 1);
+    }
+    if (particles.length > CONFIG.maxParticles) particles.length = CONFIG.maxParticles;
+  }
+
   function clearInput() {
     keys.clear();
     activeTouches.clear();
     joystick = null;
+    inputBuffer = null;
     player.moving = false;
+    player.velocityX = 0;
+    player.velocityY = 0;
+    for (const button of touchButtons) button.classList.remove('pressed');
   }
 
   function readMove() {
@@ -596,6 +920,316 @@ body {
     return { x, y };
   }
 
+  function currentAttack(action = player.action) {
+    if (!action) return null;
+    return action.type === 'light' ? CONFIG.attacks.light[action.index] : CONFIG.attacks.heavy;
+  }
+
+  function isInvulnerable() {
+    const action = player.action;
+    return action && action.type === 'roll' && action.time >= CONFIG.rollIFrameStart && action.time <= CONFIG.rollIFrameEnd;
+  }
+
+  function damagePlayer(amount) {
+    if (isInvulnerable()) return false;
+    player.hp = Math.max(0, player.hp - amount);
+    player.delayedHpTimer = 0.45;
+    return true;
+  }
+
+  function resetCombo() {
+    player.comboIndex = 0;
+    player.comboWindow = 0;
+  }
+
+  function showButtonError(type) {
+    buttonErrors[type] = worldTime + 0.18;
+  }
+
+  function applySoftLock(source) {
+    if (source !== 'touch' || !CONFIG.autoAim) return;
+    const joystickActive = joystick && Math.hypot(joystick.dx, joystick.dy) > CONFIG.joystickDeadzone;
+    let best = null;
+    let bestDistance = Infinity;
+    for (const target of world.targets) {
+      if (target.dead) continue;
+      const dx = target.x - player.x;
+      const dy = target.y - player.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 1 || distance > CONFIG.softLockRange) continue;
+      const angle = Math.atan2(dy, dx);
+      const difference = Math.abs(wrapAngle(angle - player.facing));
+      if (joystickActive && difference > CONFIG.softLockAngle) continue;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = { angle, distance };
+      }
+    }
+    if (best) player.facing = best.angle;
+  }
+
+  function canStartAction(type) {
+    if (type === 'light') return player.stamina >= CONFIG.lightStamina;
+    if (type === 'heavy') return player.stamina >= CONFIG.heavyStamina;
+    if (type === 'roll') return player.stamina >= CONFIG.rollStamina;
+    if (type === 'heal') return player.estus > 0 && player.hp < CONFIG.maxHp;
+    return false;
+  }
+
+  function performAction(type, source) {
+    if (!canStartAction(type)) {
+      showButtonError(type);
+      return false;
+    }
+    if (type === 'light' || type === 'heavy') applySoftLock(source);
+
+    if (type === 'light') {
+      let index = 0;
+      if (player.comboWindow > 0 && player.comboIndex < 2) index = player.comboIndex + 1;
+      else player.comboWindow = 0;
+      player.comboIndex = index;
+      player.action = { type, index, time: 0, phase: 'windup', source };
+      player.stamina -= CONFIG.lightStamina;
+    } else if (type === 'heavy') {
+      resetCombo();
+      player.action = { type, time: 0, phase: 'windup', source };
+      player.stamina -= CONFIG.heavyStamina;
+    } else if (type === 'roll') {
+      resetCombo();
+      const move = readMove();
+      let dx = move.x;
+      let dy = move.y;
+      const length = Math.hypot(dx, dy);
+      if (length < 0.01) {
+        dx = Math.cos(player.facing);
+        dy = Math.sin(player.facing);
+      } else {
+        dx /= length;
+        dy /= length;
+      }
+      player.facing = Math.atan2(dy, dx);
+      player.action = { type, time: 0, phase: 'active', dirX: dx, dirY: dy, afterimageTimer: 0, source };
+      player.stamina -= CONFIG.rollStamina;
+      spawnDust(player.x, player.y, 6);
+    } else if (type === 'heal') {
+      resetCombo();
+      player.action = { type, time: 0, phase: 'active', source };
+      player.estus -= 1;
+      spawnHealParticles();
+    }
+
+    if (type !== 'heal') player.staminaDelay = CONFIG.staminaDelay;
+    inputBuffer = null;
+    return true;
+  }
+
+  function processInputBuffer() {
+    if (!inputBuffer || inputBuffer.ttl <= 0) return;
+    const { type, source } = inputBuffer;
+    if (!player.action) {
+      performAction(type, source);
+      inputBuffer = null;
+      return;
+    }
+    const action = player.action;
+    if (action.phase !== 'recovery') return;
+    if (type === 'roll' && (action.type === 'light' || action.type === 'heavy')) {
+      performAction('roll', source);
+      inputBuffer = null;
+    } else if (type === 'light' && action.type === 'light' && player.comboWindow > 0) {
+      performAction('light', source);
+      inputBuffer = null;
+    }
+  }
+
+  function queueInput(type, source = 'keyboard') {
+    inputBuffer = { type, ttl: CONFIG.inputBufferTime, source };
+    processInputBuffer();
+  }
+
+  function resolveAttackHits(attack) {
+    for (const target of world.targets) {
+      if (target.dead) continue;
+      const dx = target.x - player.x;
+      const dy = target.y - player.y;
+      const distance = Math.hypot(dx, dy);
+      const targetRadius = target.r || 15;
+      if (distance > attack.range + targetRadius) continue;
+      const angle = Math.atan2(dy, dx);
+      if (Math.abs(wrapAngle(angle - player.facing)) > attack.arc / 2) continue;
+      target.hp = Math.max(0, (target.hp ?? 100) - attack.damage);
+      target.hitFlash = 0.08;
+      if (target.hp <= 0) target.dead = true;
+    }
+  }
+
+  function spawnSlash(action, attack) {
+    resolveAttackHits(attack);
+    slashEffects.push({
+      x: player.x,
+      y: player.y,
+      angle: player.facing,
+      arc: attack.arc,
+      range: attack.range,
+      life: 0.18,
+      maxLife: 0.18
+    });
+    if (slashEffects.length > 8) slashEffects.shift();
+  }
+
+  function updatePlayerAction(dt) {
+    if (player.comboWindow > 0) {
+      player.comboWindow = Math.max(0, player.comboWindow - dt);
+      if (player.comboWindow === 0 && !player.action) resetCombo();
+    }
+    const action = player.action;
+    if (!action) return;
+    action.time += dt;
+
+    if (action.type === 'roll') {
+      if (action.time >= CONFIG.rollDuration) {
+        player.action = null;
+        spawnDust(player.x, player.y, 6);
+      }
+      return;
+    }
+
+    if (action.type === 'heal') {
+      if (action.time >= CONFIG.healDuration) {
+        player.hp = Math.min(CONFIG.maxHp, player.hp + CONFIG.healAmount);
+        player.hpDelayed = player.hp;
+        player.action = null;
+      }
+      return;
+    }
+
+    const attack = currentAttack(action);
+    const activeStart = attack.windup;
+    const activeEnd = attack.windup + attack.active;
+    const total = activeEnd + attack.recovery;
+    if (action.time < activeStart) {
+      action.phase = 'windup';
+    } else if (action.time < activeEnd) {
+      if (action.phase !== 'active') {
+        action.phase = 'active';
+        spawnSlash(action, attack);
+      }
+    } else if (action.time < total) {
+      if (action.phase !== 'recovery') {
+        action.phase = 'recovery';
+        if (action.type === 'light') player.comboWindow = CONFIG.comboWindow;
+      }
+    } else {
+      player.action = null;
+    }
+  }
+
+  function updateVitals(dt) {
+    if (player.staminaDelay > 0) player.staminaDelay = Math.max(0, player.staminaDelay - dt);
+    else player.stamina = Math.min(CONFIG.maxStamina, player.stamina + CONFIG.staminaRegen * dt);
+
+    if (player.delayedHpTimer > 0) player.delayedHpTimer = Math.max(0, player.delayedHpTimer - dt);
+    else if (player.hpDelayed > player.hp) player.hpDelayed = Math.max(player.hp, player.hpDelayed - 70 * dt);
+    else player.hpDelayed = player.hp;
+  }
+
+  function updateCloak(dt) {
+    const forwardX = Math.cos(player.facing);
+    const forwardY = Math.sin(player.facing);
+    const sideX = -forwardY;
+    const sideY = forwardX;
+    const sway = Math.sin(worldTime * 3.2) * 1.2;
+    let anchorX = player.x - forwardX * 10;
+    let anchorY = player.y - forwardY * 10;
+    for (let i = 0; i < player.cloak.length; i += 1) {
+      const segment = player.cloak[i];
+      const targetX = anchorX - forwardX * (7 + i * 2) + sideX * (sway + i * 1.5) - player.velocityX * 0.012 * (i + 1);
+      const targetY = anchorY - forwardY * (7 + i * 2) + sideY * (sway + i * 1.5) - player.velocityY * 0.012 * (i + 1);
+      const blend = 1 - Math.exp(-(16 - i * 3) * dt);
+      segment.x += (targetX - segment.x) * blend;
+      segment.y += (targetY - segment.y) * blend;
+      anchorX = segment.x;
+      anchorY = segment.y;
+    }
+  }
+
+  function updatePlayer(dt) {
+    updateVitals(dt);
+    if (inputBuffer) {
+      inputBuffer.ttl -= dt;
+      if (inputBuffer.ttl <= 0) inputBuffer = null;
+    }
+    updatePlayerAction(dt);
+
+    const move = readMove();
+    let moveX = move.x;
+    let moveY = move.y;
+    let speed = CONFIG.playerSpeed;
+    let speedFactor = 1;
+    const action = player.action;
+
+    if (action) {
+      if (action.type === 'roll') {
+        moveX = action.dirX;
+        moveY = action.dirY;
+        speed = CONFIG.rollSpeed;
+      } else if (action.type === 'heal') {
+        speedFactor = 0.38;
+      } else {
+        speedFactor = action.phase === 'recovery' ? 0.35 : 0;
+      }
+    }
+
+    const length = Math.hypot(moveX, moveY);
+    if (length > 1) {
+      moveX /= length;
+      moveY /= length;
+    }
+    const canFace = !action || action.type === 'heal' || action.phase === 'recovery';
+    if ((moveX !== 0 || moveY !== 0) && canFace && action?.type !== 'roll') player.facing = Math.atan2(moveY, moveX);
+
+    player.velocityX = moveX * speed * speedFactor;
+    player.velocityY = moveY * speed * speedFactor;
+    player.x += player.velocityX * dt;
+    player.y += player.velocityY * dt;
+    player.moving = Math.hypot(player.velocityX, player.velocityY) > 5;
+
+    if (player.moving && (!action || action.type === 'heal' || action.phase === 'recovery')) {
+      player.runTime += dt;
+      player.dustTimer -= dt;
+      if (player.dustTimer <= 0) {
+        spawnDust(player.x, player.y, 1);
+        player.dustTimer = 0.15;
+      }
+    } else {
+      player.dustTimer = 0;
+    }
+
+    if (action?.type === 'roll') {
+      action.afterimageTimer -= dt;
+      if (action.afterimageTimer <= 0) {
+        afterimages.push({
+          x: player.x,
+          y: player.y,
+          facing: player.facing,
+          rollAngle: (action.time / CONFIG.rollDuration) * Math.PI * 2,
+          life: 0.22,
+          maxLife: 0.22
+        });
+        if (afterimages.length > 4) afterimages.shift();
+        action.afterimageTimer = 0.085;
+      }
+    }
+
+    collideWorld(player, world);
+    player.x = clamp(player.x, player.r, world.width - player.r);
+    player.y = clamp(player.y, player.r, world.height - player.r);
+    updateCloak(dt);
+    processInputBuffer();
+    updateParticles(dt);
+    updateCamera(dt);
+  }
+
   function updateCamera(dt, snap = false) {
     let targetX = player.x - viewW / 2;
     let targetY = player.y - viewH / 2;
@@ -611,44 +1245,44 @@ body {
     camera.y += (targetY - camera.y) * blend;
   }
 
-  function seedAsh() {
-    particles = [];
-    const count = Math.min(72, CONFIG.maxParticles);
-    for (let i = 0; i < count; i += 1) {
-      particles.push({
-        x: Math.random() * viewW,
-        y: Math.random() * viewH,
-        vx: -8 - Math.random() * 14,
-        vy: 7 + Math.random() * 13,
-        size: 0.7 + Math.random() * 1.5,
-        alpha: 0.12 + Math.random() * 0.28
-      });
-    }
-  }
+  function updateHud() {
+    ui.hpFill.style.width = `${clamp(player.hp / CONFIG.maxHp, 0, 1) * 100}%`;
+    ui.hpDelayed.style.width = `${clamp(player.hpDelayed / CONFIG.maxHp, 0, 1) * 100}%`;
+    ui.hpText.textContent = `${Math.ceil(player.hp)} / ${CONFIG.maxHp}`;
+    ui.staminaFill.style.width = `${clamp(player.stamina / CONFIG.maxStamina, 0, 1) * 100}%`;
+    ui.staminaText.textContent = String(Math.floor(player.stamina));
+    ui.estusCount.textContent = String(player.estus);
 
-  function updateAsh(dt) {
-    for (const p of particles) {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      if (p.x < -4) p.x = viewW + 4;
-      if (p.y > viewH + 4) p.y = -4;
+    for (const [type, button] of Object.entries(ui.buttons)) {
+      let unavailable = false;
+      let cooldown = 0;
+      if (type === 'light') {
+        unavailable = player.stamina < CONFIG.lightStamina;
+        if (player.action?.type === 'light') {
+          const attack = currentAttack();
+          const total = attack.windup + attack.active + attack.recovery;
+          cooldown = clamp((total - player.action.time) / total, 0, 1);
+        }
+      } else if (type === 'heavy') {
+        unavailable = player.stamina < CONFIG.heavyStamina;
+        if (player.action?.type === 'heavy') {
+          const attack = currentAttack();
+          const total = attack.windup + attack.active + attack.recovery;
+          cooldown = clamp((total - player.action.time) / total, 0, 1);
+        }
+      } else if (type === 'roll') {
+        unavailable = player.stamina < CONFIG.rollStamina;
+        if (player.action?.type === 'roll') cooldown = clamp(1 - player.action.time / CONFIG.rollDuration, 0, 1);
+      } else if (type === 'heal') {
+        unavailable = player.estus <= 0 || player.hp >= CONFIG.maxHp;
+        if (player.action?.type === 'heal') cooldown = clamp(1 - player.action.time / CONFIG.healDuration, 0, 1);
+      }
+      if (unavailable) cooldown = 1;
+      button.classList.toggle('unavailable', unavailable);
+      button.classList.toggle('error', worldTime < (buttonErrors[type] || 0));
+      button.style.setProperty('--cooldown-angle', `${cooldown * 360}deg`);
+      button.setAttribute('aria-disabled', String(unavailable));
     }
-    if (particles.length > CONFIG.maxParticles) particles.length = CONFIG.maxParticles;
-  }
-
-  function update(dt) {
-    const move = readMove();
-    player.moving = Math.abs(move.x) + Math.abs(move.y) > 0.001;
-    if (player.moving) {
-      player.x += move.x * CONFIG.playerSpeed * dt;
-      player.y += move.y * CONFIG.playerSpeed * dt;
-      player.facing = Math.atan2(move.y, move.x);
-    }
-    collideWorld(player, world);
-    player.x = clamp(player.x, player.r, world.width - player.r);
-    player.y = clamp(player.y, player.r, world.height - player.r);
-    updateCamera(dt);
-    updateAsh(dt);
   }
 
   function drawTorch(torch) {
@@ -667,40 +1301,182 @@ body {
     ctx.fill();
   }
 
+  function drawAfterimages() {
+    for (const image of afterimages) {
+      ctx.save();
+      ctx.globalAlpha = (image.life / image.maxLife) * 0.28;
+      ctx.translate(image.x, image.y);
+      ctx.rotate(image.facing + image.rollAngle);
+      ctx.fillStyle = COLORS.souls;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 12, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawCloak() {
+    const forwardX = Math.cos(player.facing);
+    const forwardY = Math.sin(player.facing);
+    let anchorX = player.x - forwardX * 10;
+    let anchorY = player.y - forwardY * 10;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < player.cloak.length; i += 1) {
+      const segment = player.cloak[i];
+      ctx.strokeStyle = i === 0 ? COLORS.cloak : i === 1 ? '#741c22' : '#5e181d';
+      ctx.lineWidth = 11 - i * 2;
+      ctx.beginPath();
+      ctx.moveTo(anchorX, anchorY);
+      ctx.lineTo(segment.x, segment.y);
+      ctx.stroke();
+      anchorX = segment.x;
+      anchorY = segment.y;
+    }
+    ctx.restore();
+  }
+
+  function getSwordPose() {
+    const action = player.action;
+    if (!action || (action.type !== 'light' && action.type !== 'heavy')) return { angle: player.facing - 0.55, length: 24, glow: 0 };
+    const attack = currentAttack(action);
+    if (action.phase === 'windup') {
+      const t = clamp(action.time / attack.windup, 0, 1);
+      return { angle: player.facing - attack.arc / 2 - 0.35, length: 24 + t * 8, glow: action.type === 'heavy' ? t : 0 };
+    }
+    if (action.phase === 'active') {
+      const t = clamp((action.time - attack.windup) / attack.active, 0, 1);
+      return { angle: player.facing - attack.arc / 2 + attack.arc * t, length: 32, glow: action.type === 'heavy' ? 1 : 0 };
+    }
+    return { angle: player.facing + attack.arc / 2, length: 27, glow: 0 };
+  }
+
+  function drawSword() {
+    const action = player.action;
+    if (action?.type === 'roll' || action?.type === 'heal') return;
+    const pose = getSwordPose();
+    const startX = player.x + Math.cos(pose.angle) * 7;
+    const startY = player.y + Math.sin(pose.angle) * 7;
+    const endX = player.x + Math.cos(pose.angle) * pose.length;
+    const endY = player.y + Math.sin(pose.angle) * pose.length;
+    ctx.save();
+    ctx.lineCap = 'round';
+    if (pose.glow > 0) {
+      ctx.strokeStyle = `rgba(242, 193, 78, ${0.28 * pose.glow})`;
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = COLORS.armorLight;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawPlayer() {
+    drawAfterimages();
+    drawCloak();
     ctx.save();
     ctx.translate(player.x, player.y);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
     ctx.beginPath();
-    ctx.ellipse(0, 13, 18, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 14, 19, 8, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = COLORS.cloak;
-    ctx.lineWidth = 6;
+    ctx.restore();
+
+    const breathing = !player.moving && player.action?.type !== 'roll' ? Math.sin((worldTime / 1.6) * Math.PI * 2) * 1.5 : 0;
+    const action = player.action;
+    const rollRotation = action?.type === 'roll' ? (action.time / CONFIG.rollDuration) * Math.PI * 2 : 0;
+    const lean = player.moving ? 0.10 : 0;
+    const step = player.moving ? Math.sin((player.runTime / 0.30) * Math.PI * 2) * 5 : 0;
+
+    ctx.save();
+    ctx.translate(player.x, player.y + breathing);
+    ctx.rotate(player.facing + lean + rollRotation);
+    if (action?.type === 'roll') ctx.globalAlpha = 0.65;
+
+    ctx.strokeStyle = COLORS.armorDark;
+    ctx.lineWidth = 5;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(-8, 7);
-    ctx.lineTo(-17, 15);
+    ctx.moveTo(-7, -6);
+    ctx.lineTo(-14 + step, -10);
+    ctx.moveTo(-7, 6);
+    ctx.lineTo(-14 - step, 10);
     ctx.stroke();
+
     ctx.fillStyle = COLORS.armorDark;
     ctx.beginPath();
-    ctx.arc(0, 0, player.r, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = COLORS.armor;
     ctx.beginPath();
-    ctx.arc(-2, -2, 11, 0, Math.PI * 2);
+    ctx.ellipse(1, 0, 11, 14, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = COLORS.armorLight;
     ctx.beginPath();
-    ctx.arc(-5, -5, 4, 0, Math.PI * 2);
+    ctx.arc(7, 0, 8, 0, Math.PI * 2);
     ctx.fill();
-    ctx.rotate(player.facing);
-    ctx.strokeStyle = COLORS.armorLight;
-    ctx.lineWidth = 3;
+    ctx.fillStyle = COLORS.armorDark;
     ctx.beginPath();
-    ctx.moveTo(5, 0);
-    ctx.lineTo(25, 0);
-    ctx.stroke();
+    ctx.arc(10, 0, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLORS.armor;
+    ctx.beginPath();
+    ctx.arc(0, -13, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 13, 6, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
+
+    drawSword();
+    if (isInvulnerable()) {
+      ctx.save();
+      ctx.strokeStyle = COLORS.souls;
+      ctx.globalAlpha = 0.8;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, 22, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawWorldParticles() {
+    for (const p of particles) {
+      if (p.space !== 'world') continue;
+      ctx.save();
+      ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1) * p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawSlashEffects() {
+    for (const effect of slashEffects) {
+      const alpha = clamp(effect.life / effect.maxLife, 0, 1);
+      ctx.save();
+      ctx.strokeStyle = `rgba(214, 220, 227, ${alpha * 0.72})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(effect.x, effect.y, effect.range, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(155, 227, 245, ${alpha * 0.25})`;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(effect.x, effect.y, effect.range - 5, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   function drawLighting() {
@@ -724,6 +1500,7 @@ body {
 
   function drawAsh() {
     for (const p of particles) {
+      if (p.space !== 'screen') continue;
       ctx.fillStyle = `rgba(230, 208, 166, ${p.alpha})`;
       ctx.fillRect(p.x, p.y, p.size, p.size);
     }
@@ -786,14 +1563,14 @@ body {
     const sy = clamp(camera.y, 0, world.height);
     const sw = Math.min(viewW, world.width - sx);
     const sh = Math.min(viewH, world.height - sy);
-    if (sw > 0 && sh > 0) {
-      ctx.drawImage(floorCache, sx, sy, sw, sh, sx - camera.x, sy - camera.y, sw, sh);
-    }
+    if (sw > 0 && sh > 0) ctx.drawImage(floorCache, sx, sy, sw, sh, sx - camera.x, sy - camera.y, sw, sh);
 
     ctx.save();
     ctx.translate(-camera.x, -camera.y);
     for (const torch of world.torches) drawTorch(torch);
     drawPlayer();
+    drawWorldParticles();
+    drawSlashEffects();
     ctx.restore();
 
     drawLighting();
@@ -801,6 +1578,7 @@ body {
     drawVignette();
     drawJoystick();
     renderMiniMap();
+    updateHud();
   }
 
   function resize() {
@@ -827,13 +1605,18 @@ body {
       return;
     }
     worldTime += dt;
-    update(dt);
+    updatePlayer(dt);
     render();
   }
 
   window.addEventListener('keydown', (event) => {
     if (controlledKeys.has(event.code)) event.preventDefault();
+    if (event.repeat) return;
     keys.add(event.code);
+    if (event.code === 'KeyJ') queueInput('light', 'keyboard');
+    else if (event.code === 'KeyK') queueInput('heavy', 'keyboard');
+    else if (event.code === 'Space' || event.code === 'ShiftLeft' || event.code === 'ShiftRight') queueInput('roll', 'keyboard');
+    else if (event.code === 'KeyQ' || event.code === 'KeyE') queueInput('heal', 'keyboard');
   });
   window.addEventListener('keyup', (event) => keys.delete(event.code));
   window.addEventListener('resize', resize);
@@ -847,6 +1630,29 @@ body {
     lastTime = performance.now();
   });
   document.addEventListener('contextmenu', (event) => event.preventDefault());
+
+  canvas.addEventListener('mousedown', (event) => {
+    event.preventDefault();
+    if (event.button === 0) queueInput('light', 'mouse');
+    else if (event.button === 2) queueInput('heavy', 'mouse');
+  });
+
+  for (const [type, button] of Object.entries(ui.buttons)) {
+    button.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      button.classList.add('pressed');
+      if (typeof button.setPointerCapture === 'function') {
+        try {
+          button.setPointerCapture(event.pointerId);
+        } catch {}
+      }
+      queueInput(type, 'touch');
+    });
+    const release = () => button.classList.remove('pressed');
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('lostpointercapture', release);
+  }
 
   canvas.addEventListener('touchstart', (event) => {
     event.preventDefault();
@@ -896,6 +1702,7 @@ body {
   floorCache = buildFloorCache(world);
   miniBase = buildMiniBase(world);
   resize();
+  updateHud();
   requestAnimationFrame(frame);
 })();
 </script>
