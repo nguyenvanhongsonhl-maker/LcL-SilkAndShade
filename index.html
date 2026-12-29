@@ -1019,6 +1019,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     comboWindow: 0.38,
     softLockRange: 165,
     softLockAngle: 75 * Math.PI / 180,
+    deflectSpeed: 300,
     autoAim: true,
     attacks: {
       light: [
@@ -1357,7 +1358,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   });
 
   let settings = { ...DEFAULT_SETTINGS };
-  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
+  let saveData = { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, openedChests: {}, estusBonus: 0, bestTimes: {}, deaths: {} } };
   let hasValidSave = false;
   let uiState = UI_STATES.BOOT;
   let settingsReturnState = UI_STATES.LOBBY;
@@ -1641,6 +1642,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     souls: 0,
     dying: false,
     hitInvuln: 0,
+    hitFlash: 0,
     action: null,
     comboIndex: 0,
     comboWindow: 0,
@@ -1753,6 +1755,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
     ctx.rotate(angle);
+    ctx.scale(options.flipX || 1, 1);
     ctx.globalAlpha = options.alpha === undefined ? 1 : options.alpha;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(options.flash ? sprite.flash : sprite, Math.round(-width / 2), Math.round(-height / 2), width, height);
@@ -2475,12 +2478,22 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     transitionTo(UI_STATES.BONFIRE_MENU);
   }
 
+  function isChestOpened(stageId = saveData.currentStage) {
+    return Boolean(saveData.progress.openedChests && saveData.progress.openedChests[stageId]);
+  }
+
+  function markChestOpened(stageId = saveData.currentStage) {
+    if (!saveData.progress.openedChests) saveData.progress.openedChests = {};
+    saveData.progress.openedChests[stageId] = true;
+  }
+
   function openChest() {
-    if (saveData.progress.chestOpened) {
+    const stageId = saveData.currentStage;
+    if (isChestOpened(stageId)) {
       showToast('RƯƠNG ĐÃ MỞ');
       return;
     }
-    saveData.progress.chestOpened = true;
+    markChestOpened(stageId);
     saveData.progress.estusBonus = (saveData.progress.estusBonus || 0) + 1;
     player.estus = Math.min(getMaxEstus(), player.estus + 1);
     persistSave();
@@ -2552,9 +2565,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       context.textContent = 'Nghỉ & lưu';
       button.setAttribute('aria-label', 'Nghỉ tại Lửa trại');
     } else if (interaction?.type === 'chest') {
-      label.textContent = saveData.progress.chestOpened ? 'ĐÃ MỞ' : 'MỞ';
+      label.textContent = isChestOpened() ? 'ĐÃ MỞ' : 'MỞ';
       key.textContent = 'Q';
-      context.textContent = saveData.progress.chestOpened ? 'Rương trống' : 'Mở rương';
+      context.textContent = isChestOpened() ? 'Rương trống' : 'Mở rương';
       button.setAttribute('aria-label', 'Tương tác rương');
     } else {
       label.textContent = 'ESTUS';
@@ -2963,6 +2976,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     player.souls = saveData.progress.carriedSouls || 0;
     player.dying = false;
     player.hitInvuln = 0;
+    player.hitFlash = 0;
     player.action = null;
     resetCombo();
     projectiles.length = 0;
@@ -2976,6 +2990,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function resetFocusState() {
     clearInput();
     player.action = null;
+    player.hitFlash = 0;
     resetCombo();
     projectiles.length = 0;
     hitstopTimer = 0;
@@ -2990,7 +3005,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function freshSaveData() {
-    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
+    return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, openedChests: {}, estusBonus: 0, bestTimes: {}, deaths: {} } };
   }
 
   function sanitizeSettings(candidate) {
@@ -3025,10 +3040,16 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         return Number.isFinite(parsedValue) ? Math.max(0, parsedValue) : 0;
       };
       const upgrade = (value) => Math.floor(nonNegative(value));
+      const currentStage = clamp(Number(parsed.currentStage) || 1, 1, STAGE_DATA.length);
+      const openedChests = {};
+      if (progress.openedChests && typeof progress.openedChests === 'object') {
+        for (const stage of STAGE_DATA) if (progress.openedChests[stage.id]) openedChests[stage.id] = true;
+      }
+      if (progress.chestOpened) openedChests[currentStage] = true;
       saveData = {
         version: 2,
         started: Boolean(parsed.started),
-        currentStage: clamp(Number(parsed.currentStage) || 1, 1, STAGE_DATA.length),
+        currentStage,
         progress: {
           unlockedStage: clamp(Number(progress.unlockedStage) || 1, 1, STAGE_DATA.length),
           totalSouls: nonNegative(progress.totalSouls),
@@ -3043,7 +3064,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           respawn: progress.respawn && typeof progress.respawn === 'object' ? progress.respawn : null,
           bossDefeated: Boolean(progress.bossDefeated),
           bonfireLit: Boolean(progress.bonfireLit),
-          chestOpened: Boolean(progress.chestOpened),
+          openedChests,
           estusBonus: nonNegative(progress.estusBonus),
           bestTimes: progress.bestTimes && typeof progress.bestTimes === 'object' ? progress.bestTimes : {},
           deaths: progress.deaths && typeof progress.deaths === 'object' ? progress.deaths : {}
@@ -3051,6 +3072,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       };
       settings = sanitizeSettings(parsed.settings);
       hasValidSave = Boolean(parsed.started);
+      if (progress.chestOpened) persistSave();
     } catch {}
   }
 
@@ -3233,6 +3255,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     player.stamina = getMaxStamina();
     player.estus = getMaxEstus();
     player.action = null;
+    player.hitFlash = 0;
     player.delayedHpTimer = 0;
     player.souls = saveData.progress.carriedSouls || 0;
     player.dying = false;
@@ -3395,6 +3418,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function renderLobbyBackground() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = COLORS.void;
     ctx.fillRect(0, 0, viewW, viewH);
     const gradient = ctx.createLinearGradient(0, 0, 0, viewH);
@@ -3420,6 +3444,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       ctx.lineTo(viewW, y);
       ctx.stroke();
     }
+    const library = getPixelSpriteLibrary();
     const fireX = viewW * 0.72;
     const fireY = viewH * 0.58;
     ctx.save();
@@ -3430,52 +3455,16 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.fillStyle = glow;
     ctx.fillRect(fireX - 150, fireY - 150, 300, 300);
     ctx.restore();
-    ctx.strokeStyle = '#484d56';
-    ctx.lineWidth = 9;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(fireX - 24, fireY + 18);
-    ctx.lineTo(fireX + 24, fireY + 4);
-    ctx.moveTo(fireX - 20, fireY + 2);
-    ctx.lineTo(fireX + 22, fireY + 20);
-    ctx.stroke();
-    const flicker = 1 + 0.08 * Math.sin(uiTime * 7.3) + 0.04 * Math.sin(uiTime * 17.1);
-    ctx.fillStyle = COLORS.fireHalo;
-    ctx.beginPath();
-    ctx.ellipse(fireX, fireY - 24, 18 * flicker, 42 * flicker, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = COLORS.fireBody;
-    ctx.beginPath();
-    ctx.ellipse(fireX, fireY - 28, 10 * flicker, 28 * flicker, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = COLORS.fireCore;
-    ctx.beginPath();
-    ctx.ellipse(fireX, fireY - 30, 5, 15 * flicker, 0, 0, Math.PI * 2);
-    ctx.fill();
+    const fireFrame = Math.floor(uiTime * 8) % library.bonfire.length;
+    drawPixelSprite(library.bonfire[fireFrame], fireX, fireY - 12, 0, { scale: 4 });
     const knightX = fireX - 105;
     const knightY = fireY + 34;
     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
     ctx.beginPath();
     ctx.ellipse(knightX, knightY + 18, 30, 10, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = COLORS.cloak;
-    ctx.lineWidth = 13;
-    ctx.beginPath();
-    ctx.moveTo(knightX - 8, knightY - 4);
-    ctx.lineTo(knightX - 28, knightY + 22);
-    ctx.stroke();
-    ctx.fillStyle = COLORS.armorDark;
-    ctx.beginPath();
-    ctx.ellipse(knightX, knightY, 18, 24, -0.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = COLORS.armor;
-    ctx.beginPath();
-    ctx.arc(knightX + 8, knightY - 17, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = COLORS.armorLight;
-    ctx.beginPath();
-    ctx.arc(knightX + 11, knightY - 20, 4, 0, Math.PI * 2);
-    ctx.fill();
+    const knightFrame = Math.floor(uiTime / 0.8) % library.playerIdle.length;
+    drawPixelSprite(library.playerIdle[knightFrame], knightX, knightY, 0, { scale: 3, flipX: 1 });
     for (let i = 0; i < 4; i += 1) {
       const fogX = ((uiTime * (8 + i * 3) + i * 170) % (viewW + 240)) - 120;
       const fogY = viewH * (0.25 + i * 0.14);
@@ -3489,11 +3478,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       const x = (hash2(i, 11) * viewW + uiTime * (8 + hash2(i, 12) * 12)) % viewW;
       const y = (hash2(i, 13) * viewH + uiTime * (10 + hash2(i, 14) * 14)) % viewH;
       ctx.fillStyle = `rgba(230, 208, 166, ${0.12 + hash2(i, 15) * 0.25})`;
-      ctx.fillRect(x, y, 1.5, 1.5);
+      ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
     }
     drawVignette();
   }
-
   function renderMenuBackground() {
     const lobbyBacked = uiState === UI_STATES.BOOT || uiState === UI_STATES.LOBBY || uiState === UI_STATES.STAGE_SELECT || uiState === UI_STATES.CONTROLS_HELP || (uiState === UI_STATES.SETTINGS && settingsReturnState !== UI_STATES.PAUSED);
     if (lobbyBacked) renderLobbyBackground();
@@ -3575,6 +3563,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function damagePlayer(amount, sourceX, sourceY) {
     if (isInvulnerable() || player.dying || player.hitInvuln > 0) return false;
     player.hitInvuln = 0.25;
+    player.hitFlash = 0.08;
     player.hp = Math.max(0, player.hp - amount);
     player.delayedHpTimer = 0.45;
     player.staminaDelay = CONFIG.staminaDelay;
@@ -3732,6 +3721,22 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       const angle = Math.atan2(dy, dx);
       if (Math.abs(wrapAngle(angle - player.facing)) <= attack.arc / 2) breakProp(prop);
     }
+    for (let i = projectiles.length - 1; i >= 0; i -= 1) {
+      const projectile = projectiles[i];
+      if (Math.hypot(projectile.vx, projectile.vy) > CONFIG.deflectSpeed) continue;
+      const dx = projectile.x - player.x;
+      const dy = projectile.y - player.y;
+      const distance = Math.hypot(dx, dy);
+      const radius = projectile.r || 6;
+      if (distance > attack.range + radius) continue;
+      const angle = Math.atan2(dy, dx);
+      if (Math.abs(wrapAngle(angle - player.facing)) > attack.arc / 2) continue;
+      projectiles.splice(i, 1);
+      spawnSparks(projectile.x, projectile.y, '#ff9933', 10);
+      spawnParticle({ x: projectile.x, y: projectile.y, vx: 0, vy: 0, life: 0.12, size: 3, alpha: 1, color: '#ffffff', kind: 'spark' });
+      AudioEngine.play('click');
+      AudioEngine.haptic(4);
+    }
   }
 
   function spawnSlash(action, attack) {
@@ -3826,6 +3831,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function updatePlayer(dt) {
     player.hitInvuln = Math.max(0, player.hitInvuln - dt);
+    player.hitFlash = Math.max(0, player.hitFlash - dt);
     updateVitals(dt);
     if (inputBuffer) {
       inputBuffer.ttl -= dt;
@@ -4006,7 +4012,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.ellipse(boss.x, boss.y + 25, boss.r + 8, 11, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(sprite, boss.x, boss.y, boss.facing, { scale: 2, alpha, flash: boss.hitFlash > 0 });
+    drawPixelSprite(sprite, boss.x, boss.y, 0, { scale: 2, alpha, flash: boss.hitFlash > 0, flipX: Math.cos(boss.facing) < 0 ? -1 : 1 });
     if (boss.phase === 2 && !boss.dead) {
       ctx.save();
       ctx.fillStyle = boss.def.eye;
@@ -4131,7 +4137,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ctx.ellipse(enemy.x, enemy.y + 14, enemy.def.radius + 5, 7, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(sprite, enemy.x, enemy.y, enemy.facing, { scale: 2.5, alpha, flash: enemy.hitFlash > 0 });
+    drawPixelSprite(sprite, enemy.x, enemy.y, 0, { scale: 2.5, alpha, flash: enemy.hitFlash > 0, flipX: Math.cos(enemy.facing) < 0 ? -1 : 1 });
     if (!enemy.dead && enemy.hp < enemy.maxHp) {
       ctx.fillStyle = '#17141a';
       ctx.fillRect(Math.round(enemy.x - 18), Math.round(enemy.y - 34), 36, 4);
@@ -4302,7 +4308,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function drawChest() {
     const chest = world.chest;
-    const opened = saveData.progress.chestOpened;
+    const opened = isChestOpened();
     ctx.save();
     ctx.globalAlpha = 0.45;
     ctx.fillStyle = '#000000';
@@ -4333,9 +4339,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   function drawAfterimages() {
     const library = getPixelSpriteLibrary();
     for (const image of afterimages) {
-      drawPixelSprite(library.playerIdle[0], image.x, image.y, image.facing + image.rollAngle, {
+      drawPixelSprite(library.playerIdle[0], image.x, image.y, image.rollAngle || 0, {
         scale: 2.5,
-        alpha: (image.life / image.maxLife) * 0.28
+        alpha: (image.life / image.maxLife) * 0.28,
+        flipX: Math.cos(image.facing) < 0 ? -1 : 1
       });
     }
   }
@@ -4390,13 +4397,16 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     const library = getPixelSpriteLibrary();
     const action = player.action;
     const breathing = !player.moving && action?.type !== 'roll' ? Math.sin((worldTime / 1.6) * Math.PI * 2) : 0;
-    const rollRotation = action?.type === 'roll' ? (action.time / CONFIG.rollDuration) * Math.PI * 2 : 0;
-    const lean = player.moving ? 0.10 : 0;
+    const rolling = action?.type === 'roll';
+    const rollRotation = rolling ? (action.time / CONFIG.rollDuration) * Math.PI * 2 : 0;
+    const flipX = rolling ? 1 : Math.cos(player.facing) < 0 ? -1 : 1;
     let sprite = library.playerIdle[Math.floor(worldTime / 0.8) % library.playerIdle.length];
-    if (player.moving || action?.type === 'roll') sprite = library.playerRun[Math.floor(player.runTime / 0.075) % library.playerRun.length];
-    drawPixelSprite(sprite, player.x, player.y + breathing, player.facing + lean + rollRotation, {
+    if (player.moving || rolling) sprite = library.playerRun[Math.floor(player.runTime / 0.075) % library.playerRun.length];
+    drawPixelSprite(sprite, player.x, player.y + breathing, rollRotation, {
       scale: 2.5,
-      alpha: action?.type === 'roll' ? 0.65 : 1
+      alpha: rolling ? 0.65 : 1,
+      flash: player.hitFlash > 0,
+      flipX
     });
     drawSword();
     if (isInvulnerable()) {
@@ -4588,14 +4598,15 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     miniCtx.clearRect(0, 0, 138, 64);
     miniCtx.drawImage(miniBase, 0, 0, 138, 64);
     const { scale, ox, oy } = miniTransform;
+    const view = getCameraViewSize();
     miniCtx.strokeStyle = 'rgba(239, 227, 202, 0.25)';
     miniCtx.lineWidth = 1;
-    miniCtx.strokeRect(ox + camera.x * scale, oy + camera.y * scale, viewW * scale, viewH * scale);
+    miniCtx.strokeRect(ox + camera.x * scale, oy + camera.y * scale, view.width * scale, view.height * scale);
     miniCtx.fillStyle = '#ff9933';
     miniCtx.beginPath();
     miniCtx.arc(ox + world.bonfire.x * scale, oy + world.bonfire.y * scale, 2, 0, Math.PI * 2);
     miniCtx.fill();
-    miniCtx.fillStyle = saveData.progress.chestOpened ? '#7d6847' : '#f2c14e';
+    miniCtx.fillStyle = isChestOpened() ? '#7d6847' : '#f2c14e';
     miniCtx.beginPath();
     miniCtx.arc(ox + world.chest.x * scale, oy + world.chest.y * scale, 1.8, 0, Math.PI * 2);
     miniCtx.fill();
