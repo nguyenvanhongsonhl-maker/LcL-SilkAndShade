@@ -1911,8 +1911,10 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       }
       if (stage.mistGate?.closed && resolveCircleAabb(body, stage.mistGate)) hit = true;
       if (stage.mistGate?.closed && body === player) {
-        const minX = stage.mistGate.x + stage.mistGate.w + body.r;
-        if (body.x < minX) {
+        const gate = stage.mistGate;
+        const minX = gate.x + gate.w + body.r;
+        const nearGate = body.x > gate.x - 80 && body.y + body.r > gate.y && body.y - body.r < gate.y + gate.h;
+        if (nearGate && body.x < minX) {
           body.x = minX;
           hit = true;
         }
@@ -2258,6 +2260,12 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     if (isFinalStage) completeStatsElement.textContent = `Đã phá đảo ASHEN CITADEL • ${bossStatsElement.textContent}`;
     document.getElementById('next-stage-button').classList.toggle('hidden', isFinalStage);
     syncUi();
+  }
+
+  function finalizePendingBossVictory() {
+    if (!hasValidSave || bossVictoryTimer <= 0 || !world.bossDefeated) return false;
+    showBossVictory();
+    return true;
   }
 
   function nextStageAfterVictory() {
@@ -2724,6 +2732,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function respawnAfterDeath() {
+    if (finalizePendingBossVictory()) return;
     const respawnPoint = getRespawnPoint();
     player.x = respawnPoint.x;
     player.y = respawnPoint.y;
@@ -2972,6 +2981,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
   }
 
   function goLobby() {
+    if (finalizePendingBossVictory()) return;
     resetBossEncounter();
     clearInput();
     transitionTo(UI_STATES.LOBBY);
