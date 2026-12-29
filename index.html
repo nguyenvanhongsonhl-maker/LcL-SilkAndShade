@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ASHEN CITADEL — Mốc 7</title>
+<title>ASHEN CITADEL — Mốc 8</title>
 <style>
 :root {
   color-scheme: dark;
@@ -762,7 +762,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     </div>
     <div class="panel map-panel">
       <canvas id="minimap" width="276" height="128"></canvas>
-      <div class="map-label">MINI-MAP • MỐC 7</div>
+      <div class="map-label">MINI-MAP • MỐC 8</div>
     </div>
     <div class="hud-tools">
       <button type="button" class="icon-button" data-action="mute" aria-label="Bật tắt âm thanh">♪</button>
@@ -805,7 +805,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       <button type="button" class="ui-button" data-action="settings">CÀI ĐẶT</button>
     </div>
     <div class="first-hint" id="first-hint">Chạm để kích hoạt âm thanh</div>
-    <div class="version-label">v1.0.0 • Offline Ready</div>
+    <div class="version-label">v1.8.0 • Offline Ready</div>
   </section>
 
   <section id="screen-stages" class="screen menu-screen hidden">
@@ -980,7 +980,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     <path d="M60 42C67 34 65 23 57 17M57 17L64 18M57 17L56 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <strong>Xoay ngang điện thoại để tiếp tục hành trình</strong>
-  <small>ASHEN CITADEL • MỐC 7</small>
+  <small>ASHEN CITADEL • MỐC 8</small>
 </div>
 <script>
 (() => {
@@ -1352,7 +1352,12 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     ambientSource: null,
     init() {
       if (this.context) {
-        if (this.context.state === 'suspended') this.context.resume().catch(() => {});
+        if (this.context.state === 'suspended') {
+          try {
+            const result = this.context.resume();
+            if (result && typeof result.catch === 'function') result.catch(() => {});
+          } catch {}
+        }
         return;
       }
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1366,6 +1371,14 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
         this.applyVolumes();
         this.startAmbient();
       } catch {}
+    },
+    suspend() {
+      if (this.context && this.context.state === 'running' && typeof this.context.suspend === 'function') {
+        try {
+          const result = this.context.suspend();
+          if (result && typeof result.catch === 'function') result.catch(() => {});
+        } catch {}
+      }
     },
     applyVolumes() {
       if (!this.context) return;
@@ -2733,14 +2746,41 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function resetFocusState() {
     clearInput();
+    player.action = null;
+    resetCombo();
     projectiles.length = 0;
     hitstopTimer = 0;
     screenShake = 0;
     inputBuffer = null;
   }
 
+  function handleFocusLoss() {
+    resetFocusState();
+    AudioEngine.suspend();
+    if (uiState === UI_STATES.PLAYING) pauseGame(true);
+  }
+
   function freshSaveData() {
     return { version: 2, started: false, currentStage: 1, progress: { unlockedStage: 1, totalSouls: 0, totalUpgrades: 0, carriedSouls: 0, deathSoul: null, upgrades: { vit: 0, end: 0, str: 0 }, respawn: null, bossDefeated: false, bonfireLit: false, chestOpened: false, estusBonus: 0, bestTimes: {}, deaths: {} } };
+  }
+
+  function sanitizeSettings(candidate) {
+    const merged = { ...DEFAULT_SETTINGS, ...(candidate && typeof candidate === 'object' ? candidate : {}) };
+    const number = (value, fallback, min, max) => {
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? clamp(parsed, min, max) : fallback;
+    };
+    for (const key of ['sfx', 'ambient', 'haptics', 'showFps', 'autoAim', 'leftHanded', 'muted']) {
+      if (typeof merged[key] !== 'boolean') merged[key] = DEFAULT_SETTINGS[key];
+    }
+    merged.sfxVolume = number(merged.sfxVolume, DEFAULT_SETTINGS.sfxVolume, 0, 100);
+    merged.ambientVolume = number(merged.ambientVolume, DEFAULT_SETTINGS.ambientVolume, 0, 100);
+    merged.buttonScale = number(merged.buttonScale, DEFAULT_SETTINGS.buttonScale, 0.85, 1.18);
+    merged.buttonOpacity = number(merged.buttonOpacity, DEFAULT_SETTINGS.buttonOpacity, 35, 95);
+    if (!['off', 'medium', 'strong'].includes(merged.shake)) merged.shake = DEFAULT_SETTINGS.shake;
+    if (!['high', 'low'].includes(merged.particles)) merged.particles = DEFAULT_SETTINGS.particles;
+    if (!['floating', 'fixed'].includes(merged.joystick)) merged.joystick = DEFAULT_SETTINGS.joystick;
+    return merged;
   }
 
   function loadSave() {
@@ -2750,29 +2790,36 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
       const parsed = JSON.parse(raw);
       if (!parsed || parsed.version !== 2) return;
       const progress = parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {};
+      const nonNegative = (value) => {
+        const parsedValue = Number(value);
+        return Number.isFinite(parsedValue) ? Math.max(0, parsedValue) : 0;
+      };
+      const upgrade = (value) => Math.floor(nonNegative(value));
       saveData = {
         version: 2,
         started: Boolean(parsed.started),
-        currentStage: clamp(Number(parsed.currentStage) || 1, 1, 3),
+        currentStage: clamp(Number(parsed.currentStage) || 1, 1, STAGE_DATA.length),
         progress: {
-          unlockedStage: clamp(Number(progress.unlockedStage) || 1, 1, 3),
-          totalSouls: Math.max(0, Number(progress.totalSouls) || 0),
-          totalUpgrades: Math.max(0, Number(progress.totalUpgrades) || 0),
-          carriedSouls: Math.max(0, Number(progress.carriedSouls) || 0),
+          unlockedStage: clamp(Number(progress.unlockedStage) || 1, 1, STAGE_DATA.length),
+          totalSouls: nonNegative(progress.totalSouls),
+          totalUpgrades: upgrade(progress.totalUpgrades),
+          carriedSouls: nonNegative(progress.carriedSouls),
           deathSoul: progress.deathSoul && typeof progress.deathSoul === 'object' ? progress.deathSoul : null,
-          upgrades: { vit: 0, end: 0, str: 0, ...(progress.upgrades && typeof progress.upgrades === 'object' ? progress.upgrades : {}) },
+          upgrades: {
+            vit: upgrade(progress.upgrades?.vit),
+            end: upgrade(progress.upgrades?.end),
+            str: upgrade(progress.upgrades?.str)
+          },
           respawn: progress.respawn && typeof progress.respawn === 'object' ? progress.respawn : null,
           bossDefeated: Boolean(progress.bossDefeated),
           bonfireLit: Boolean(progress.bonfireLit),
           chestOpened: Boolean(progress.chestOpened),
-          estusBonus: Math.max(0, Number(progress.estusBonus) || 0),
+          estusBonus: nonNegative(progress.estusBonus),
           bestTimes: progress.bestTimes && typeof progress.bestTimes === 'object' ? progress.bestTimes : {},
           deaths: progress.deaths && typeof progress.deaths === 'object' ? progress.deaths : {}
         }
       };
-      settings = { ...DEFAULT_SETTINGS, ...(parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}) };
-      settings.buttonScale = clamp(Number(settings.buttonScale) || 1, 0.85, 1.18);
-      settings.buttonOpacity = clamp(Number(settings.buttonOpacity) || 82, 35, 95);
+      settings = sanitizeSettings(parsed.settings);
       hasValidSave = Boolean(parsed.started);
     } catch {}
   }
@@ -2889,10 +2936,9 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     document.body.dataset.uiState = uiState;
   }
 
-  function transitionTo(nextState, addHistory = true) {
-    if (transitionTimer || nextState === uiState) return;
-    fadeElement.classList.add('visible');
-    transitionTimer = setTimeout(() => {
+  function transitionTo(nextState, addHistory = true, immediate = false) {
+    if (nextState === uiState) return;
+    const apply = () => {
       uiState = nextState;
       syncUi();
       fadeElement.classList.remove('visible');
@@ -2903,7 +2949,16 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
           history.pushState({ ashenCitadel: nextState }, '');
         } catch {}
       }
-    }, 220);
+    };
+    if (immediate) {
+      if (transitionTimer) clearTimeout(transitionTimer);
+      transitionTimer = null;
+      apply();
+      return;
+    }
+    if (transitionTimer) return;
+    fadeElement.classList.add('visible');
+    transitionTimer = setTimeout(apply, 220);
   }
 
   function openSettings() {
@@ -2924,6 +2979,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
 
   function startStage(stageId) {
     if (!Number.isInteger(stageId) || stageId < 1 || stageId > STAGE_DATA.length || stageId > saveData.progress.unlockedStage) return;
+    AudioEngine.init();
     const stageChanged = world.id !== stageId;
     if (stageChanged) {
       world = createRuntimeWorld(STAGE_DATA[stageId - 1]);
@@ -2963,14 +3019,15 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     transitionTo(UI_STATES.PLAYING);
   }
 
-  function pauseGame() {
+  function pauseGame(immediate = false) {
     if (uiState !== UI_STATES.PLAYING) return;
     clearInput();
-    transitionTo(UI_STATES.PAUSED);
+    transitionTo(UI_STATES.PAUSED, true, immediate);
   }
 
   function resumeGame() {
     if (uiState !== UI_STATES.PAUSED) return;
+    AudioEngine.init();
     transitionTo(UI_STATES.PLAYING);
   }
 
@@ -3096,6 +3153,7 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     else if (id === 'set-button-opacity') settings.buttonOpacity = Number(target.value);
     else if (id === 'set-auto-aim') settings.autoAim = target.checked;
     else if (id === 'set-left-handed') settings.leftHanded = target.checked;
+    settings = sanitizeSettings(settings);
     applySettings(id === 'set-particles');
     persistSave();
     syncSettingValueLabels();
@@ -4559,7 +4617,11 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     requestAnimationFrame(frame);
     const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
     lastTime = now;
-    if (document.hidden || isPortrait()) {
+    if (document.hidden) {
+      handleFocusLoss();
+      return;
+    }
+    if (isPortrait()) {
       resetFocusState();
       return;
     }
@@ -4637,15 +4699,15 @@ body.left-handed #btn-act { right: auto; left: calc(112px + env(safe-area-inset-
     resetFocusState();
     resize();
   });
-  window.addEventListener('blur', resetFocusState);
+  window.addEventListener('blur', handleFocusLoss);
   document.addEventListener('visibilitychange', () => {
-    resetFocusState();
-    lastTime = performance.now();
+    if (document.hidden) handleFocusLoss();
+    else lastTime = performance.now();
   });
   document.addEventListener('contextmenu', (event) => event.preventDefault());
-  window.addEventListener('pointerdown', ensureAudio, { capture: true, once: true });
-  window.addEventListener('keydown', ensureAudio, { capture: true, once: true });
-  window.addEventListener('touchstart', ensureAudio, { capture: true, once: true });
+  window.addEventListener('pointerdown', ensureAudio, { capture: true });
+  window.addEventListener('keydown', ensureAudio, { capture: true });
+  window.addEventListener('touchstart', ensureAudio, { capture: true });
   window.addEventListener('popstate', handleHardwareBack);
 
   for (const button of document.querySelectorAll('[data-action]')) {
