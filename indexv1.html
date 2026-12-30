@@ -1273,7 +1273,7 @@ html, body, #game { background: #1E1A18; }
       bonfire: { x: 1000, y: 1000, r: 75 }, chest: { x: 1230, y: 210, r: 55 },
       pillars: [{ x: 800, y: 850, r: 34 }, { x: 800, y: 1150, r: 34 }, { x: 1350, y: 850, r: 34 }, { x: 1350, y: 1150, r: 34 }, { x: 2600, y: 400, r: 38 }, { x: 2600, y: 1000, r: 38 }, { x: 3300, y: 400, r: 38 }, { x: 3300, y: 1000, r: 38 }],
       enemies: [{ type: 'nguBinh', x: 800, y: 1000 }, { type: 'linhPhao', x: 1250, y: 850 }, { type: 'nguBinh', x: 1000, y: 400 }, { type: 'linhPhao', x: 1750, y: 1000 }, { type: 'nguBinh', x: 2050, y: 450 }],
-      traps: [{ type: 'spikes', x: 760, y: 920, w: 100, h: 100, offset: 0 }, { type: 'spikes', x: 1200, y: 920, w: 100, h: 100, offset: 1.1 }, { type: 'spikes', x: 1700, y: 920, w: 100, h: 100, offset: 2.2 }]
+      traps: [{ type: 'mud', x: 760, y: 920, w: 100, h: 100, offset: 0 }, { type: 'mud', x: 1200, y: 920, w: 100, h: 100, offset: 1.1 }, { type: 'mud', x: 1700, y: 920, w: 100, h: 100, offset: 2.2 }]
     }),
     makeStageShell({
       id: 3, animal: 'DẦN', animalName: 'Hổ', name: 'Đồi Trúc Hàng Trống', bossName: 'Bạch Hổ Khai Xuân', bossType: 'bachHo', theme: 'tiger',
@@ -2734,12 +2734,12 @@ html, body, #game { background: #1E1A18; }
         performBossAttack(boss);
       }
     } else if (boss.state === 'ATTACK') {
-      boss.stateTime += dt * actionSpeed;
       const move = boss.currentMove;
       if (boss.attackDelay > 0) {
         boss.attackDelay = Math.max(0, boss.attackDelay - dt * actionSpeed);
         if (boss.attackDelay > 0) return;
       }
+      boss.stateTime += dt * actionSpeed;
       if (boss.pendingStrike) {
         boss.pendingStrike = false;
         if (move.type === 'burrow') {
@@ -3339,14 +3339,28 @@ html, body, #game { background: #1E1A18; }
     if (world.hazards.length > 24) world.hazards.shift();
   }
 
+  function isPlayerInMud() {
+    return (world.traps || []).some((trap) => trap.type === 'mud' &&
+      player.x > trap.x && player.x < trap.x + trap.w &&
+      player.y > trap.y && player.y < trap.y + trap.h);
+  }
+
   function updateWorldMechanics(dt) {
     for (const trap of world.traps || []) {
-      if (trap.type !== 'spikes') continue;
-      const phase = (worldTime + (trap.offset || 0)) % 3.4;
-      const active = phase >= 2.6;
-      if (active && player.x > trap.x && player.x < trap.x + trap.w && player.y > trap.y && player.y < trap.y + trap.h) {
-        damagePlayer(20, trap.x + trap.w / 2, trap.y + trap.h / 2);
-      }
+      if (trap.type !== 'mud') continue;
+      const inside = player.x > trap.x && player.x < trap.x + trap.w && player.y > trap.y && player.y < trap.y + trap.h;
+      if (!inside || Math.random() >= dt * 8) continue;
+      spawnParticle({
+        kind: 'mud',
+        x: player.x + (Math.random() - 0.5) * 20,
+        y: player.y + 8,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -8 - Math.random() * 10,
+        life: 0.35 + Math.random() * 0.20,
+        size: 2 + Math.random() * 2,
+        alpha: 0.35,
+        color: '#6B4F35'
+      });
     }
     for (let i = (world.hazards || []).length - 1; i >= 0; i -= 1) {
       const hazard = world.hazards[i];
@@ -3381,24 +3395,35 @@ html, body, #game { background: #1E1A18; }
         ctx.strokeStyle = 'rgba(46, 111, 101, 0.65)';
         ctx.lineWidth = 2;
         ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
-      } else if (trap.type === 'spikes') {
-        const phase = (worldTime + (trap.offset || 0)) % 3.4;
-        const warning = phase >= 2 && phase < 2.6;
-        const active = phase >= 2.6;
-        ctx.fillStyle = active ? 'rgba(184, 50, 39, 0.48)' : warning ? 'rgba(244, 196, 48, 0.30)' : 'rgba(30, 26, 24, 0.18)';
-        ctx.fillRect(trap.x, trap.y, trap.w, trap.h);
-        ctx.strokeStyle = active ? '#B83227' : '#F4C430';
+      } else if (trap.type === 'mud') {
+        const cx = trap.x + trap.w / 2;
+        const cy = trap.y + trap.h / 2;
+        ctx.fillStyle = 'rgba(74, 55, 38, 0.46)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, trap.w * 0.48, trap.h * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(30, 26, 24, 0.62)';
         ctx.lineWidth = 2;
-        ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
-        if (active) {
-          ctx.fillStyle = '#1E1A18';
-          for (let x = trap.x + 12; x < trap.x + trap.w; x += 24) {
-            ctx.beginPath();
-            ctx.moveTo(x - 6, trap.y + trap.h);
-            ctx.lineTo(x, trap.y + 8);
-            ctx.lineTo(x + 6, trap.y + trap.h);
-            ctx.fill();
-          }
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(168, 145, 105, 0.30)';
+        ctx.beginPath();
+        ctx.ellipse(cx - 8, cy - 5, trap.w * 0.28, trap.h * 0.20, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        for (let i = 0; i < 3; i += 1) {
+          const ripple = (worldTime * 0.65 + i / 3) % 1;
+          ctx.globalAlpha = (1 - ripple) * 0.32;
+          ctx.strokeStyle = '#C8BAA3';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 10 + ripple * 30, 5 + ripple * 14, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        for (let i = 0; i < 6; i += 1) {
+          const x = trap.x + 10 + hash2(trap.x + i, trap.y) * Math.max(1, trap.w - 20);
+          const y = trap.y + 12 + hash2(trap.x, trap.y + i) * Math.max(1, trap.h - 24);
+          ctx.fillStyle = i % 2 ? '#6B4F35' : '#8A6A45';
+          ctx.fillRect(Math.round(x), Math.round(y), 3 + (i % 2), 2);
         }
       }
       ctx.restore();
@@ -4569,8 +4594,9 @@ html, body, #game { background: #1E1A18; }
     const canFace = !action || action.type === 'heal' || action.phase === 'recovery';
     if ((moveX !== 0 || moveY !== 0) && canFace && action?.type !== 'roll') player.facing = Math.atan2(moveY, moveX);
 
-    player.velocityX = moveX * speed * speedFactor;
-    player.velocityY = moveY * speed * speedFactor;
+    const mudFactor = isPlayerInMud() ? 0.7 : 1;
+    player.velocityX = moveX * speed * speedFactor * mudFactor;
+    player.velocityY = moveY * speed * speedFactor * mudFactor;
     player.x += player.velocityX * dt;
     player.y += player.velocityY * dt;
     player.moving = Math.hypot(player.velocityX, player.velocityY) > 5;
@@ -4767,12 +4793,361 @@ html, body, #game { background: #1E1A18; }
     }
   }
 
+  function tetCreatureEllipse(x, y, rx, ry, fill, stroke = '#1E1A18', lineWidth = 3, rotation = 0) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, rotation, 0, Math.PI * 2);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke && lineWidth > 0) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  function tetCreatureCircle(x, y, radius, fill, stroke = '#1E1A18', lineWidth = 3) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke && lineWidth > 0) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  function tetCreaturePolygon(points, fill, stroke = '#1E1A18', lineWidth = 3) {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i += 1) ctx.lineTo(points[i][0], points[i][1]);
+    ctx.closePath();
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke && lineWidth > 0) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  function tetCreatureCurve(x1, y1, cx, cy, x2, y2, color, width) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(cx, cy, x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function tetCreatureLine(x1, y1, x2, y2, color, width) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function beginTetCreature(entity, animation, alpha, unit, flash) {
+    const flipX = Math.cos(entity.facing) < 0 ? -1 : 1;
+    ctx.save();
+    ctx.translate(Math.round(entity.x + (animation.offsetX || 0)), Math.round(entity.y + (animation.offsetY || 0)));
+    ctx.rotate(animation.tilt || 0);
+    ctx.scale(flipX * (animation.scaleX || 1) * unit, (animation.scaleY || 1) * unit);
+    ctx.globalAlpha = alpha;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    return {
+      flipX,
+      color: (value) => flash ? '#FFFFFF' : value,
+      lw: (value) => value / unit
+    };
+  }
+
+  function drawTetBossCanvas(boss, animation, alpha) {
+    const unit = clamp(boss.r / 34, 0.85, 1.35);
+    const pen = beginTetCreature(boss, animation, alpha, unit, boss.hitFlash > 0);
+    const c = pen.color;
+    const lw = pen.lw;
+    const K = c('#1E1A18');
+    const eyeRadius = 4 / unit;
+    const step = Math.sin(worldTime * 7 + boss.x * 0.01) * 2;
+    const tail = Math.sin(worldTime * 3.4 + boss.x * 0.02) * 5;
+    const breathe = Math.sin(worldTime * 4.5 + boss.x * 0.013) * 1.2;
+
+    if (boss.type === 'thuVuong') {
+      const body = c('#2E6F65');
+      const dark = c('#1E4D45');
+      const pink = c('#E699A8');
+      const red = c('#D93829');
+      const eye = c('#FF5A26');
+      const gold = c('#D99B26');
+      const white = c('#FFF1B8');
+      tetCreatureCurve(-22, 12, -48, -4 + tail, -42, -28 + tail, K, lw(11));
+      tetCreatureCurve(-22, 12, -48, -4 + tail, -42, -28 + tail, dark, lw(5));
+      tetCreaturePolygon([[-18, 14], [-5, 14], [-7, 31 + step], [-22, 31 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[8, 14], [20, 14], [23, 31 - step], [8, 31 - step]], body, K, lw(3));
+      ctx.beginPath();
+      ctx.moveTo(-27, 12);
+      ctx.quadraticCurveTo(-30, -17, -7, -25 + breathe);
+      ctx.quadraticCurveTo(17, -29 + breathe, 27, -7);
+      ctx.quadraticCurveTo(30, 18, 7, 26);
+      ctx.quadraticCurveTo(-17, 30, -27, 12);
+      ctx.closePath();
+      ctx.fillStyle = body;
+      ctx.fill();
+      ctx.strokeStyle = K;
+      ctx.lineWidth = lw(3);
+      ctx.stroke();
+      tetCreaturePolygon([[-17, -5], [4, -12], [15, 4], [2, 18], [-15, 12]], red, K, lw(2.5));
+      tetCreatureLine(-13, 7, 10, 2, gold, lw(4));
+      tetCreatureCircle(7, -37, 10, body, K, lw(3));
+      tetCreatureCircle(25, -38, 10, body, K, lw(3));
+      tetCreatureCircle(7, -37, 4.5, pink, null, 0);
+      tetCreatureCircle(25, -38, 4.5, pink, null, 0);
+      tetCreatureCircle(17, -22 - breathe * 0.2, 18, body, K, lw(3));
+      tetCreaturePolygon([[20, -19], [43, -15], [23, -7]], dark, K, lw(3));
+      tetCreatureCircle(42, -15, 3, K, null, 0);
+      tetCreaturePolygon([[31, -12], [35, -11], [32, -5]], white, K, lw(1.5));
+      tetCreaturePolygon([[37, -12], [40, -11], [38, -6]], white, K, lw(1.5));
+      tetCreatureCircle(12, -27, eyeRadius, eye, K, lw(1.5));
+      tetCreatureCircle(25, -27, eyeRadius, eye, K, lw(1.5));
+      tetCreatureLine(35, -18, 51, -24, K, lw(2));
+      tetCreatureLine(35, -14, 52, -13, K, lw(2));
+      tetCreatureLine(34, -10, 49, -4, K, lw(2));
+      tetCreaturePolygon([[1, -38], [10, -51], [27, -48], [34, -37]], red, K, lw(3));
+      tetCreatureLine(5, -40, 29, -40, gold, lw(4));
+      tetCreatureCircle(17, -43, 3, gold, K, lw(1.5));
+    } else if (boss.type === 'thietNguu') {
+      const body = c('#8C2318');
+      const dark = c('#1E1A18');
+      const bronze = c('#D99B26');
+      const eye = c('#FFF1B8');
+      tetCreatureCurve(-25, 8, -43, 2 + tail, -39, -17 + tail, K, lw(9));
+      tetCreatureCurve(-25, 8, -43, 2 + tail, -39, -17 + tail, body, lw(4));
+      tetCreatureCurve(2, -31, -18, -58, -29, -34, K, lw(14));
+      tetCreatureCurve(2, -31, -18, -58, -29, -34, bronze, lw(8));
+      tetCreatureCurve(-29, -34, -34, -17, -16, -20, K, lw(14));
+      tetCreatureCurve(-29, -34, -34, -17, -16, -20, bronze, lw(8));
+      tetCreatureCurve(27, -31, 47, -58, 55, -32, K, lw(14));
+      tetCreatureCurve(27, -31, 47, -58, 55, -32, bronze, lw(8));
+      tetCreatureCurve(55, -32, 58, -16, 42, -20, K, lw(14));
+      tetCreatureCurve(55, -32, 58, -16, 42, -20, bronze, lw(8));
+      tetCreaturePolygon([[-22, 12], [-7, 12], [-9, 29 + step], [-25, 29 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[7, 12], [22, 12], [25, 29 - step], [9, 29 - step]], body, K, lw(3));
+      tetCreaturePolygon([[-27, 27 + step], [-7, 27 + step], [-8, 35 + step], [-28, 35 + step]], K, K, lw(2));
+      tetCreaturePolygon([[8, 27 - step], [28, 27 - step], [29, 35 - step], [9, 35 - step]], K, K, lw(2));
+      tetCreatureEllipse(-5, 4 + breathe * 0.25, 30, 25, body, K, lw(3));
+      tetCreatureEllipse(-8, 10, 17, 13, dark, null, 0);
+      tetCreaturePolygon([[-25, -9], [-8, -15], [-3, -2], [-18, 7]], dark, bronze, lw(3));
+      tetCreaturePolygon([[9, -12], [25, -7], [20, 6], [5, 1]], dark, bronze, lw(3));
+      tetCreatureCircle(-15, -5, 3, bronze, K, lw(1.5));
+      tetCreatureCircle(14, -4, 3, bronze, K, lw(1.5));
+      tetCreatureCircle(18, -20 - breathe * 0.2, 20, body, K, lw(3));
+      tetCreatureEllipse(35, -10, 15, 11, dark, K, lw(3));
+      ctx.beginPath();
+      ctx.arc(43, -4, 10, 0, Math.PI * 2);
+      ctx.strokeStyle = K;
+      ctx.lineWidth = lw(7);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(43, -4, 10, 0, Math.PI * 2);
+      ctx.strokeStyle = bronze;
+      ctx.lineWidth = lw(4);
+      ctx.stroke();
+      tetCreatureCircle(11, -27, eyeRadius, eye, K, lw(1.5));
+      tetCreatureCircle(27, -26, eyeRadius, eye, K, lw(1.5));
+      tetCreatureCircle(38, -12, 2.5, K, null, 0);
+      tetCreatureCircle(45, -11, 2.5, K, null, 0);
+    } else if (boss.type === 'bachHo') {
+      const body = c('#EFE3C8');
+      const shade = c('#D7E7E2');
+      const stripe = K;
+      const pink = c('#E699A8');
+      const white = c('#FFF1B8');
+      const eye = c('#D93829');
+      tetCreatureCurve(-25, 10, -48, -4 + tail, -39, -28 + tail, K, lw(12));
+      tetCreatureCurve(-25, 10, -48, -4 + tail, -39, -28 + tail, body, lw(6));
+      tetCreatureLine(-44, -17 + tail, -35, -21 + tail, stripe, lw(4));
+      tetCreatureLine(-47, -7 + tail, -37, -11 + tail, stripe, lw(4));
+      tetCreaturePolygon([[-20, 15], [-5, 15], [-8, 31 + step], [-23, 31 + step]], body, K, lw(3));
+      tetCreaturePolygon([[7, 15], [22, 15], [25, 31 - step], [10, 31 - step]], body, K, lw(3));
+      for (let i = 0; i < 3; i += 1) {
+        tetCreaturePolygon([[-22 + i * 5, 29 + step], [-18 + i * 5, 29 + step], [-20 + i * 5, 36 + step]], white, K, lw(1.5));
+        tetCreaturePolygon([[12 + i * 5, 29 - step], [16 + i * 5, 29 - step], [14 + i * 5, 36 - step]], white, K, lw(1.5));
+      }
+      tetCreatureEllipse(-4, 5 + breathe * 0.25, 30, 23, body, K, lw(3));
+      tetCreaturePolygon([[-23, -9], [-10, -14], [-14, 3], [-26, 5]], stripe, null, 0);
+      tetCreaturePolygon([[-8, -15], [4, -17], [1, 0], [-11, 3]], stripe, null, 0);
+      tetCreaturePolygon([[7, -12], [19, -9], [15, 5], [4, 3]], stripe, null, 0);
+      tetCreaturePolygon([[2, -39], [10, -51], [20, -37]], body, K, lw(3));
+      tetCreaturePolygon([[27, -39], [37, -49], [40, -33]], body, K, lw(3));
+      tetCreaturePolygon([[7, -40], [11, -45], [15, -38]], pink, null, 0);
+      tetCreaturePolygon([[30, -38], [35, -43], [36, -35]], pink, null, 0);
+      tetCreatureCircle(19, -22 - breathe * 0.2, 21, body, K, lw(3));
+      tetCreatureLine(7, -35, 12, -27, stripe, lw(4));
+      tetCreatureLine(29, -36, 25, -28, stripe, lw(4));
+      tetCreatureCircle(12, -25, eyeRadius, eye, K, lw(1.5));
+      tetCreatureCircle(27, -25, eyeRadius, eye, K, lw(1.5));
+      tetCreatureEllipse(30, -13, 9, 7, shade, K, lw(2));
+      tetCreatureEllipse(41, -13, 9, 7, shade, K, lw(2));
+      tetCreaturePolygon([[34, -18], [43, -18], [38, -12]], stripe, null, 0);
+      tetCreaturePolygon([[31, -10], [35, -9], [33, -3]], white, K, lw(1.5));
+      tetCreaturePolygon([[40, -10], [44, -9], [42, -3]], white, K, lw(1.5));
+      tetCreatureLine(38, -14, 53, -20, K, lw(2));
+      tetCreatureLine(39, -11, 54, -9, K, lw(2));
+      ctx.save();
+      ctx.translate(18, -36);
+      ctx.scale(pen.flipX, 1);
+      ctx.fillStyle = K;
+      ctx.font = `bold ${10 / unit}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Vương', 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawTetEnemyCanvas(enemy, animation, alpha) {
+    const unit = clamp(enemy.def.radius / 16, 0.85, 1.25);
+    const pen = beginTetCreature(enemy, animation, alpha, unit, enemy.hitFlash > 0);
+    const c = pen.color;
+    const lw = pen.lw;
+    const K = c('#1E1A18');
+    const eyeRadius = 4 / unit;
+    const step = Math.sin(worldTime * 8 + enemy.x * 0.02) * 1.5;
+    const tail = Math.sin(worldTime * 4 + enemy.x * 0.03) * 3;
+
+    if (enemy.type === 'chuotKen' || enemy.type === 'chuotDoc') {
+      const poison = enemy.type === 'chuotDoc';
+      const body = c(poison ? '#2E6F65' : '#6B645F');
+      const dark = c(poison ? '#1E4D45' : '#4A3731');
+      const pink = c('#E699A8');
+      const eye = c(poison ? '#FF5A26' : '#D93829');
+      const white = c('#FFF1B8');
+      tetCreatureCurve(-12, 8, -28, tail, -25, -15 + tail, K, lw(7));
+      tetCreatureCurve(-12, 8, -28, tail, -25, -15 + tail, dark, lw(3));
+      tetCreaturePolygon([[-10, 8], [0, 8], [2, 22 + step], [-10, 22 + step]], dark, K, lw(2.5));
+      tetCreaturePolygon([[5, 8], [14, 8], [16, 22 - step], [5, 22 - step]], body, K, lw(2.5));
+      tetCreatureEllipse(-3, 3, 15, 14, body, K, lw(2.5));
+      tetCreatureCircle(2, -17, 7, body, K, lw(2.5));
+      tetCreatureCircle(15, -17, 7, body, K, lw(2.5));
+      tetCreatureCircle(2, -17, 3, pink, null, 0);
+      tetCreatureCircle(15, -17, 3, pink, null, 0);
+      tetCreatureCircle(10, -8, 11, body, K, lw(2.5));
+      tetCreaturePolygon([[13, -10], [27, -6], [15, -1]], dark, K, lw(2.5));
+      tetCreatureCircle(25, -6, 2, K, null, 0);
+      tetCreaturePolygon([[18, -3], [21, -2], [19, 3]], white, K, lw(1));
+      tetCreatureCircle(7, -11, eyeRadius, eye, K, lw(1));
+      tetCreatureCircle(16, -11, eyeRadius, eye, K, lw(1));
+      tetCreatureLine(22, -7, 31, -10, K, lw(1.5));
+      tetCreatureLine(22, -4, 31, -2, K, lw(1.5));
+      if (poison) {
+        tetCreaturePolygon([[-18, -5], [-8, -5], [-6, 9], [-20, 9]], c('#5EA69A'), K, lw(2.5));
+        tetCreatureLine(-17, -8, -9, -8, c('#D99B26'), lw(3));
+        tetCreatureCircle(-20, -12, 3, c('#9BE3F5'), K, lw(1));
+        tetCreatureCircle(-12, -16, 2.5, c('#9BE3F5'), K, lw(1));
+      } else {
+        tetCreatureLine(14, -5, 29, -1, c('#D99B26'), lw(4));
+        tetCreatureCircle(21, -3, 1.5, K, null, 0);
+        tetCreatureCircle(26, -2, 1.5, K, null, 0);
+      }
+    } else if (enemy.type === 'nguBinh') {
+      const body = c('#8C2318');
+      const dark = c('#1E1A18');
+      const bronze = c('#D99B26');
+      tetCreatureCurve(0, -23, -12, -38, -20, -24, K, lw(8));
+      tetCreatureCurve(0, -23, -12, -38, -20, -24, bronze, lw(4));
+      tetCreatureCurve(20, -23, 34, -38, 40, -22, K, lw(8));
+      tetCreatureCurve(20, -23, 34, -38, 40, -22, bronze, lw(4));
+      tetCreaturePolygon([[-13, 9], [-3, 9], [-5, 25 + step], [-15, 25 + step]], dark, K, lw(2.5));
+      tetCreaturePolygon([[5, 9], [15, 9], [18, 25 - step], [7, 25 - step]], body, K, lw(2.5));
+      tetCreatureEllipse(-3, 3, 17, 17, body, K, lw(2.5));
+      tetCreatureCircle(10, -12, 12, body, K, lw(2.5));
+      tetCreatureEllipse(21, -6, 9, 7, dark, K, lw(2.5));
+      tetCreatureCircle(6, -16, eyeRadius, c('#FFF1B8'), K, lw(1));
+      tetCreatureCircle(16, -16, eyeRadius, c('#FFF1B8'), K, lw(1));
+      tetCreaturePolygon([[16, -9], [29, -6], [31, 13], [20, 20], [13, 10]], c('#D8B77A'), K, lw(3));
+      tetCreatureLine(21, -4, 23, 13, c('#8C2318'), lw(3));
+      tetCreatureCircle(21, 1, 2.5, bronze, K, lw(1));
+      tetCreatureCircle(22, 10, 2.5, bronze, K, lw(1));
+    } else if (enemy.type === 'linhPhao') {
+      const body = c('#8C2318');
+      const skin = c('#D8B77A');
+      const dark = c('#1E1A18');
+      tetCreaturePolygon([[-10, 8], [0, 8], [2, 24 + step], [-10, 24 + step]], dark, K, lw(2.5));
+      tetCreaturePolygon([[5, 8], [15, 8], [17, 24 - step], [6, 24 - step]], body, K, lw(2.5));
+      tetCreatureEllipse(-3, 3, 14, 16, body, K, lw(2.5));
+      tetCreatureCircle(9, -11, 11, skin, K, lw(2.5));
+      tetCreaturePolygon([[-5, -19], [10, -35], [27, -19]], skin, K, lw(3));
+      tetCreatureLine(-7, -19, 29, -19, c('#8C2318'), lw(3));
+      tetCreatureCircle(5, -12, eyeRadius, dark, null, 0);
+      tetCreatureCircle(14, -12, eyeRadius, dark, null, 0);
+      tetCreaturePolygon([[18, 0], [29, 0], [29, 17], [18, 17]], c('#B83227'), K, lw(2.5));
+      tetCreatureLine(18, 5, 29, 5, c('#F4C430'), lw(3));
+      tetCreatureLine(18, 12, 29, 12, c('#F4C430'), lw(3));
+      tetCreatureCurve(29, 0, 35, -8, 38, -2, c('#F4C430'), lw(2));
+      tetCreatureCircle(38, -3, 3, c('#FFF1B8'), null, 0);
+    } else if (enemy.type === 'hoCon') {
+      const body = c('#EFE3C8');
+      const stripe = K;
+      const eye = c('#D93829');
+      const white = c('#FFF1B8');
+      tetCreatureCurve(-12, 7, -28, tail, -24, -14 + tail, K, lw(8));
+      tetCreatureCurve(-12, 7, -28, tail, -24, -14 + tail, body, lw(4));
+      tetCreatureLine(-26, -8 + tail, -20, -11 + tail, stripe, lw(3));
+      tetCreaturePolygon([[-11, 9], [0, 9], [2, 23 + step], [-10, 23 + step]], body, K, lw(2.5));
+      tetCreaturePolygon([[5, 9], [16, 9], [19, 23 - step], [7, 23 - step]], body, K, lw(2.5));
+      tetCreatureEllipse(-3, 3, 16, 13, body, K, lw(2.5));
+      tetCreaturePolygon([[-14, -5], [-5, -9], [-8, 3], [-16, 4]], stripe, null, 0);
+      tetCreaturePolygon([[0, -9], [10, -7], [7, 4], [-2, 3]], stripe, null, 0);
+      tetCreaturePolygon([[-2, -18], [3, -27], [10, -17]], body, K, lw(2.5));
+      tetCreaturePolygon([[14, -18], [21, -26], [23, -14]], body, K, lw(2.5));
+      tetCreatureCircle(10, -9, 12, body, K, lw(2.5));
+      tetCreatureCircle(5, -12, eyeRadius, eye, K, lw(1));
+      tetCreatureCircle(15, -12, eyeRadius, eye, K, lw(1));
+      tetCreaturePolygon([[17, -6], [25, -4], [18, 1]], stripe, null, 0);
+      tetCreaturePolygon([[15, 1], [18, 2], [16, 7]], white, K, lw(1));
+      for (let i = 0; i < 3; i += 1) {
+        tetCreaturePolygon([[-10 + i * 5, 21 + step], [-7 + i * 5, 21 + step], [-9 + i * 5, 27 + step]], white, K, lw(1));
+        tetCreaturePolygon([[9 + i * 5, 21 - step], [12 + i * 5, 21 - step], [10 + i * 5, 27 - step]], white, K, lw(1));
+      }
+    } else if (enemy.type === 'tieuSu') {
+      const robe = c('#2E6F65');
+      const dark = c('#1E4D45');
+      const pink = c('#E699A8');
+      const skin = c('#EFE3C8');
+      tetCreaturePolygon([[-11, 9], [0, 9], [2, 24 + step], [-10, 24 + step]], dark, K, lw(2.5));
+      tetCreaturePolygon([[5, 9], [15, 9], [17, 24 - step], [6, 24 - step]], robe, K, lw(2.5));
+      tetCreatureEllipse(-3, 4, 15, 17, robe, K, lw(2.5));
+      tetCreatureLine(-12, 3, 8, 8, pink, lw(4));
+      tetCreatureCircle(9, -11, 11, skin, K, lw(2.5));
+      tetCreatureCircle(9, -25, 5, dark, K, lw(2));
+      tetCreatureCircle(5, -12, eyeRadius, c('#FFF1B8'), K, lw(1));
+      tetCreatureCircle(14, -12, eyeRadius, c('#FFF1B8'), K, lw(1));
+      tetCreatureLine(19, -4, 27, 19, c('#D99B26'), lw(4));
+      tetCreaturePolygon([[25, -5], [35, -10], [31, 0]], c('#5EA69A'), K, lw(2));
+      tetCreaturePolygon([[27, 4], [37, 1], [32, 10]], c('#5EA69A'), K, lw(2));
+      tetCreatureCurve(30, -12, 40, -20, 43, -8, c('#5EA69A'), lw(2));
+      tetCreatureCurve(31, 13, 41, 20, 45, 10, c('#5EA69A'), lw(2));
+    } else {
+      tetCreatureEllipse(0, 2, 16, 18, c(enemy.def.color || '#6B645F'), K, lw(3));
+      tetCreatureCircle(8, -10, eyeRadius, c('#FFF1B8'), K, lw(1.5));
+    }
+    ctx.restore();
+  }
+
   function drawBoss() {
     const boss = world.boss;
     if (!boss || (boss.dead && boss.deathTimer <= 0)) return;
-    const library = getPixelSpriteLibrary();
-    const frames = library.bossFrames[boss.type] || [library.bosses[boss.type] || library.bosses.ironbone];
-    const sprite = frames[Math.floor(worldTime * 4) % frames.length];
     const alpha = boss.dead ? clamp(boss.deathTimer / 1.2, 0, 1) : 1;
     const animation = getCombatAnimation(boss, true);
     ctx.save();
@@ -4782,13 +5157,20 @@ html, body, #game { background: #1E1A18; }
     ctx.ellipse(boss.x, boss.y + 25, boss.r + 8, 11, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(sprite, boss.x, boss.y, 0, {
-      scale: 2,
-      alpha,
-      flash: boss.hitFlash > 0,
-      flipX: Math.cos(boss.facing) < 0 ? -1 : 1,
-      ...animation
-    });
+    if (boss.type === 'thuVuong' || boss.type === 'thietNguu' || boss.type === 'bachHo') {
+      drawTetBossCanvas(boss, animation, alpha);
+    } else {
+      const library = getPixelSpriteLibrary();
+      const frames = library.bossFrames[boss.type] || [library.bosses[boss.type] || library.bosses.ironbone];
+      const sprite = frames[Math.floor(worldTime * 4) % frames.length];
+      drawPixelSprite(sprite, boss.x, boss.y, 0, {
+        scale: 2,
+        alpha,
+        flash: boss.hitFlash > 0,
+        flipX: Math.cos(boss.facing) < 0 ? -1 : 1,
+        ...animation
+      });
+    }
     drawBossWeapon(boss);
     if (boss.phase >= 2 && !boss.dead) {
       ctx.save();
@@ -4954,8 +5336,6 @@ html, body, #game { background: #1E1A18; }
 
   function drawEnemy(enemy) {
     if (enemy.dead && enemy.deathTimer <= 0) return;
-    const library = getPixelSpriteLibrary();
-    const sprite = library.enemies[enemy.type] || library.enemies.swordsman;
     const alpha = enemy.dead ? clamp(enemy.deathTimer / 0.45, 0, 1) : 1;
     const animation = getCombatAnimation(enemy);
     ctx.save();
@@ -4965,14 +5345,20 @@ html, body, #game { background: #1E1A18; }
     ctx.ellipse(enemy.x, enemy.y + 14, enemy.def.radius + 5, 7, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    drawPixelSprite(sprite, enemy.x, enemy.y, 0, {
-      scale: 2.5,
-      alpha,
-      flash: enemy.hitFlash > 0,
-      flipX: Math.cos(enemy.facing) < 0 ? -1 : 1,
-      ...animation
-    });
-    drawEnemyWeapon(enemy);
+    if (TET_ENEMY_MATRICES[enemy.type]) {
+      drawTetEnemyCanvas(enemy, animation, alpha);
+    } else {
+      const library = getPixelSpriteLibrary();
+      const sprite = library.enemies[enemy.type] || library.enemies.swordsman;
+      drawPixelSprite(sprite, enemy.x, enemy.y, 0, {
+        scale: 2.5,
+        alpha,
+        flash: enemy.hitFlash > 0,
+        flipX: Math.cos(enemy.facing) < 0 ? -1 : 1,
+        ...animation
+      });
+      drawEnemyWeapon(enemy);
+    }
     if (!enemy.dead && enemy.hp < enemy.maxHp) {
       ctx.fillStyle = '#1E1A18';
       ctx.fillRect(Math.round(enemy.x - 18), Math.round(enemy.y - 34), 36, 4);
