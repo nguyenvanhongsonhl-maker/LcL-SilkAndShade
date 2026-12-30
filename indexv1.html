@@ -1161,7 +1161,7 @@ html, body, #game { background: #1E1A18; }
     goat: { void: '#1E1A18', floor: '#CFC5B1', floorAlt: '#C1B59E', floorDark: '#AB9E86', path: '#C49F52', grout: '#1E1A18', moss: '#1E3A34', mossLight: '#5EA69A', wallTop: '#1C342F', wallFront: '#5E2821', wallEdge: '#9C8B72', accent: '#D93829', accent2: '#E699A8' }
   });
 
-  const ACTIVE_STAGE_LIMIT = 6;
+  const ACTIVE_STAGE_LIMIT = 9;
 
   function makeLinearFloors(arena) {
     const floors = [
@@ -1300,9 +1300,19 @@ html, body, #game { background: #1E1A18; }
         pillars: [{ x: 3650, y: 400, r: 34 }, { x: 3650, y: 960, r: 34 }, { x: 4370, y: 400, r: 34 }, { x: 4370, y: 960, r: 34 }, { x: 3990, y: 680, r: 34 }],
         traps: [{ type: 'water', x: 1660, y: 400, w: 600, h: 90 }, { type: 'water', x: 1660, y: 910, w: 600, h: 90 }, { type: 'toxic', x: 2100, y: 540, w: 150, h: 120 }, { type: 'toxic', x: 2700, y: 760, w: 150, h: 120 }]
       }],
-      [7, 'NGỌ', 'Ngựa', 'Đường Làng Pháo Đỏ', 'Xích Mã Lửa Hồng', 'xichMa', 'horse', 1080, 820],
-      [8, 'THÂN', 'Khỉ', 'Chùa Cổ Vách Đá', 'Hầu Vương Thiết Bổng', 'hauVuong', 'monkey', 1040, 840],
-      [9, 'DẬU', 'Gà', 'Sân Phơi Gà Đàn', 'Kim Kê Nhật Lạc', 'kimKe', 'rooster', 1020, 840],
+      [7, 'NGỌ', 'Ngựa', 'Đường Làng Pháo Đỏ', 'Xích Mã Lửa Hồng', 'xichMa', 'horse', 1080, 820, {
+        floors: [...makeLinearFloors({ x: 3500, y: 260, w: 1080, h: 820 }), { name: 'Làn pháo Bắc', x: 1660, y: 500, w: 600, h: 70 }, { name: 'Làn pháo Nam', x: 1660, y: 900, w: 600, h: 70 }],
+        enemies: [{ type: 'treRider', x: 900, y: 700 }, { type: 'phaoThu', x: 1900, y: 650 }, { type: 'treRider', x: 2250, y: 800 }, { type: 'phaoThu', x: 2850, y: 700 }],
+        pillars: [{ x: 3990, y: 400, r: 32 }, { x: 3990, y: 940, r: 32 }]
+      }],
+      [8, 'THÂN', 'Khỉ', 'Chùa Cổ Vách Đá', 'Hầu Vương Thiết Bổng', 'hauVuong', 'monkey', 1040, 840, {
+        enemies: [{ type: 'khiDa', x: 900, y: 700 }, { type: 'hauBinh', x: 1900, y: 650 }, { type: 'khiDa', x: 2250, y: 800 }, { type: 'hauBinh', x: 2850, y: 700 }],
+        pillars: [{ x: 3650, y: 400, r: 34 }, { x: 3650, y: 960, r: 34 }, { x: 4370, y: 400, r: 34 }, { x: 4370, y: 960, r: 34 }, { x: 3990, y: 680, r: 34 }]
+      }],
+      [9, 'DẬU', 'Gà', 'Sân Phơi Gà Đàn', 'Kim Kê Nhật Lạc', 'kimKe', 'rooster', 1020, 840, {
+        enemies: [{ type: 'cungThu', x: 900, y: 700 }, { type: 'gaTrong', x: 1900, y: 650 }, { type: 'cungThu', x: 2250, y: 800 }, { type: 'gaTrong', x: 2850, y: 700 }],
+        pillars: [{ x: 3650, y: 400, r: 32 }, { x: 3650, y: 960, r: 32 }, { x: 4370, y: 400, r: 32 }, { x: 4370, y: 960, r: 32 }]
+      }],
       [10, 'TUẤT', 'Chó', 'Cổng Thành Đá Ong', 'Lang Khuyển Hộ Thành', 'langKhuyen', 'dog', 1040, 840],
       [11, 'HỢI', 'Lợn', 'Chợ Phiên Lợn Âm Dương', 'Hỏa Trư Phú Quý', 'hoaTru', 'pig', 1060, 840],
       [12, 'MÙI', 'Dê', 'Điện Xuân Trống Đồng', 'Dương Vương Đinh Mùi 2027', 'duongVuong', 'goat', 1080, 860]
@@ -1312,7 +1322,7 @@ html, body, #game { background: #1E1A18; }
       arena: { x: 3500, y: 260, w, h }, triggerX: 3550,
       bonfire: { x: 2500, y: 700, r: 75 }, chest: { x: 1240, y: 220, r: 55 },
       ...extra,
-      available: id <= 6, batch: id <= 6 ? 2 : id <= 9 ? 3 : 4
+      available: id <= 9, batch: id <= 6 ? 2 : id <= 9 ? 3 : 4
     }))
   ]);
 
@@ -1346,6 +1356,21 @@ html, body, #game { background: #1E1A18; }
       { type: 'pot', x: 420, y: 520 }, { type: 'basket', x: 760, y: 880 },
       { type: 'pot', x: 1450, y: 520 }, { type: 'basket', x: 2100, y: 900 },
       { type: 'pot', x: 2750, y: 520 }, { type: 'basket', x: 3200, y: 900 }
+    ],
+    7: [
+      { type: 'firecracker', x: 420, y: 520 }, { type: 'firecracker', x: 760, y: 880 },
+      { type: 'firecracker', x: 1450, y: 520 }, { type: 'firecracker', x: 2100, y: 900 },
+      { type: 'firecracker', x: 2750, y: 520 }, { type: 'firecracker', x: 3200, y: 900 }
+    ],
+    8: [
+      { type: 'pot', x: 420, y: 520 }, { type: 'basket', x: 760, y: 880 },
+      { type: 'pot', x: 1450, y: 520 }, { type: 'basket', x: 2100, y: 900 },
+      { type: 'pot', x: 2750, y: 520 }, { type: 'basket', x: 3200, y: 900 }
+    ],
+    9: [
+      { type: 'basket', x: 420, y: 520 }, { type: 'basket', x: 760, y: 880 },
+      { type: 'basket', x: 1450, y: 520 }, { type: 'basket', x: 2100, y: 900 },
+      { type: 'basket', x: 2750, y: 520 }, { type: 'basket', x: 3200, y: 900 }
     ]
   });
 
@@ -1366,7 +1391,13 @@ html, body, #game { background: #1E1A18; }
     docXa: { name: 'Độc Xà', hp: 75, speed: 90, reward: 70, radius: 16, aggro: 400, attackRange: 330, preferredMin: 190, preferredMax: 310, telegraph: 0.74, damage: 18, recover: 0.88, projectileSpeed: 180, projectileKind: 'venom', projectileCount: 3, spread: 0.22, ranged: true, color: '#2E6F65', armor: '#F2A7B5' },
     snakeEgg: { name: 'Trứng Rắn', hp: 35, speed: 0, reward: 25, radius: 14, aggro: 0, attackRange: 0, telegraph: 0.5, damage: 0, recover: 1, attackStyle: 'none', stationary: true, egg: true, hatchTime: 4.5, hatchType: 'snakeBaby', color: '#D7E7E2', armor: '#5EA69A' },
     snakeBaby: { name: 'Rắn Con', hp: 35, speed: 145, reward: 30, radius: 11, aggro: 360, attackRange: 52, telegraph: 0.36, damage: 12, recover: 0.50, arc: 95 * Math.PI / 180, range: 48, attackStyle: 'melee', color: '#5EA69A', armor: '#2E6F65' },
-    maoClone: { name: 'Mão Ảnh', hp: 1, speed: 175, reward: 5, radius: 14, aggro: 420, attackRange: 64, telegraph: 0.38, damage: 12, recover: 0.55, arc: 100 * Math.PI / 180, range: 58, attackStyle: 'melee', clone: true, color: '#E699A8', armor: '#B83227' }
+    maoClone: { name: 'Mão Ảnh', hp: 1, speed: 175, reward: 5, radius: 14, aggro: 420, attackRange: 64, telegraph: 0.38, damage: 12, recover: 0.55, arc: 100 * Math.PI / 180, range: 58, attackStyle: 'melee', clone: true, color: '#E699A8', armor: '#B83227' },
+    treRider: { name: 'Kỵ Sĩ Tre Ngà', hp: 105, speed: 155, reward: 75, radius: 18, aggro: 410, attackRange: 180, telegraph: 0.65, damage: 25, recover: 0.80, length: 180, width: 38, attackStyle: 'lunge', lungeDistance: 180, color: '#D8B77A', armor: '#B83227' },
+    phaoThu: { name: 'Pháo Thủ', hp: 65, speed: 90, reward: 60, radius: 15, aggro: 420, attackRange: 330, preferredMin: 210, preferredMax: 320, telegraph: 0.80, damage: 20, recover: 0.90, projectileSpeed: 170, projectileKind: 'firecracker', explode: true, ranged: true, color: '#B83227', armor: '#F4C430' },
+    khiDa: { name: 'Khỉ Đá Ném Quả', hp: 70, speed: 100, reward: 65, radius: 16, aggro: 410, attackRange: 320, preferredMin: 190, preferredMax: 300, telegraph: 0.78, damage: 20, recover: 0.85, projectileSpeed: 180, projectileKind: 'bomb', explode: true, ranged: true, color: '#8C7E69', armor: '#D8B77A' },
+    hauBinh: { name: 'Hầu Binh Gậy Ngắn', hp: 90, speed: 145, reward: 70, radius: 16, aggro: 370, attackRange: 105, telegraph: 0.48, damage: 20, recover: 0.60, length: 95, width: 30, attackStyle: 'lunge', lungeDistance: 95, spin: true, color: '#8C2318', armor: '#F4C430' },
+    cungThu: { name: 'Cung Thủ Lông Sắt', hp: 60, speed: 100, reward: 60, radius: 15, aggro: 420, attackRange: 340, preferredMin: 220, preferredMax: 330, telegraph: 0.65, damage: 16, recover: 0.75, projectileSpeed: 240, projectileKind: 'feather', projectileCount: 3, spread: 0.12, ranged: true, color: '#D8B77A', armor: '#8C2318' },
+    gaTrong: { name: 'Gà Trống Húc', hp: 110, speed: 165, reward: 75, radius: 18, aggro: 410, attackRange: 170, telegraph: 0.55, damage: 26, recover: 0.75, length: 160, width: 38, attackStyle: 'lunge', lungeDistance: 160, color: '#F4C430', armor: '#B83227' }
   });
   const ENEMY_TYPES = ENEMY_DEFS;
 
@@ -1481,9 +1512,33 @@ html, body, #game { background: #1E1A18; }
         { id: 'toxicRing', type: 'toxicRing', telegraph: 0.75, active: 2.20, recover: 1.10, damage: 18, phase: 2 }
       ]
     },
-    xichMa: makeFutureBossDef('Xích Mã Lửa Hồng', 1280, 36, 680, '#B83227', '#F4C430'),
-    hauVuong: makeFutureBossDef('Hầu Vương Thiết Bổng', 1320, 34, 700, '#8C2318', '#F4C430'),
-    kimKe: makeFutureBossDef('Kim Kê Nhật Lạc', 1300, 34, 720, '#F4C430', '#B83227'),
+    xichMa: {
+      name: 'Xích Mã Lửa Hồng', hp: 1280, radius: 36, reward: 680, speed: 125,
+      color: '#B83227', bronze: '#F4C430', eye: '#F4C430', weapon: 'lance',
+      moves: [
+        { id: 'fireCharge', type: 'lunge', telegraph: 0.72, active: 0.28, recover: 0.95, damage: 34, distance: 500, fireTrail: true },
+        { id: 'horseCircle', type: 'lunge', telegraph: 0.80, active: 1.00, recover: 1.00, damage: 28, distance: 0, circular: true, fireVolleyOnEnd: true },
+        { id: 'rockSplit', type: 'fireY', telegraph: 0.85, active: 0.20, recover: 1.05, damage: 30, phase: 2 }
+      ]
+    },
+    hauVuong: {
+      name: 'Hầu Vương Thiết Bổng', hp: 1320, radius: 34, reward: 700, speed: 120,
+      color: '#8C2318', bronze: '#F4C430', eye: '#F4C430', weapon: 'staff',
+      moves: [
+        { id: 'staffSweep', type: 'arc', telegraph: 0.85, active: 0.22, recover: 0.90, damage: 30, arc: 240 * Math.PI / 180, range: 155, staffGrow: true },
+        { id: 'skySlam', type: 'skySlam', telegraph: 0.75, active: 0.75, recover: 1.00, damage: 36, radius: 155 },
+        { id: 'staffSpin', type: 'lunge', telegraph: 0.70, active: 0.65, recover: 1.20, damage: 26, distance: 220, spin: true, range: 120, phase: 2 }
+      ]
+    },
+    kimKe: {
+      name: 'Kim Kê Nhật Lạc', hp: 1300, radius: 34, reward: 720, speed: 115,
+      color: '#F4C430', bronze: '#B83227', eye: '#B83227', weapon: 'claw',
+      moves: [
+        { id: 'featherVortex', type: 'vortex', telegraph: 0.75, active: 2.00, recover: 0.90, damage: 0, radius: 330 },
+        { id: 'featherRain', type: 'rain', telegraph: 0.80, active: 0.20, recover: 1.00, damage: 22, count: 7, radius: 45, rainKind: 'feather' },
+        { id: 'dawnCrow', type: 'dawnCrow', telegraph: 0.90, active: 0.25, recover: 1.10, damage: 30, radius: 170, count: 8, speed: 140, projectileKind: 'sun', phase: 2 }
+      ]
+    },
     langKhuyen: makeFutureBossDef('Lang Khuyển Hộ Thành', 1400, 36, 760, '#9E4B35', '#F4C430'),
     hoaTru: makeFutureBossDef('Hỏa Trư Phú Quý', 1500, 40, 800, '#B83227', '#F4C430'),
     duongVuong: makeFutureBossDef('Dương Vương Đinh Mùi 2027', 1800, 40, 1200, '#D99B26', '#B83227', true)
@@ -1999,6 +2054,16 @@ html, body, #game { background: #1E1A18; }
     '....KKKKKK......', '................', '................', '................'
   ];
   Object.assign(ENEMY_MATRICES, BATCH_TWO_ENEMY_MATRICES);
+
+  const BATCH_THREE_ENEMY_MATRICES = {
+    treRider: makeCreatureMatrix(22, 18, { body: 'S', accent: 'R', eye: 'E', style: 'ox' }),
+    phaoThu: makeCreatureMatrix(18, 20, { body: 'R', accent: 'Y', eye: 'W', style: 'bird' }),
+    khiDa: makeCreatureMatrix(20, 18, { body: 'F', accent: 'S', eye: 'E', style: 'beast' }),
+    hauBinh: makeCreatureMatrix(18, 20, { body: 'R', accent: 'Y', eye: 'W', style: 'beast' }),
+    cungThu: makeCreatureMatrix(18, 20, { body: 'S', accent: 'R', eye: 'K', style: 'bird' }),
+    gaTrong: makeCreatureMatrix(20, 20, { body: 'Y', accent: 'R', eye: 'E', style: 'bird' })
+  };
+  Object.assign(ENEMY_MATRICES, BATCH_THREE_ENEMY_MATRICES);
 
   const TET_BOSS_PALETTES = {
     thuVuong: { A: '#2E6F65', D: '#1E4D45', B: '#5EA69A', S: '#F4C430', E: '#B83227', K: '#1E1A18' },
@@ -2748,6 +2813,10 @@ html, body, #game { background: #1E1A18; }
     boss.crossSlash = null;
     boss.zigZag = null;
     boss.ambush = null;
+    boss.skySlam = null;
+    boss.circleAttack = null;
+    boss.fireVolleyDone = false;
+    boss.spinTimer = 0;
     boss.teleportTarget = move.type === 'teleport' || move.type === 'burrow' || move.type === 'lanternStep' ? (move.type === 'lanternStep' ? getLanternStepDestination(boss) : getBossTeleportDestination(boss)) : null;
     boss.rainTargets = move.type === 'rain' ? Array.from({ length: move.count || 5 }, () => {
       const arena = world.bossArena;
@@ -2758,6 +2827,7 @@ html, body, #game { background: #1E1A18; }
     }) : null;
     if (boss.type === 'bachHo' && move.id === 'zigZagPounce') prepareZigZagPounce(boss, move);
     if (boss.type === 'bachHo' && move.id === 'bambooAmbush') prepareBambooAmbush(boss);
+    if (move.circular) prepareCircularBossLunge(boss);
     AudioEngine.play('click');
   }
 
@@ -3169,6 +3239,107 @@ html, body, #game { background: #1E1A18; }
     }
   }
 
+  function playerInLineAttack(x, y, angle, length, width) {
+    const dx = player.x - x;
+    const dy = player.y - y;
+    const forward = dx * Math.cos(angle) + dy * Math.sin(angle);
+    const side = Math.abs(-dx * Math.sin(angle) + dy * Math.cos(angle));
+    return forward > 0 && forward <= length + player.r && side <= width / 2 + player.r;
+  }
+
+  function spawnBossProjectile(boss, angle, speed, kind, damage) {
+    projectiles.push({
+      kind, x: boss.x + Math.cos(angle) * 24, y: boss.y + Math.sin(angle) * 24,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      r: 7, damage, life: 3, rotation: 0, explode: kind === 'lantern',
+      spin: kind === 'windBlade' ? 8 : kind === 'lightning' ? 4 : kind === 'sun' ? 2 : 0
+    });
+  }
+
+  function prepareCircularBossLunge(boss) {
+    const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
+    const cx = arena.x + arena.w / 2;
+    const cy = arena.y + arena.h / 2;
+    boss.circleAttack = {
+      cx, cy, radius: Math.min(arena.w, arena.h) * 0.36,
+      angle: Math.atan2(boss.y - cy, boss.x - cx)
+    };
+    boss.fireVolleyDone = false;
+  }
+
+  function updateCircularBossLunge(boss, move, dt) {
+    const circle = boss.circleAttack;
+    if (!circle) {
+      boss.state = 'RECOVER';
+      boss.stateTime = 0;
+      return;
+    }
+    boss.stateTime += dt;
+    circle.angle += dt * 2.4;
+    boss.x = circle.cx + Math.cos(circle.angle) * circle.radius;
+    boss.y = circle.cy + Math.sin(circle.angle) * circle.radius;
+    boss.facing = circle.angle + Math.PI / 2;
+    collideWorld(boss, world);
+    boss.dustTimer -= dt;
+    if (boss.dustTimer <= 0) {
+      spawnDust(boss.x, boss.y, 2);
+      boss.dustTimer = 0.06;
+    }
+    if (!boss.lungeHit && Math.hypot(player.x - boss.x, player.y - boss.y) < boss.r + player.r + 12) {
+      damagePlayer(move.damage, boss.x, boss.y);
+      boss.lungeHit = true;
+    }
+    if (boss.stateTime >= move.active) {
+      if (move.fireVolleyOnEnd && !boss.fireVolleyDone) {
+        boss.fireVolleyDone = true;
+        const centerAngle = Math.atan2(circle.cy - boss.y, circle.cx - boss.x);
+        for (let i = 0; i < 5; i += 1) spawnBossProjectile(boss, centerAngle + (i - 2) * 0.12, 180, 'fireball', 18);
+        AudioEngine.play('boss');
+      }
+      boss.circleAttack = null;
+      boss.state = 'RECOVER';
+      boss.stateTime = 0;
+      boss.pendingCombo = null;
+    }
+  }
+
+  function updateSkySlam(boss, dt) {
+    const slam = boss.skySlam;
+    const move = boss.currentMove;
+    if (!slam || !move) {
+      boss.skySlam = null;
+      boss.state = 'RECOVER';
+      boss.stateTime = 0;
+      return;
+    }
+    slam.time += dt;
+    boss.stateTime = slam.time;
+    const progress = clamp(slam.time / slam.duration, 0, 1);
+    if (progress < 0.55) {
+      const t = progress / 0.55;
+      boss.x = slam.startX + (slam.targetX - slam.startX) * t;
+      boss.y = slam.startY + (slam.targetY - slam.startY) * t;
+    } else {
+      boss.x = slam.targetX;
+      boss.y = slam.targetY;
+      if (!slam.struck) {
+        slam.struck = true;
+        const radius = move.radius || 155;
+        slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius, life: 0.35, maxLife: 0.35, color: boss.def.eye });
+        spawnDust(boss.x, boss.y, 20);
+        addScreenShake(14);
+        AudioEngine.play('hit');
+        if (Math.hypot(player.x - boss.x, player.y - boss.y) <= radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
+      }
+    }
+    if (progress >= 1) {
+      boss.skySlam = null;
+      boss.state = 'RECOVER';
+      boss.stateTime = 0;
+      boss.pendingCombo = null;
+    }
+  }
+
   function performBossAttack(boss) {
     const move = boss.currentMove;
     if (!move) return;
@@ -3217,6 +3388,14 @@ html, body, #game { background: #1E1A18; }
       boss.lungeHit = false;
       boss.dustTimer = 0;
       boss.lightningTimer = 0;
+      boss.fireTimer = 0;
+      boss.spinTimer = 0;
+      boss.fireVolleyDone = false;
+      if (move.circular) {
+        if (!boss.circleAttack) prepareCircularBossLunge(boss);
+      } else {
+        boss.circleAttack = null;
+      }
       spawnDust(boss.x, boss.y, 10);
     } else if (move.type === 'volley') {
       const count = move.count || 3;
@@ -3318,10 +3497,50 @@ html, body, #game { background: #1E1A18; }
       }
     } else if (move.type === 'rain') {
       const targets = boss.rainTargets || [];
-      targets.forEach((target, index) => spawnHazard({
-        type: 'burst', x: target.x, y: target.y, radius: move.radius || 52,
-        life: 0.35, delay: index * 0.25, damage: move.damage, color: boss.def.eye
-      }));
+      targets.forEach((target, index) => {
+        spawnHazard({
+          type: 'burst', x: target.x, y: target.y, radius: move.radius || 52,
+          life: 0.35, delay: index * 0.25, damage: move.damage,
+          color: move.rainKind === 'feather' ? '#F4C430' : boss.def.eye
+        });
+        if (move.rainKind === 'feather') {
+          spawnParticle({ kind: 'feather', x: target.x, y: target.y - 80, vx: 0, vy: 160, life: 0.45, size: 4, alpha: 0.8, color: '#F4C430' });
+        }
+      });
+    } else if (move.type === 'fireY') {
+      const angles = [boss.facing - 0.42, boss.facing, boss.facing + 0.42];
+      let hit = false;
+      for (const angle of angles) {
+        slashEffects.push({ kind: 'line', x: boss.x, y: boss.y, angle, length: 220, width: 26, life: 0.28, maxLife: 0.28, color: '#F4C430' });
+        if (playerInLineAttack(boss.x, boss.y, angle, 220, 26)) hit = true;
+        spawnHazard({ type: 'fire', x: boss.x + Math.cos(angle) * 110, y: boss.y + Math.sin(angle) * 110, radius: 32, life: 2.5, damage: 14, color: '#F4C430' });
+      }
+      if (hit) damagePlayer(move.damage, boss.x, boss.y);
+      addScreenShake(10);
+      AudioEngine.play('boss');
+    } else if (move.type === 'skySlam') {
+      const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
+      boss.skySlam = {
+        time: 0, duration: move.active || 0.75,
+        startX: boss.x, startY: boss.y,
+        targetX: clamp(Number.isFinite(boss.targetX) ? boss.targetX : player.x, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
+        targetY: clamp(Number.isFinite(boss.targetY) ? boss.targetY : player.y, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20),
+        struck: false
+      };
+      boss.attackDelay = 0;
+      boss.pendingStrike = false;
+      spawnDust(boss.x, boss.y, 10);
+    } else if (move.type === 'vortex') {
+      spawnHazard({ type: 'vortex', x: boss.x, y: boss.y, radius: move.radius || 330, life: move.active || 2, pull: 520, damage: 0, color: '#F4C430' });
+      AudioEngine.play('boss');
+    } else if (move.type === 'dawnCrow') {
+      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius || 170, life: 0.35, maxLife: 0.35, color: '#F4C430' });
+      if (Math.hypot(player.x - boss.x, player.y - boss.y) <= (move.radius || 170) + player.r) damagePlayer(move.damage, boss.x, boss.y);
+      const count = move.count || 8;
+      for (let i = 0; i < count; i += 1) spawnBossProjectile(boss, (i / count) * Math.PI * 2, move.speed || 140, move.projectileKind || 'sun', 18);
+      addScreenShake(10);
+      AudioEngine.play('boss');
+      AudioEngine.noise(0.18, 0.06, 'bandpass', 900, 350);
     } else if (move.type === 'summon') {
       summonBossMinions(boss, move);
     } else if (move.type === 'circle') {
@@ -3411,6 +3630,14 @@ html, body, #game { background: #1E1A18; }
         updateFairShadowJump(boss, dt * actionSpeed);
         return;
       }
+      if (move.type === 'lunge' && move.circular && boss.circleAttack) {
+        updateCircularBossLunge(boss, move, dt * actionSpeed);
+        return;
+      }
+      if (move.type === 'skySlam' && boss.skySlam) {
+        updateSkySlam(boss, dt * actionSpeed);
+        return;
+      }
       if (boss.attackDelay > 0) {
         boss.attackDelay = Math.max(0, boss.attackDelay - dt * actionSpeed);
         if (boss.attackDelay > 0) return;
@@ -3479,6 +3706,13 @@ html, body, #game { background: #1E1A18; }
             boss.lightningTimer = 0.16;
           }
         }
+        if (move.fireTrail) {
+          boss.fireTimer = (boss.fireTimer || 0) - dt;
+          if (boss.fireTimer <= 0) {
+            spawnHazard({ type: 'fire', x: boss.x, y: boss.y, radius: 30, life: 3.5, damage: 12, color: '#F4C430' });
+            boss.fireTimer = 0.12;
+          }
+        }
         if (move.pillarStun) {
           const hitPillar = (world.pillars || []).map((pillar) => sweptCircleHit(lungeStartX, lungeStartY, lungeEndX, lungeEndY, pillar, boss.r)).find(Boolean);
           if (hitPillar) {
@@ -3506,6 +3740,15 @@ html, body, #game { background: #1E1A18; }
           boss.lungeHit = true;
           if (move.id === 'bambooDash') {
             slashEffects.push({ x: player.x, y: player.y, angle: boss.facing + Math.PI / 2, arc: Math.PI * 0.8, range: 36, life: 0.22, maxLife: 0.22, color: '#B83227', sweep: -1 });
+          }
+        }
+        if (move.spin) {
+          boss.facing += dt * 10;
+          boss.spinTimer = (boss.spinTimer || 0) - dt;
+          if (boss.spinTimer <= 0) {
+            slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.range || 120, life: 0.12, maxLife: 0.12, color: boss.def.eye });
+            if (Math.hypot(player.x - boss.x, player.y - boss.y) <= (move.range || 120) + player.r) damagePlayer(move.damage, boss.x, boss.y);
+            boss.spinTimer = 0.12;
           }
         }
       }
@@ -3937,6 +4180,7 @@ html, body, #game { background: #1E1A18; }
     enemy.aimAngle = enemy.facing;
     enemy.targetX = player.x;
     enemy.targetY = player.y;
+    if (enemy.type === 'gaTrong') AudioEngine.noise(0.12, 0.04, 'bandpass', 650, 300);
   }
 
   function performEnemyAttack(enemy) {
@@ -3959,6 +4203,7 @@ html, body, #game { background: #1E1A18; }
       const forward = dx * Math.cos(enemy.facing) + dy * Math.sin(enemy.facing);
       const side = Math.abs(-dx * Math.sin(enemy.facing) + dy * Math.cos(enemy.facing));
       if (forward > 0 && forward <= length + player.r && side <= width / 2 + player.r) damagePlayer(def.damage, enemy.x, enemy.y);
+      if (def.spin) slashEffects.push({ kind: 'circle', x: enemy.x, y: enemy.y, radius: 58, life: 0.16, maxLife: 0.16, color: def.armor || '#F4C430' });
     } else {
       const count = def.projectileCount || 1;
       const spread = def.spread || 0;
@@ -4155,6 +4400,21 @@ html, body, #game { background: #1E1A18; }
       }
       hazard.life -= dt;
       hazard.tick -= dt;
+      if (hazard.type === 'vortex') {
+        const pullX = hazard.x - player.x;
+        const pullY = hazard.y - player.y;
+        const pullDistance = Math.hypot(pullX, pullY);
+        if (pullDistance > 24 && pullDistance < hazard.radius + 120 && !player.dying) {
+          const pullScale = isInvulnerable() ? 0.25 : 1;
+          const force = (hazard.pull || 520) * pullScale;
+          player.x += (pullX / pullDistance) * force * dt;
+          player.y += (pullY / pullDistance) * force * dt;
+          collideWorld(player, world);
+          if (Math.random() < dt * 8) spawnParticle({ x: player.x, y: player.y, vx: -pullY * 0.2, vy: pullX * 0.2, life: 0.3, size: 3, alpha: 0.55, color: '#F4C430' });
+        }
+        if (hazard.life <= 0) world.hazards.splice(i, 1);
+        continue;
+      }
       if (hazard.type === 'toxicRing') {
         hazard.radius = Math.max(36, hazard.radius - (hazard.shrinkSpeed || 240) * dt);
         const ringDistance = Math.hypot(player.x - hazard.x, player.y - hazard.y);
@@ -4264,6 +4524,19 @@ html, body, #game { background: #1E1A18; }
     }
     for (const hazard of world.hazards || []) {
       ctx.save();
+      if (hazard.type === 'vortex') {
+        ctx.globalAlpha = 0.58;
+        ctx.strokeStyle = hazard.color || '#F4C430';
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 3; i += 1) {
+          const radius = hazard.radius * (0.35 + i * 0.22);
+          ctx.beginPath();
+          ctx.arc(hazard.x, hazard.y, radius, worldTime * 3 + i, worldTime * 3 + i + Math.PI * 1.3);
+          ctx.stroke();
+        }
+        ctx.restore();
+        continue;
+      }
       if (hazard.type === 'toxicRing') {
         ctx.globalAlpha = 0.48 + 0.12 * Math.sin(worldTime * 8);
         ctx.strokeStyle = hazard.color || '#5EA69A';
@@ -4288,8 +4561,8 @@ html, body, #game { background: #1E1A18; }
       }
       const warning = hazard.delay > 0;
       ctx.globalAlpha = warning ? 0.35 + 0.35 * Math.sin(worldTime * 14) : 0.62;
-      ctx.fillStyle = hazard.type === 'toxic' ? 'rgba(94, 166, 154, 0.48)' : hazard.type === 'burst' ? 'rgba(244, 196, 48, 0.30)' : 'rgba(184, 50, 39, 0.30)';
-      ctx.strokeStyle = hazard.type === 'toxic' ? '#2E6F65' : '#B83227';
+      ctx.fillStyle = hazard.type === 'toxic' ? 'rgba(94, 166, 154, 0.48)' : hazard.type === 'burst' || hazard.type === 'fire' ? 'rgba(244, 196, 48, 0.30)' : 'rgba(184, 50, 39, 0.30)';
+      ctx.strokeStyle = hazard.type === 'toxic' ? '#2E6F65' : hazard.type === 'fire' ? '#F4C430' : '#B83227';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2);
@@ -5657,7 +5930,7 @@ html, body, #game { background: #1E1A18; }
     const distance = boss.r + (burrowing ? 34 : 24);
     const x = boss.x + Math.cos(angle) * distance;
     const y = boss.y + Math.sin(angle) * distance;
-    if (def.weapon === 'fan' || def.weapon === 'axe' || def.weapon === 'claw') {
+    if (def.weapon === 'fan' || def.weapon === 'axe' || def.weapon === 'claw' || def.weapon === 'lance') {
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
       ctx.rotate(angle);
@@ -5677,6 +5950,14 @@ html, body, #game { background: #1E1A18; }
       } else if (def.weapon === 'axe') {
         ctx.fillRect(4, -5, 34, 10);
         ctx.fillRect(28, -15, 12, 30);
+      } else if (def.weapon === 'lance') {
+        ctx.fillRect(0, -3, 58, 6);
+        ctx.beginPath();
+        ctx.moveTo(58, -8);
+        ctx.lineTo(72, 0);
+        ctx.lineTo(58, 8);
+        ctx.closePath();
+        ctx.fill();
       } else {
         for (let i = -1; i <= 1; i += 1) {
           ctx.beginPath();
@@ -6019,6 +6300,73 @@ html, body, #game { background: #1E1A18; }
       for (let i = 0; i < 3; i += 1) {
         tetCreatureEllipse(-22 + i * 22, 23, 13, 6, i % 2 ? pink : body, K, lw(2));
       }
+      ctx.restore();
+    } else if (boss.type === 'xichMa') {
+      const body = c('#B83227');
+      const dark = c('#8C2318');
+      const gold = c('#F4C430');
+      const eye = c('#FFF1B8');
+      ctx.save();
+      ctx.translate(0, boss.state === 'WINDUP' ? 5 : 0);
+      tetCreatureCurve(-24, 10, -52, -4 + tail, -43, -28 + tail, K, lw(10));
+      tetCreatureCurve(-24, 10, -52, -4 + tail, -43, -28 + tail, dark, lw(5));
+      tetCreaturePolygon([[-20, 12], [-7, 12], [-10, 31 + step], [-25, 31 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[7, 12], [20, 12], [24, 31 - step], [9, 31 - step]], body, K, lw(3));
+      tetCreatureEllipse(-4, 4 + breathe * 0.2, 30, 22, body, K, lw(3));
+      tetCreatureCurve(8, -10, 22, -35, 34, -28, K, lw(14));
+      tetCreatureCurve(8, -10, 22, -35, 34, -28, body, lw(8));
+      tetCreatureEllipse(35, -29, 18, 13, body, K, lw(3));
+      tetCreaturePolygon([[23, -39], [27, -53], [34, -39]], dark, K, lw(2));
+      tetCreaturePolygon([[39, -40], [47, -51], [48, -36]], dark, K, lw(2));
+      tetCreatureLine(18, -25, 8, -37, gold, lw(5));
+      tetCreatureLine(24, -18, 12, -28, gold, lw(4));
+      drawTetBossEye(31, -32, eye, c, K, lw, unit);
+      drawTetBossEye(43, -31, eye, c, K, lw, unit);
+      tetCreatureCircle(51, -24, 3, K, null, 0);
+      ctx.restore();
+    } else if (boss.type === 'hauVuong') {
+      const body = c('#8C2318');
+      const dark = c('#4A231E');
+      const gold = c('#F4C430');
+      const skin = c('#D8B77A');
+      const eye = c('#FFF1B8');
+      ctx.save();
+      ctx.translate(0, boss.currentMove?.type === 'skySlam' ? 5 : 0);
+      tetCreatureCurve(-20, 12, -48, 4 + tail, -38, -22 + tail, K, lw(8));
+      tetCreatureCurve(-20, 12, -48, 4 + tail, -38, -22 + tail, dark, lw(4));
+      tetCreaturePolygon([[-18, 12], [-5, 12], [-8, 30 + step], [-22, 30 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[7, 12], [20, 12], [23, 30 - step], [8, 30 - step]], body, K, lw(3));
+      tetCreatureEllipse(-3, 4 + breathe * 0.2, 25, 23, body, K, lw(3));
+      tetCreatureCircle(-20, -20, 8, skin, K, lw(2.5));
+      tetCreatureCircle(22, -20, 8, skin, K, lw(2.5));
+      tetCreatureCircle(2, -25 - breathe * 0.2, 20, skin, K, lw(3));
+      tetCreaturePolygon([[-12, -39], [-5, -48], [2, -39]], dark, K, lw(2));
+      tetCreaturePolygon([[8, -39], [16, -48], [20, -36]], dark, K, lw(2));
+      drawTetBossEye(-5, -28, eye, c, K, lw, unit);
+      drawTetBossEye(12, -28, eye, c, K, lw, unit);
+      tetCreatureEllipse(4, -15, 10, 7, dark, K, lw(2));
+      tetCreatureLine(-12, -12, 18, -12, gold, lw(3));
+      ctx.restore();
+    } else if (boss.type === 'kimKe') {
+      const body = c('#F4C430');
+      const dark = c('#B83227');
+      const gold = c('#D99B26');
+      const eye = c('#B83227');
+      ctx.save();
+      ctx.translate(0, Math.sin(worldTime * 5) * 2);
+      tetCreatureCurve(-20, 8, -45, -12 + tail, -35, -35 + tail, K, lw(9));
+      tetCreatureCurve(-20, 8, -45, -12 + tail, -35, -35 + tail, dark, lw(5));
+      tetCreaturePolygon([[-18, 10], [-5, 10], [-8, 30 + step], [-22, 30 + step]], gold, K, lw(3));
+      tetCreaturePolygon([[7, 10], [20, 10], [23, 30 - step], [8, 30 - step]], body, K, lw(3));
+      tetCreatureEllipse(-3, 4 + breathe * 0.2, 26, 23, body, K, lw(3));
+      tetCreaturePolygon([[-20, -5], [-43, -25], [-30, 5], [-45, 16]], dark, K, lw(3));
+      tetCreatureCircle(15, -25 - breathe * 0.2, 17, body, K, lw(3));
+      tetCreaturePolygon([[5, -39], [10, -51], [17, -40], [24, -52], [28, -37]], dark, K, lw(2.5));
+      tetCreaturePolygon([[29, -25], [45, -19], [30, -14]], gold, K, lw(2));
+      drawTetBossEye(10, -29, eye, c, K, lw, unit);
+      drawTetBossEye(23, -29, eye, c, K, lw, unit);
+      tetCreatureLine(2, 28, -2, 38, K, lw(2));
+      tetCreatureLine(17, 28, 21, 38, K, lw(2));
       ctx.restore();
     }
     ctx.restore();
@@ -6391,6 +6739,15 @@ html, body, #game { background: #1E1A18; }
       drawTetBossCanvas(boss, animation, alpha);
       return boss;
     }
+    if (boss.skySlam) {
+      const slam = boss.skySlam;
+      const progress = clamp(slam.time / slam.duration, 0, 1);
+      const visual = Object.assign({}, boss);
+      visual.y = boss.y - Math.sin(progress * Math.PI) * 90;
+      drawTetBossShadow(slam.targetX, slam.targetY, boss.r, alpha * (0.25 + progress * 0.55));
+      drawTetBossCanvas(visual, animation, alpha);
+      return visual;
+    }
     if (boss.type === 'bachHo' && (boss.currentMove?.type === 'zigZagPounce' || boss.currentMove?.type === 'bambooAmbush') && boss.state === 'ATTACK' && boss.zigZag?.phase !== 'pause' && boss.ambush?.phase !== 'warning') drawTigerDashTrail(boss);
     if (boss.burrow) {
       drawBurrowGround(boss);
@@ -6433,7 +6790,7 @@ html, body, #game { background: #1E1A18; }
     if (!boss || (boss.dead && boss.deathTimer <= 0)) return;
     const alpha = boss.dead ? clamp(boss.deathTimer / 1.2, 0, 1) : 1;
     const animation = getCombatAnimation(boss, true);
-    const tetBoss = ['thuVuong', 'thietNguu', 'bachHo', 'maoAnh', 'hacLong', 'xaMau'].includes(boss.type);
+    const tetBoss = ['thuVuong', 'thietNguu', 'bachHo', 'maoAnh', 'hacLong', 'xaMau', 'xichMa', 'hauVuong', 'kimKe'].includes(boss.type);
     let renderBoss = boss;
     if (tetBoss) {
       renderBoss = drawTetBossWithPhases(boss, animation, alpha);
@@ -6628,6 +6985,21 @@ html, body, #game { background: #1E1A18; }
       ctx.restore();
       return;
     }
+    if (boss.state === 'ATTACK' && move.type === 'skySlam' && boss.skySlam) {
+      const slam = boss.skySlam;
+      const progress = clamp(slam.time / slam.duration, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 0.35 + progress * 0.45;
+      ctx.fillStyle = 'rgba(43, 27, 23, 0.32)';
+      ctx.strokeStyle = '#F4C430';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(slam.targetX, slam.targetY + 20, (move.radius || 155) * (0.35 + progress * 0.65), 18 + progress * 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     if (boss.state === 'ATTACK' && move.type === 'zigZagPounce' && boss.zigZag?.phase === 'pause') {
       drawZigZagPauseWarning(boss);
       return;
@@ -6652,12 +7024,22 @@ html, body, #game { background: #1E1A18; }
     ctx.strokeStyle = 'rgba(244, 196, 48, 0.95)';
     ctx.lineWidth = 3;
     if (move.type === 'arc') {
+      const telegraphRange = move.staffGrow ? move.range * (0.45 + progress * 0.55) : move.range;
       ctx.beginPath();
       ctx.moveTo(boss.x, boss.y);
-      ctx.arc(boss.x, boss.y, move.range, boss.facing - move.arc / 2, boss.facing + move.arc / 2);
+      ctx.arc(boss.x, boss.y, telegraphRange, boss.facing - move.arc / 2, boss.facing + move.arc / 2);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+    } else if (move.circular) {
+      const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
+      const circle = boss.circleAttack || { cx: arena.x + arena.w / 2, cy: arena.y + arena.h / 2, radius: Math.min(arena.w, arena.h) * 0.36, angle: 0 };
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.arc(circle.cx, circle.cy, circle.radius, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawTelegraphArrow(circle.cx + Math.cos(circle.angle) * circle.radius, circle.cy + Math.sin(circle.angle) * circle.radius, circle.angle + Math.PI / 2, '#F4C430');
     } else if (move.type === 'line' || move.type === 'lunge') {
       const length = move.type === 'lunge' ? move.distance : move.length;
       const width = move.type === 'lunge' ? 70 : move.width;
@@ -6709,6 +7091,48 @@ html, body, #game { background: #1E1A18; }
       ctx.arc(destination.x, destination.y, telegraphRadius, destination.angle - Math.PI * 0.35, destination.angle + Math.PI * 0.35);
       ctx.closePath();
       ctx.stroke();
+    } else if (move.type === 'fireY') {
+      for (const offset of [-0.42, 0, 0.42]) {
+        const angle = boss.facing + offset;
+        ctx.strokeStyle = '#F4C430';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(boss.x, boss.y);
+        ctx.lineTo(boss.x + Math.cos(angle) * 220, boss.y + Math.sin(angle) * 220);
+        ctx.stroke();
+        ctx.strokeStyle = '#B83227';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    } else if (move.type === 'skySlam') {
+      const targetX = boss.skySlam?.targetX ?? (Number.isFinite(boss.targetX) ? boss.targetX : player.x);
+      const targetY = boss.skySlam?.targetY ?? (Number.isFinite(boss.targetY) ? boss.targetY : player.y);
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, move.radius || 155, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, (move.radius || 155) * progress, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (move.type === 'vortex') {
+      ctx.strokeStyle = '#F4C430';
+      for (let i = 0; i < 3; i += 1) {
+        ctx.beginPath();
+        ctx.arc(boss.x, boss.y, (move.radius || 330) * (0.35 + i * 0.22), worldTime * 3 + i, worldTime * 3 + i + Math.PI * 1.3);
+        ctx.stroke();
+      }
+    } else if (move.type === 'dawnCrow') {
+      ctx.beginPath();
+      ctx.arc(boss.x, boss.y, move.radius || 170, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      for (let i = 0; i < (move.count || 8); i += 1) {
+        const angle = (i / (move.count || 8)) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(boss.x, boss.y);
+        ctx.lineTo(boss.x + Math.cos(angle) * 220, boss.y + Math.sin(angle) * 220);
+        ctx.stroke();
+      }
     } else if (move.type === 'toxicRing') {
       const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
       const centerX = arena.x + arena.w / 2;
@@ -7169,10 +7593,10 @@ html, body, #game { background: #1E1A18; }
       ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1) * p.alpha;
       ctx.fillStyle = p.color;
       const size = Math.max(1, Math.round(p.size));
-      if (p.kind === 'bambooLeaf') {
+      if (p.kind === 'bambooLeaf' || p.kind === 'feather') {
         ctx.translate(Math.round(p.x), Math.round(p.y));
         ctx.rotate((p.x + p.y) * 0.05);
-        ctx.fillRect(-4, -1, 8, 2);
+        ctx.fillRect(p.kind === 'feather' ? -6 : -4, -1, p.kind === 'feather' ? 12 : 8, 2);
       } else {
         ctx.fillRect(Math.round(p.x - size / 2), Math.round(p.y - size / 2), size, size);
       }
@@ -7201,6 +7625,59 @@ html, body, #game { background: #1E1A18; }
         ctx.fill();
         ctx.fillStyle = '#FFF1B8';
         ctx.fillRect(3, -2, 4, 4);
+      } else if (kind === 'bomb') {
+        ctx.fillStyle = 'rgba(43, 27, 23, 0.30)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#2B1B17';
+        ctx.beginPath();
+        ctx.arc(0, 0, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#D8B77A';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(4, -7);
+        ctx.quadraticCurveTo(12, -15, 15, -8);
+        ctx.stroke();
+        ctx.fillStyle = '#F4C430';
+        ctx.fillRect(13, -10, 4, 4);
+      } else if (kind === 'feather') {
+        ctx.fillStyle = '#F4C430';
+        ctx.strokeStyle = '#8C2318';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(15, 0);
+        ctx.quadraticCurveTo(0, -10, -14, -3);
+        ctx.quadraticCurveTo(-3, 0, -14, 3);
+        ctx.quadraticCurveTo(0, 10, 15, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-12, 0);
+        ctx.lineTo(12, 0);
+        ctx.stroke();
+      } else if (kind === 'sun') {
+        ctx.rotate(projectile.rotation || 0);
+        ctx.fillStyle = 'rgba(244, 196, 48, 0.30)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#F4C430';
+        ctx.beginPath();
+        ctx.arc(0, 0, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFF1B8';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 8; i += 1) {
+          const angle = i * Math.PI / 4;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(angle) * 11, Math.sin(angle) * 11);
+          ctx.lineTo(Math.cos(angle) * 17, Math.sin(angle) * 17);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(-2, -2, 4, 4);
       } else if (kind === 'lantern') {
         ctx.fillStyle = 'rgba(244, 196, 48, 0.25)';
         ctx.beginPath();
