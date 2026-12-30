@@ -1396,10 +1396,10 @@ html, body, #game { background: #1E1A18; }
       name: 'Bạch Hổ Khai Xuân', hp: 1100, radius: 34, reward: 700, speed: 120,
       color: '#EFE3C8', bronze: '#F2A7B5', eye: '#B83227', weapon: 'claw',
       moves: [
-        { id: 'clawCombo', type: 'arc', telegraph: 0.42, active: 0.34, recover: 0.65, damage: 24, arc: 95 * Math.PI / 180, range: 115 },
+        { id: 'clawCombo', type: 'arc', telegraph: 0.42, active: 0.42, recover: 0.65, damage: 24, arc: 95 * Math.PI / 180, range: 115 },
         { id: 'bambooDash', type: 'lunge', telegraph: 0.50, active: 0.34, recover: 0.70, damage: 28, distance: 240, afterimage: true, windTrail: true },
         { id: 'springRoar', type: 'circle', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 26, radius: 175, push: true },
-        { id: 'fairShadow', type: 'teleport', telegraph: 0.60, active: 0.16, recover: 0.75, damage: 32, range: 95, phase: 2, jumpDuration: 0.32 }
+        { id: 'fairShadow', type: 'teleport', telegraph: 0.60, active: 0.16, recover: 0.75, damage: 32, range: 105, phase: 2, jumpDuration: 0.32 }
       ]
     }
   });
@@ -1796,6 +1796,9 @@ html, body, #game { background: #1E1A18; }
     moving: false,
     velocityX: 0,
     velocityY: 0,
+    knockbackX: 0,
+    knockbackY: 0,
+    knockbackTimer: 0,
     hp: getMaxHp(),
     hpDelayed: getMaxHp(),
     stamina: getMaxStamina(),
@@ -2440,6 +2443,24 @@ html, body, #game { background: #1E1A18; }
     }
   }
 
+  function spawnBurrowSoil(x, y, count = 4) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 22 + Math.random() * 42;
+      spawnParticle({
+        kind: 'burrowSoil',
+        x: x + (Math.random() - 0.5) * 18,
+        y: y + (Math.random() - 0.5) * 10,
+        vx: Math.cos(angle) * speed,
+        vy: -18 - Math.random() * 34 + Math.sin(angle) * speed * 0.35,
+        life: 0.25 + Math.random() * 0.22,
+        size: 2 + Math.random() * 2,
+        alpha: 0.65,
+        color: i % 2 ? '#5E4632' : '#3E2C1E'
+      });
+    }
+  }
+
   function spawnHealParticles() {
     for (let i = 0; i < 12; i += 1) {
       const angle = (i / 12) * Math.PI * 2;
@@ -2506,6 +2527,7 @@ html, body, #game { background: #1E1A18; }
       facing: Math.PI,
       attackCooldown: 0.4,
       moveCursor: 0,
+      lastMoveId: null,
       currentMove: null,
       hitFlash: 0,
       dead: false,
@@ -2554,9 +2576,18 @@ html, body, #game { background: #1E1A18; }
 
   function chooseBossMove(boss, distance) {
     const moves = boss.def.moves.filter((move) => !move.phase || move.phase <= boss.phase);
-    const move = moves[boss.moveCursor % moves.length];
-    boss.moveCursor = (boss.moveCursor + 1) % moves.length;
+    const previousMoveId = boss.lastMoveId || boss.currentMove?.id || null;
+    let candidates = moves;
+    if (boss.type === 'bachHo') {
+      const preferredIds = distance <= 170 ? ['clawCombo', 'springRoar'] : ['bambooDash', 'fairShadow'];
+      const preferred = moves.filter((move) => preferredIds.includes(move.id) && move.id !== previousMoveId);
+      candidates = preferred.length > 0 ? preferred : moves.filter((move) => move.id !== previousMoveId);
+      if (candidates.length === 0) candidates = moves;
+    }
+    const move = candidates[boss.moveCursor % candidates.length];
+    boss.moveCursor = (boss.moveCursor + 1) % candidates.length;
     boss.currentMove = move;
+    boss.lastMoveId = move.id;
     boss.state = 'WINDUP';
     boss.stateTime = 0;
     boss.aimAngle = Math.atan2(player.y - boss.y, player.x - boss.x);
@@ -2584,7 +2615,9 @@ html, body, #game { background: #1E1A18; }
     const targetX = Number.isFinite(boss.targetX) ? boss.targetX : player.x;
     const targetY = Number.isFinite(boss.targetY) ? boss.targetY : player.y;
     const angle = Number.isFinite(boss.aimAngle) ? boss.aimAngle : Math.atan2(targetY - boss.y, targetX - boss.x);
-    const distance = boss.currentMove?.type === 'burrow' ? 0 : 110;
+    let distance = 110;
+    if (boss.currentMove?.type === 'burrow') distance = 0;
+    else if (boss.currentMove?.id === 'fairShadow') distance = 75;
     return {
       x: clamp(targetX - Math.cos(angle) * distance, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
       y: clamp(targetY - Math.sin(angle) * distance, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20),
@@ -2604,7 +2637,8 @@ html, body, #game { background: #1E1A18; }
     if (burrow.dustTimer <= 0) {
       const x = burrow.phase === 'underground' ? burrow.moundX : boss.x;
       const y = burrow.phase === 'underground' ? burrow.moundY : boss.y;
-      spawnDust(x, y, 2);
+      if (burrow.phase === 'underground') spawnBurrowSoil(x, y, 2);
+      else spawnDust(x, y, 2);
       burrow.dustTimer = 0.07;
     }
     if (burrow.phase === 'dive') {
@@ -2614,6 +2648,7 @@ html, body, #game { background: #1E1A18; }
         burrow.moundX = burrow.startX;
         burrow.moundY = burrow.startY;
         spawnDust(burrow.startX, burrow.startY, 14);
+        spawnBurrowSoil(burrow.startX, burrow.startY, 10);
       }
       return;
     }
@@ -2632,6 +2667,7 @@ html, body, #game { background: #1E1A18; }
         burrow.moundX = boss.x;
         burrow.moundY = boss.y;
         spawnDust(boss.x, boss.y, 18);
+        spawnBurrowSoil(boss.x, boss.y, 18);
         AudioEngine.noise(0.16, 0.07, 'lowpass', 300, 100);
       }
       return;
@@ -2643,6 +2679,7 @@ html, body, #game { background: #1E1A18; }
       slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius, life: 0.35, maxLife: 0.35, color: boss.def.eye });
       spawnSparks(boss.x, boss.y, boss.def.eye, 24);
       spawnDust(boss.x, boss.y, 20);
+      spawnBurrowSoil(boss.x, boss.y, 12);
       addScreenShake(14);
       AudioEngine.play('hit');
       if (Math.hypot(player.x - boss.x, player.y - boss.y) <= radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
@@ -2697,6 +2734,12 @@ html, body, #game { background: #1E1A18; }
     }
   }
 
+  function nudgeBossForward(boss, distance) {
+    boss.x += Math.cos(boss.facing) * distance;
+    boss.y += Math.sin(boss.facing) * distance;
+    collideWorld(boss, world);
+  }
+
   function performBossAttack(boss) {
     const move = boss.currentMove;
     if (!move) return;
@@ -2704,9 +2747,14 @@ html, body, #game { background: #1E1A18; }
     if (Number.isFinite(boss.aimAngle)) boss.facing = boss.aimAngle;
     if (move.type === 'arc') {
       const combo = move.id === 'clawCombo';
-      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing - (combo ? 0.18 : 0), arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: boss.def.eye });
-      if (playerInArc(boss, move.range, move.arc)) damagePlayer(move.damage, boss.x, boss.y);
-      if (combo) boss.pendingCombo = { time: 0.28, move };
+      const slashAngle = boss.facing + (combo ? -0.28 : 0);
+      if (combo) nudgeBossForward(boss, 22);
+      slashEffects.push({ x: boss.x, y: boss.y, angle: slashAngle, arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: boss.def.eye, sweep: combo ? 1 : 0 });
+      if (playerInArc(boss, move.range, move.arc, slashAngle)) damagePlayer(move.damage, boss.x, boss.y);
+      if (combo) {
+        boss.pendingCombo = { time: 0.28, move };
+        AudioEngine.play('slash');
+      }
     } else if (move.type === 'line') {
       slashEffects.push({ kind: 'line', x: boss.x, y: boss.y, angle: boss.facing, length: move.length, width: move.width, life: 0.22, maxLife: 0.22, color: boss.def.eye });
       const dx = player.x - boss.x;
@@ -2798,20 +2846,22 @@ html, body, #game { background: #1E1A18; }
     } else if (move.type === 'summon') {
       summonBossMinions(boss, move);
     } else if (move.type === 'circle') {
-      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius, life: 0.30, maxLife: 0.30, color: boss.def.eye });
+      const windRoar = Boolean(move.push);
+      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius, life: 0.30, maxLife: 0.30, color: windRoar ? '#5EA69A' : boss.def.eye });
+      if (windRoar) {
+        slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: (move.radius || 120) + 30, life: 0.35, maxLife: 0.35, color: '#5EA69A' });
+        AudioEngine.play('boss');
+        AudioEngine.noise(0.18, 0.08, 'bandpass', 700, 240);
+      }
       const distance = Math.hypot(player.x - boss.x, player.y - boss.y);
       if (distance <= move.radius + player.r) {
         const hit = move.push ? damagePlayer(move.damage) : damagePlayer(move.damage, boss.x, boss.y);
         if (move.push && hit) {
           const angle = distance > 0.001 ? Math.atan2(player.y - boss.y, player.x - boss.x) : boss.facing + Math.PI;
-          player.x += Math.cos(angle) * 110;
-          player.y += Math.sin(angle) * 110;
-          player.x = clamp(player.x, player.r, world.width - player.r);
-          player.y = clamp(player.y, player.r, world.height - player.r);
-          collideWorld(player, world);
-          slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius + 30, life: 0.35, maxLife: 0.35, color: '#5EA69A' });
+          player.knockbackX = Math.cos(angle) * 1100;
+          player.knockbackY = Math.sin(angle) * 1100;
+          player.knockbackTimer = 0.20;
           spawnDust(player.x, player.y, 12);
-          AudioEngine.noise(0.18, 0.08, 'bandpass', 700, 240);
         }
       }
     }
@@ -2887,8 +2937,11 @@ html, body, #game { background: #1E1A18; }
         boss.pendingCombo.time -= dt * actionSpeed;
         if (boss.pendingCombo.time <= 0) {
           const comboMove = boss.pendingCombo.move;
-          slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing + 0.22, arc: comboMove.arc, range: comboMove.range, life: 0.20, maxLife: 0.20, color: boss.def.eye });
-          if (playerInArc(boss, comboMove.range, comboMove.arc)) damagePlayer(comboMove.damage, boss.x, boss.y);
+          const comboAngle = boss.facing + 0.28;
+          nudgeBossForward(boss, 22);
+          slashEffects.push({ x: boss.x, y: boss.y, angle: comboAngle, arc: comboMove.arc, range: comboMove.range, life: 0.20, maxLife: 0.20, color: boss.def.eye, sweep: -1 });
+          if (playerInArc(boss, comboMove.range, comboMove.arc, comboAngle)) damagePlayer(comboMove.damage, boss.x, boss.y);
+          AudioEngine.play('slash');
           boss.pendingCombo = null;
         }
       }
@@ -2903,12 +2956,21 @@ html, body, #game { background: #1E1A18; }
           if (playerInArc(boss, range, Math.PI * 0.7)) damagePlayer(move.damage, boss.x, boss.y);
         }
       }
-      if (move.type === 'lunge' && boss.stateTime <= move.active) {
-        const step = (move.distance / move.active) * dt * actionSpeed;
+      if (move.type === 'lunge' && (boss.stateTime <= move.active || (move.id === 'bambooDash' && boss.stateTime - dt * actionSpeed < move.active))) {
+        let step = (move.distance / move.active) * dt * actionSpeed;
+        let lungeSpeed = move.distance / move.active;
+        if (move.id === 'bambooDash') {
+          const progress = clamp(boss.stateTime / move.active, 0, 1);
+          const previousProgress = clamp((boss.stateTime - dt * actionSpeed) / move.active, 0, 1);
+          const speedAt = (value) => 0.4 + 2.4 * value * (1 - value);
+          const speedIntegral = (value) => 0.4 * value + 1.2 * value * value - 0.8 * value * value * value;
+          step = move.distance * (speedIntegral(progress) - speedIntegral(previousProgress)) / 0.8;
+          lungeSpeed = (move.distance / move.active) * speedAt(progress) / 0.8;
+        }
         const lungeStartX = boss.x;
         const lungeStartY = boss.y;
-        boss.velocityX = boss.lungeDirX * (move.distance / move.active);
-        boss.velocityY = boss.lungeDirY * (move.distance / move.active);
+        boss.velocityX = boss.lungeDirX * lungeSpeed;
+        boss.velocityY = boss.lungeDirY * lungeSpeed;
         boss.x += boss.lungeDirX * step;
         boss.y += boss.lungeDirY * step;
         const lungeEndX = boss.x;
@@ -2939,6 +3001,9 @@ html, body, #game { background: #1E1A18; }
         if (!boss.lungeHit && Math.hypot(player.x - boss.x, player.y - boss.y) < boss.r + player.r + 12) {
           damagePlayer(move.damage, boss.x, boss.y);
           boss.lungeHit = true;
+          if (move.id === 'bambooDash') {
+            slashEffects.push({ x: player.x, y: player.y, angle: boss.facing + Math.PI / 2, arc: Math.PI * 0.8, range: 36, life: 0.22, maxLife: 0.22, color: '#B83227', sweep: -1 });
+          }
         }
       }
       if (boss.stateTime >= move.active) {
@@ -3349,12 +3414,12 @@ html, body, #game { background: #1E1A18; }
     collideWorld(enemy, world);
   }
 
-  function playerInArc(enemy, range, arc) {
+  function playerInArc(enemy, range, arc, angle = enemy.facing) {
     const dx = player.x - enemy.x;
     const dy = player.y - enemy.y;
     const distance = Math.hypot(dx, dy);
     if (distance > range + player.r) return false;
-    return Math.abs(wrapAngle(Math.atan2(dy, dx) - enemy.facing)) <= arc / 2;
+    return Math.abs(wrapAngle(Math.atan2(dy, dx) - angle)) <= arc / 2;
   }
 
   function beginEnemyWindup(enemy) {
@@ -4406,6 +4471,9 @@ html, body, #game { background: #1E1A18; }
     player.moving = false;
     player.velocityX = 0;
     player.velocityY = 0;
+    player.knockbackX = 0;
+    player.knockbackY = 0;
+    player.knockbackTimer = 0;
     for (const button of touchButtons) button.classList.remove('pressed');
   }
 
@@ -4738,6 +4806,25 @@ html, body, #game { background: #1E1A18; }
     }
   }
 
+  function updatePlayerKnockback(dt) {
+    if (player.knockbackTimer <= 0) return;
+    const step = Math.min(dt, player.knockbackTimer);
+    const nextTimer = Math.max(0, player.knockbackTimer - step);
+    const decay = player.knockbackTimer > 0 ? nextTimer / player.knockbackTimer : 0;
+    const nextX = player.knockbackX * decay;
+    const nextY = player.knockbackY * decay;
+    player.x += (player.knockbackX + nextX) * 0.5 * step;
+    player.y += (player.knockbackY + nextY) * 0.5 * step;
+    player.knockbackX = nextX;
+    player.knockbackY = nextY;
+    player.knockbackTimer = nextTimer < 0.000001 ? 0 : nextTimer;
+    if (player.knockbackTimer <= 0) {
+      player.knockbackX = 0;
+      player.knockbackY = 0;
+    }
+    collideWorld(player, world);
+  }
+
   function updatePlayer(dt) {
     player.hitInvuln = Math.max(0, player.hitInvuln - dt);
     player.hitFlash = Math.max(0, player.hitFlash - dt);
@@ -4780,7 +4867,8 @@ html, body, #game { background: #1E1A18; }
     player.velocityY = moveY * speed * speedFactor * mudFactor;
     player.x += player.velocityX * dt;
     player.y += player.velocityY * dt;
-    player.moving = Math.hypot(player.velocityX, player.velocityY) > 5;
+    updatePlayerKnockback(dt);
+    player.moving = Math.hypot(player.velocityX + player.knockbackX, player.velocityY + player.knockbackY) > 5;
 
     if (player.moving && (!action || action.type === 'heal' || action.phase === 'recovery')) {
       player.runTime += dt;
@@ -5380,6 +5468,93 @@ html, body, #game { background: #1E1A18; }
     ctx.restore();
   }
 
+  function drawBurrowHole(x, y, radiusX, radiusY) {
+    ctx.save();
+    ctx.fillStyle = '#17110E';
+    ctx.beginPath();
+    ctx.ellipse(x, y, radiusX, radiusY, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#2B1B17';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(94, 70, 50, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, y, radiusX + 4, radiusY + 3, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBurrowTrail(startX, startY, endX, endY) {
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const length = Math.hypot(dx, dy);
+    if (length < 1) return;
+    const dirX = dx / length;
+    const dirY = dy / length;
+    const sideX = -dirY;
+    const sideY = dirX;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#3E2C1E';
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+    ctx.strokeStyle = '#5E4632';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+    ctx.strokeStyle = '#2B1B17';
+    ctx.lineWidth = 2;
+    for (let i = 1; i <= 5; i += 1) {
+      const progress = i / 6;
+      const x = startX + dx * progress;
+      const y = startY + dy * progress;
+      const side = (i % 2 ? 1 : -1) * 10;
+      ctx.beginPath();
+      ctx.moveTo(x + sideX * side, y + sideY * side);
+      ctx.lineTo(x + dirX * 8 + sideX * (side + 5), y + dirY * 8 + sideY * (side + 5));
+      ctx.lineTo(x + dirX * 14 + sideX * side, y + dirY * 14 + sideY * side);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBurrowMound(x, y) {
+    const shakeX = Math.sin(worldTime * 19 + x * 0.03) * 1.5;
+    const shakeY = Math.cos(worldTime * 17 + y * 0.02) * 1.2;
+    ctx.save();
+    ctx.translate(shakeX, shakeY);
+    ctx.fillStyle = '#5E4632';
+    ctx.strokeStyle = '#2B1B17';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x - 30, y + 12);
+    ctx.quadraticCurveTo(x - 26, y - 20, x, y - 28);
+    ctx.quadraticCurveTo(x + 26, y - 20, x + 30, y + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    const clods = [
+      [-15, 2, 10, 7, '#3E2C1E'],
+      [2, -10, 12, 8, '#5E4632'],
+      [17, 4, 9, 6, '#3E2C1E'],
+      [-2, 9, 11, 6, '#5E4632']
+    ];
+    for (const [dx, dy, rx, ry, color] of clods) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x + dx, y + dy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function drawBurrowGround(boss) {
     const burrow = boss.burrow;
     const move = boss.currentMove;
@@ -5396,38 +5571,25 @@ html, body, #game { background: #1E1A18; }
       ctx.lineWidth = 3;
       ctx.stroke();
     }
-    if (burrow.phase === 'dive') {
-      const progress = clamp(burrow.time / (move.diveTime || 0.25), 0, 1);
-      ctx.fillStyle = 'rgba(74, 55, 38, 0.72)';
+    if (burrow.phase === 'underground') {
+      drawBurrowTrail(burrow.startX, burrow.startY, burrow.moundX, burrow.moundY);
+      drawBurrowMound(burrow.moundX, burrow.moundY);
+    }
+    const diveProgress = clamp(burrow.time / (move.diveTime || 0.25), 0, 1);
+    const entryRadius = burrow.phase === 'dive' ? 18 + diveProgress * 14 : 32;
+    drawBurrowHole(burrow.startX, burrow.startY, entryRadius, entryRadius * 0.38);
+    if (burrow.phase === 'emerge') {
+      const exitProgress = clamp(burrow.time / (move.emergeTime || 0.35), 0, 1);
+      const exitRadius = 18 + exitProgress * 16;
+      drawBurrowHole(burrow.targetX, burrow.targetY, exitRadius, exitRadius * 0.38);
+      ctx.save();
+      ctx.globalAlpha = (1 - exitProgress) * 0.5;
+      ctx.strokeStyle = '#5E4632';
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.ellipse(burrow.startX, burrow.startY + 18, 28 + progress * 12, 10 + progress * 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#2B1B17';
-      ctx.lineWidth = 3;
+      ctx.ellipse(burrow.targetX, burrow.targetY, 30 + exitProgress * 55, 12 + exitProgress * 20, 0, 0, Math.PI * 2);
       ctx.stroke();
-    } else {
-      const x = burrow.phase === 'underground' ? burrow.moundX : boss.x;
-      const y = burrow.phase === 'underground' ? burrow.moundY : boss.y;
-      ctx.fillStyle = 'rgba(74, 55, 38, 0.78)';
-      ctx.beginPath();
-      ctx.ellipse(x, y + 14, 26, 10, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#2B1B17';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(200, 170, 120, 0.55)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(x, y + 12, 34 + Math.sin(worldTime * 8) * 4, 13, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeStyle = '#2B1B17';
-      for (const [dx, dy] of [[-18, -2], [0, -8], [17, 0]]) {
-        ctx.beginPath();
-        ctx.moveTo(x + dx, y + dy);
-        ctx.lineTo(x + dx + 5, y + dy + 7);
-        ctx.lineTo(x + dx + 2, y + dy + 13);
-        ctx.stroke();
-      }
+      ctx.restore();
     }
     ctx.restore();
   }
@@ -5592,8 +5754,26 @@ html, body, #game { background: #1E1A18; }
 
   function drawBossTelegraph() {
     const boss = world.boss;
-    if (!boss || boss.dead || boss.state !== 'WINDUP' || !boss.currentMove) return;
+    if (!boss || boss.dead || !boss.currentMove) return;
     const move = boss.currentMove;
+    const landingWarning = boss.state === 'ATTACK' && boss.attackDelay > 0 && move.id === 'fairShadow';
+    if (landingWarning) {
+      const remaining = clamp(boss.attackDelay / 0.30, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 0.55 + (1 - remaining) * 0.35;
+      ctx.fillStyle = 'rgba(184, 50, 39, 0.24)';
+      ctx.strokeStyle = '#B83227';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(boss.x, boss.y);
+      ctx.arc(boss.x, boss.y, move.range || 105, boss.facing - Math.PI * 0.35, boss.facing + Math.PI * 0.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    if (boss.state !== 'WINDUP') return;
     const progress = clamp(boss.stateTime / move.telegraph, 0, 1);
     ctx.save();
     ctx.globalAlpha = 0.45 + progress * 0.45;
@@ -6227,7 +6407,16 @@ html, body, #game { background: #1E1A18; }
       ctx.globalAlpha = effect.color ? alpha * 0.72 : 1;
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(effect.x, effect.y, effect.range, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
+      if (effect.sweep) {
+        const progress = 1 - alpha;
+        const start = effect.angle - effect.arc / 2;
+        const end = effect.angle + effect.arc / 2;
+        const from = effect.sweep > 0 ? start : end;
+        const to = effect.sweep > 0 ? end : start;
+        ctx.arc(effect.x, effect.y, effect.range, from, from + (to - from) * progress, effect.sweep < 0);
+      } else {
+        ctx.arc(effect.x, effect.y, effect.range, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
+      }
       ctx.stroke();
       if (!effect.color) {
         ctx.strokeStyle = `rgba(244, 196, 48, ${alpha * 0.38})`;
