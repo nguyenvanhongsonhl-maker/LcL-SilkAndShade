@@ -1161,7 +1161,7 @@ html, body, #game { background: #1E1A18; }
     goat: { void: '#1E1A18', floor: '#CFC5B1', floorAlt: '#C1B59E', floorDark: '#AB9E86', path: '#C49F52', grout: '#1E1A18', moss: '#1E3A34', mossLight: '#5EA69A', wallTop: '#1C342F', wallFront: '#5E2821', wallEdge: '#9C8B72', accent: '#D93829', accent2: '#E699A8' }
   });
 
-  const ACTIVE_STAGE_LIMIT = 9;
+  const ACTIVE_STAGE_LIMIT = 12;
 
   function makeLinearFloors(arena) {
     const floors = [
@@ -1313,16 +1313,26 @@ html, body, #game { background: #1E1A18; }
         enemies: [{ type: 'cungThu', x: 900, y: 700 }, { type: 'gaTrong', x: 1900, y: 650 }, { type: 'cungThu', x: 2250, y: 800 }, { type: 'gaTrong', x: 2850, y: 700 }],
         pillars: [{ x: 3650, y: 400, r: 32 }, { x: 3650, y: 960, r: 32 }, { x: 4370, y: 400, r: 32 }, { x: 4370, y: 960, r: 32 }]
       }],
-      [10, 'TUẤT', 'Chó', 'Cổng Thành Đá Ong', 'Lang Khuyển Hộ Thành', 'langKhuyen', 'dog', 1040, 840],
-      [11, 'HỢI', 'Lợn', 'Chợ Phiên Lợn Âm Dương', 'Hỏa Trư Phú Quý', 'hoaTru', 'pig', 1060, 840],
-      [12, 'MÙI', 'Dê', 'Điện Xuân Trống Đồng', 'Dương Vương Đinh Mùi 2027', 'duongVuong', 'goat', 1080, 860]
+      [10, 'TUẤT', 'Chó', 'Cổng Thành Đá Ong', 'Lang Khuyển Hộ Thành', 'langKhuyen', 'dog', 1040, 840, {
+        enemies: [{ type: 'cauVei', x: 850, y: 650 }, { type: 'linhDuoc', x: 1050, y: 750 }, { type: 'cauVei', x: 2100, y: 650 }, { type: 'linhDuoc', x: 2300, y: 750 }, { type: 'cauVei', x: 2850, y: 700 }, { type: 'linhDuoc', x: 3050, y: 800 }],
+        pillars: [{ x: 3650, y: 400, r: 36 }, { x: 3650, y: 960, r: 36 }, { x: 4390, y: 400, r: 36 }, { x: 4390, y: 960, r: 36 }]
+      }],
+      [11, 'HỢI', 'Lợn', 'Chợ Phiên Lợn Âm Dương', 'Hỏa Trư Phú Quý', 'hoaTru', 'pig', 1060, 840, {
+        enemies: [{ type: 'truHoa', x: 900, y: 700 }, { type: 'boLua', x: 1900, y: 650 }, { type: 'truHoa', x: 2250, y: 800 }, { type: 'boLua', x: 2850, y: 700 }],
+        pillars: [{ x: 3650, y: 400, r: 32 }, { x: 3650, y: 960, r: 32 }, { x: 4410, y: 400, r: 32 }, { x: 4410, y: 960, r: 32 }],
+        traps: [{ type: 'fire', x: 1660, y: 500, w: 140, h: 100 }, { type: 'fire', x: 2700, y: 800, w: 140, h: 100 }]
+      }],
+      [12, 'MÙI', 'Dê', 'Điện Xuân Trống Đồng', 'Dương Vương Đinh Mùi 2027', 'duongVuong', 'goat', 1080, 860, {
+        enemies: [{ type: 'lanCon', x: 900, y: 700 }, { type: 'lanCon', x: 2850, y: 700 }],
+        pillars: [{ x: 3650, y: 400, r: 30 }, { x: 3650, y: 980, r: 30 }, { x: 4430, y: 400, r: 30 }, { x: 4430, y: 980, r: 30 }]
+      }]
     ].map(([id, animal, animalName, name, bossName, bossType, theme, w, h, extra = {}]) => makeStageShell({
       id, animal, animalName, name, bossName, bossType, theme,
       width: 3500 + w + 100, height: 1400,
       arena: { x: 3500, y: 260, w, h }, triggerX: 3550,
       bonfire: { x: 2500, y: 700, r: 75 }, chest: { x: 1240, y: 220, r: 55 },
       ...extra,
-      available: id <= 9, batch: id <= 6 ? 2 : id <= 9 ? 3 : 4
+      available: id <= 12, batch: id <= 6 ? 2 : id <= 9 ? 3 : 4
     }))
   ]);
 
@@ -1371,6 +1381,21 @@ html, body, #game { background: #1E1A18; }
       { type: 'basket', x: 420, y: 520 }, { type: 'basket', x: 760, y: 880 },
       { type: 'basket', x: 1450, y: 520 }, { type: 'basket', x: 2100, y: 900 },
       { type: 'basket', x: 2750, y: 520 }, { type: 'basket', x: 3200, y: 900 }
+    ],
+    10: [
+      { type: 'pot', x: 420, y: 520 }, { type: 'firecracker', x: 760, y: 880 },
+      { type: 'pot', x: 1450, y: 520 }, { type: 'firecracker', x: 2100, y: 900 },
+      { type: 'pot', x: 2750, y: 520 }, { type: 'firecracker', x: 3200, y: 900 }
+    ],
+    11: [
+      { type: 'firecracker', x: 420, y: 520 }, { type: 'pot', x: 760, y: 880 },
+      { type: 'firecracker', x: 1450, y: 520 }, { type: 'pot', x: 2100, y: 900 },
+      { type: 'firecracker', x: 2750, y: 520 }, { type: 'pot', x: 3200, y: 900 }
+    ],
+    12: [
+      { type: 'firecracker', x: 420, y: 520 }, { type: 'firecracker', x: 760, y: 880 },
+      { type: 'firecracker', x: 1450, y: 520 }, { type: 'firecracker', x: 2100, y: 900 },
+      { type: 'firecracker', x: 2750, y: 520 }, { type: 'firecracker', x: 3200, y: 900 }
     ]
   });
 
@@ -1397,7 +1422,12 @@ html, body, #game { background: #1E1A18; }
     khiDa: { name: 'Khỉ Đá Ném Quả', hp: 70, speed: 100, reward: 65, radius: 16, aggro: 410, attackRange: 320, preferredMin: 190, preferredMax: 300, telegraph: 0.78, damage: 20, recover: 0.85, projectileSpeed: 180, projectileKind: 'bomb', explode: true, ranged: true, color: '#8C7E69', armor: '#D8B77A' },
     hauBinh: { name: 'Hầu Binh Gậy Ngắn', hp: 90, speed: 145, reward: 70, radius: 16, aggro: 370, attackRange: 105, telegraph: 0.48, damage: 20, recover: 0.60, length: 95, width: 30, attackStyle: 'lunge', lungeDistance: 95, spin: true, color: '#8C2318', armor: '#F4C430' },
     cungThu: { name: 'Cung Thủ Lông Sắt', hp: 60, speed: 100, reward: 60, radius: 15, aggro: 420, attackRange: 340, preferredMin: 220, preferredMax: 330, telegraph: 0.65, damage: 16, recover: 0.75, projectileSpeed: 240, projectileKind: 'feather', projectileCount: 3, spread: 0.12, ranged: true, color: '#D8B77A', armor: '#8C2318' },
-    gaTrong: { name: 'Gà Trống Húc', hp: 110, speed: 165, reward: 75, radius: 18, aggro: 410, attackRange: 170, telegraph: 0.55, damage: 26, recover: 0.75, length: 160, width: 38, attackStyle: 'lunge', lungeDistance: 160, color: '#F4C430', armor: '#B83227' }
+    gaTrong: { name: 'Gà Trống Húc', hp: 110, speed: 165, reward: 75, radius: 18, aggro: 410, attackRange: 170, telegraph: 0.55, damage: 26, recover: 0.75, length: 160, width: 38, attackStyle: 'lunge', lungeDistance: 160, color: '#F4C430', armor: '#B83227' },
+    cauVei: { name: 'Cẩu Vệ Binh', hp: 105, speed: 135, reward: 70, radius: 17, aggro: 370, attackRange: 75, telegraph: 0.55, damage: 22, recover: 0.70, arc: 110 * Math.PI / 180, range: 65, attackStyle: 'melee', guard: true, color: '#9E4B35', armor: '#F4C430' },
+    linhDuoc: { name: 'Lính Đuốc', hp: 85, speed: 130, reward: 65, radius: 16, aggro: 370, attackRange: 105, telegraph: 0.55, damage: 20, recover: 0.70, length: 100, width: 30, attackStyle: 'lunge', lungeDistance: 100, fireTrail: true, color: '#9E4B35', armor: '#F4C430' },
+    truHoa: { name: 'Trư Hỏa', hp: 160, speed: 70, reward: 90, radius: 22, aggro: 340, attackRange: 90, telegraph: 0.85, damage: 28, recover: 1.00, arc: 180 * Math.PI / 180, range: 82, attackStyle: 'melee', groundPound: true, color: '#B83227', armor: '#F4C430' },
+    boLua: { name: 'Bọ Lửa', hp: 45, speed: 190, reward: 55, radius: 13, aggro: 410, attackRange: 62, telegraph: 0.50, damage: 30, recover: 0.50, arc: 100 * Math.PI / 180, range: 55, attackStyle: 'melee', deathEffect: 'explosion', color: '#F4C430', armor: '#B83227' },
+    lanCon: { name: 'Lân Con Pháo', hp: 50, speed: 170, reward: 40, radius: 14, aggro: 410, attackRange: 70, telegraph: 0.40, damage: 16, recover: 0.50, arc: 105 * Math.PI / 180, range: 60, attackStyle: 'melee', deathEffect: 'firework', color: '#F4C430', armor: '#B83227' }
   });
   const ENEMY_TYPES = ENEMY_DEFS;
 
@@ -1539,9 +1569,37 @@ html, body, #game { background: #1E1A18; }
         { id: 'dawnCrow', type: 'dawnCrow', telegraph: 0.90, active: 0.25, recover: 1.10, damage: 30, radius: 170, count: 8, speed: 140, projectileKind: 'sun', phase: 2 }
       ]
     },
-    langKhuyen: makeFutureBossDef('Lang Khuyển Hộ Thành', 1400, 36, 760, '#9E4B35', '#F4C430'),
-    hoaTru: makeFutureBossDef('Hỏa Trư Phú Quý', 1500, 40, 800, '#B83227', '#F4C430'),
-    duongVuong: makeFutureBossDef('Dương Vương Đinh Mùi 2027', 1800, 40, 1200, '#D99B26', '#B83227', true)
+    langKhuyen: {
+      name: 'Lang Khuyển Hộ Thành', hp: 1400, radius: 36, reward: 760, speed: 130,
+      color: '#9E4B35', bronze: '#F4C430', eye: '#F4C430', weapon: 'claw',
+      moves: [
+        { id: 'huntBite', type: 'lunge', telegraph: 0.55, active: 0.18, recover: 0.55, damage: 28, distance: 260, doubleLunge: true },
+        { id: 'houndSummon', type: 'summon', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 0, count: 2, summon: 'cauVei', summonCount: 2 },
+        { id: 'clawWaves', type: 'clawWaves', telegraph: 0.75, active: 0.25, recover: 0.90, damage: 24, phase: 2 }
+      ]
+    },
+    hoaTru: {
+      name: 'Hỏa Trư Phú Quý', hp: 1500, radius: 40, reward: 800, speed: 95,
+      color: '#B83227', bronze: '#F4C430', eye: '#F4C430', weapon: 'axe',
+      moves: [
+        { id: 'yinYang', type: 'yinYang', telegraph: 0.75, active: 0.25, recover: 0.85, damage: 18 },
+        { id: 'lavaSlam', type: 'skySlam', telegraph: 0.80, active: 0.75, recover: 1.00, damage: 34, radius: 170, lavaRing: true },
+        { id: 'marketSplit', type: 'lunge', telegraph: 0.72, active: 0.30, recover: 1.00, damage: 32, distance: 500, fireTrail: true, phase: 2 }
+      ]
+    },
+    duongVuong: {
+      name: 'Dương Vương Đinh Mùi 2027', hp: 1800, radius: 40, reward: 1200, speed: 120,
+      color: '#D99B26', bronze: '#F4C430', eye: '#B83227', weapon: 'staff',
+      phaseThresholds: [0.65, 0.35],
+      moves: [
+        { id: 'fireworkRain', type: 'rain', telegraph: 0.75, active: 0.20, recover: 0.85, damage: 24, count: 6, radius: 48, rainKind: 'firework' },
+        { id: 'hornZigzag', type: 'lunge', telegraph: 0.65, active: 0.45, recover: 0.65, damage: 28, distance: 360, zigzag: true, petalTrail: true },
+        { id: 'lanternSpiral', type: 'volley', telegraph: 0.70, active: 0.20, recover: 1.00, damage: 18, count: 10, radial: true, spiral: true, speed: 170, projectileKind: 'lantern', phase: 2 },
+        { id: 'lionSummon', type: 'summon', telegraph: 0.80, active: 0.20, recover: 0.90, damage: 0, count: 2, summon: 'lanCon', summonCount: 2, phase: 2 },
+        { id: 'bellRings', type: 'bellRings', telegraph: 0.85, active: 0.30, recover: 1.00, damage: 26, phase: 3 },
+        { id: 'royalFinale', type: 'finale', telegraph: 0.90, active: 0.30, recover: 1.00, damage: 24, phase: 3 }
+      ]
+    }
   });
   const BOSS_DEFS = Object.freeze({ ...BOSS_DEFS_BASE, ...TET_BOSS_DEFS, ...FUTURE_BOSS_DEFS });
 
@@ -2064,6 +2122,15 @@ html, body, #game { background: #1E1A18; }
     gaTrong: makeCreatureMatrix(20, 20, { body: 'Y', accent: 'R', eye: 'E', style: 'bird' })
   };
   Object.assign(ENEMY_MATRICES, BATCH_THREE_ENEMY_MATRICES);
+
+  const BATCH_FOUR_ENEMY_MATRICES = {
+    cauVei: makeCreatureMatrix(20, 18, { body: 'R', accent: 'S', eye: 'E', style: 'beast' }),
+    linhDuoc: makeCreatureMatrix(18, 20, { body: 'R', accent: 'Y', eye: 'W', style: 'beast' }),
+    truHoa: makeCreatureMatrix(22, 20, { body: 'R', accent: 'Y', eye: 'E', style: 'ox' }),
+    boLua: makeCreatureMatrix(16, 16, { body: 'Y', accent: 'R', eye: 'K', style: 'beast' }),
+    lanCon: makeCreatureMatrix(20, 18, { body: 'Y', accent: 'R', eye: 'E', style: 'tiger' })
+  };
+  Object.assign(ENEMY_MATRICES, BATCH_FOUR_ENEMY_MATRICES);
 
   const TET_BOSS_PALETTES = {
     thuVuong: { A: '#2E6F65', D: '#1E4D45', B: '#5EA69A', S: '#F4C430', E: '#B83227', K: '#1E1A18' },
@@ -2825,6 +2892,13 @@ html, body, #game { background: #1E1A18; }
         y: arena.y + 70 + Math.random() * Math.max(1, arena.h - 140)
       };
     }) : null;
+    boss.finaleTargets = move.type === 'finale' ? Array.from({ length: 4 }, () => {
+      const arena = world.bossArena;
+      return {
+        x: arena.x + 70 + Math.random() * Math.max(1, arena.w - 140),
+        y: arena.y + 70 + Math.random() * Math.max(1, arena.h - 140)
+      };
+    }) : null;
     if (boss.type === 'bachHo' && move.id === 'zigZagPounce') prepareZigZagPounce(boss, move);
     if (boss.type === 'bachHo' && move.id === 'bambooAmbush') prepareBambooAmbush(boss);
     if (move.circular) prepareCircularBossLunge(boss);
@@ -3247,12 +3321,12 @@ html, body, #game { background: #1E1A18; }
     return forward > 0 && forward <= length + player.r && side <= width / 2 + player.r;
   }
 
-  function spawnBossProjectile(boss, angle, speed, kind, damage) {
+  function spawnBossProjectile(boss, angle, speed, kind, damage, offsetX = 0, offsetY = 0) {
     projectiles.push({
-      kind, x: boss.x + Math.cos(angle) * 24, y: boss.y + Math.sin(angle) * 24,
+      kind, x: boss.x + Math.cos(angle) * 24 + offsetX, y: boss.y + Math.sin(angle) * 24 + offsetY,
       vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
       r: 7, damage, life: 3, rotation: 0, explode: kind === 'lantern',
-      spin: kind === 'windBlade' ? 8 : kind === 'lightning' ? 4 : kind === 'sun' ? 2 : 0
+      spin: kind === 'windBlade' ? 8 : kind === 'lightning' ? 4 : kind === 'sun' ? 2 : kind === 'claw' ? 6 : 0
     });
   }
 
@@ -3329,7 +3403,9 @@ html, body, #game { background: #1E1A18; }
         spawnDust(boss.x, boss.y, 20);
         addScreenShake(14);
         AudioEngine.play('hit');
-        if (Math.hypot(player.x - boss.x, player.y - boss.y) <= radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
+        if (move.lavaRing) {
+          spawnHazard({ type: 'expandingRing', x: boss.x, y: boss.y, radius: 35, expandSpeed: 220, ringWidth: 28, life: 1.10, damage: move.damage, color: '#F4C430' });
+        } else if (Math.hypot(player.x - boss.x, player.y - boss.y) <= radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
       }
     }
     if (progress >= 1) {
@@ -3391,6 +3467,8 @@ html, body, #game { background: #1E1A18; }
       boss.fireTimer = 0;
       boss.spinTimer = 0;
       boss.fireVolleyDone = false;
+      boss.zigzagTurned = false;
+      boss.lungeCount = 0;
       if (move.circular) {
         if (!boss.circleAttack) prepareCircularBossLunge(boss);
       } else {
@@ -3399,8 +3477,9 @@ html, body, #game { background: #1E1A18; }
       spawnDust(boss.x, boss.y, 10);
     } else if (move.type === 'volley') {
       const count = move.count || 3;
+      const spiralBase = move.spiral ? (boss.spiralAngle || 0) : 0;
       for (let i = 0; i < count; i += 1) {
-        const angle = move.radial ? (i / count) * Math.PI * 2 : boss.facing + (i - (count - 1) / 2) * (move.spread || 0.18);
+        const angle = move.radial ? spiralBase + (i / count) * Math.PI * 2 : boss.facing + (i - (count - 1) / 2) * (move.spread || 0.18);
         projectiles.push({
           kind: move.projectileKind || 'arrow',
           x: boss.x + Math.cos(angle) * 24,
@@ -3415,6 +3494,7 @@ html, body, #game { background: #1E1A18; }
           spin: move.projectileKind === 'windBlade' ? 8 : move.projectileKind === 'lightning' ? 4 : 0
         });
       }
+      if (move.spiral) boss.spiralAngle = (boss.spiralAngle || 0) + 0.35;
       spawnSparks(boss.x, boss.y, boss.def.eye, 10);
       if (move.id === 'windBlades') {
         AudioEngine.play('boss');
@@ -3501,12 +3581,56 @@ html, body, #game { background: #1E1A18; }
         spawnHazard({
           type: 'burst', x: target.x, y: target.y, radius: move.radius || 52,
           life: 0.35, delay: index * 0.25, damage: move.damage,
-          color: move.rainKind === 'feather' ? '#F4C430' : boss.def.eye
+          color: move.rainKind === 'feather' ? '#F4C430' : move.rainKind === 'firework' ? (index % 2 ? '#B83227' : '#F4C430') : boss.def.eye
         });
-        if (move.rainKind === 'feather') {
-          spawnParticle({ kind: 'feather', x: target.x, y: target.y - 80, vx: 0, vy: 160, life: 0.45, size: 4, alpha: 0.8, color: '#F4C430' });
+        if (move.rainKind === 'feather' || move.rainKind === 'firework') {
+          spawnParticle({ kind: move.rainKind === 'feather' ? 'feather' : 'petal', x: target.x, y: target.y - 80, vx: 0, vy: 160, life: 0.45, size: 4, alpha: 0.8, color: move.rainKind === 'feather' ? '#F4C430' : index % 2 ? '#B83227' : '#F4C430' });
         }
       });
+    } else if (move.type === 'clawWaves') {
+      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: 130, life: 0.30, maxLife: 0.30, color: '#F4C430' });
+      if (Math.hypot(player.x - boss.x, player.y - boss.y) <= 130 + player.r) damagePlayer(move.damage, boss.x, boss.y);
+      const sideX = -Math.sin(boss.facing) * 36;
+      const sideY = Math.cos(boss.facing) * 36;
+      for (const side of [-1, 1]) {
+        for (const wave of [0, 1]) spawnBossProjectile(boss, boss.facing, 220 + wave * 40, 'claw', 18, sideX * side, sideY * side);
+      }
+      addScreenShake(10);
+      AudioEngine.play('boss');
+    } else if (move.type === 'yinYang') {
+      boss.yinYangAngle = (boss.yinYangAngle || 0) + 0.22;
+      for (let i = 0; i < 4; i += 1) {
+        spawnBossProjectile(boss, boss.facing + boss.yinYangAngle + i * 0.28, 180, 'fireball', move.damage);
+        spawnBossProjectile(boss, boss.facing - boss.yinYangAngle - i * 0.28, 180, 'sun', move.damage);
+      }
+      spawnSparks(boss.x, boss.y, '#F4C430', 14);
+      AudioEngine.play('boss');
+    } else if (move.type === 'bellRings') {
+      const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
+      const centerX = arena.x + arena.w / 2;
+      const centerY = arena.y + arena.h / 2;
+      for (let i = 0; i < 2; i += 1) spawnHazard({
+        type: 'expandingRing', x: centerX, y: centerY, radius: 35 + i * 55,
+        expandSpeed: 190, ringWidth: 24, life: 1.20, delay: i * 0.35,
+        damage: move.damage, color: '#F4C430'
+      });
+      slashEffects.push({ kind: 'circle', x: centerX, y: centerY, radius: 90, life: 0.35, maxLife: 0.35, color: '#F4C430' });
+      AudioEngine.play('boss');
+    } else if (move.type === 'finale') {
+      const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
+      const targets = boss.finaleTargets?.length ? boss.finaleTargets : Array.from({ length: 4 }, () => ({
+        x: arena.x + 80 + Math.random() * Math.max(1, arena.w - 160),
+        y: arena.y + 80 + Math.random() * Math.max(1, arena.h - 160)
+      }));
+      targets.forEach((target, index) => spawnHazard({
+        type: 'burst', x: target.x, y: target.y,
+        radius: 48, life: 0.35, delay: index * 0.25, damage: move.damage,
+        color: index % 2 ? '#B83227' : '#F4C430'
+      }));
+      for (let i = 0; i < 8; i += 1) spawnBossProjectile(boss, (boss.spiralAngle || 0) + (i / 8) * Math.PI * 2, 170, 'lantern', 18);
+      boss.spiralAngle = (boss.spiralAngle || 0) + 0.35;
+      addScreenShake(12);
+      AudioEngine.play('boss');
     } else if (move.type === 'fireY') {
       const angles = [boss.facing - 0.42, boss.facing, boss.facing + 0.42];
       let hit = false;
@@ -3699,6 +3823,20 @@ html, body, #game { background: #1E1A18; }
         const lungeEndX = boss.x;
         const lungeEndY = boss.y;
         collideWorld(boss, world);
+        if (move.zigzag && !boss.zigzagTurned && boss.stateTime >= move.active * 0.5) {
+          boss.facing += 0.65;
+          boss.lungeDirX = Math.cos(boss.facing);
+          boss.lungeDirY = Math.sin(boss.facing);
+          boss.zigzagTurned = true;
+          spawnDust(boss.x, boss.y, 8);
+        }
+        if (move.petalTrail) {
+          boss.petalTimer = (boss.petalTimer || 0) - dt;
+          if (boss.petalTimer <= 0) {
+            spawnParticle({ kind: 'petal', x: boss.x, y: boss.y, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, life: 0.55, size: 4, alpha: 0.75, color: Math.random() < 0.5 ? '#F2A7B5' : '#F4C430' });
+            boss.petalTimer = 0.08;
+          }
+        }
         if (move.lightningTrail) {
           boss.lightningTimer = (boss.lightningTimer || 0) - dt;
           if (boss.lightningTimer <= 0) {
@@ -3753,9 +3891,17 @@ html, body, #game { background: #1E1A18; }
         }
       }
       if (boss.stateTime >= move.active) {
-        boss.state = 'RECOVER';
-        boss.stateTime = 0;
-        boss.pendingCombo = null;
+        if (move.doubleLunge && (boss.lungeCount || 0) < 1) {
+          boss.lungeCount += 1;
+          boss.stateTime = 0;
+          boss.lungeHit = false;
+          boss.dustTimer = 0;
+          boss.attackDelay = 0.12;
+        } else {
+          boss.state = 'RECOVER';
+          boss.stateTime = 0;
+          boss.pendingCombo = null;
+        }
       }
     } else if (boss.state === 'RECOVER') {
       boss.stateTime += dt * actionSpeed;
@@ -4141,6 +4287,13 @@ html, body, #game { background: #1E1A18; }
       } else {
         enemy.deathTimer = 0.45;
         if (enemy.def.deathEffect === 'toxicPool') spawnHazard({ type: 'toxic', x: enemy.x, y: enemy.y, radius: 44, life: 3, damage: 10 });
+        if (enemy.def.deathEffect === 'explosion') spawnHazard({ type: 'burst', x: enemy.x, y: enemy.y, radius: 60, life: 0.35, damage: 20, color: '#F4C430' });
+        if (enemy.def.deathEffect === 'firework') {
+          for (let i = 0; i < 16; i += 1) {
+            const angle = Math.random() * Math.PI * 2;
+            spawnParticle({ kind: 'petal', x: enemy.x, y: enemy.y, vx: Math.cos(angle) * (40 + Math.random() * 70), vy: Math.sin(angle) * (40 + Math.random() * 70), life: 0.65, size: 4, alpha: 0.8, color: i % 3 === 0 ? '#B83227' : i % 3 === 1 ? '#F4C430' : '#5EA69A' });
+          }
+        }
         if (enemy.def.clone) {
           for (let i = 0; i < 14; i += 1) {
             const angle = Math.random() * Math.PI * 2;
@@ -4189,6 +4342,7 @@ html, body, #game { background: #1E1A18; }
     if (style === 'melee') {
       slashEffects.push({ x: enemy.x, y: enemy.y, angle: enemy.facing, arc: def.arc || Math.PI * 0.6, range: def.range || 62, life: 0.18, maxLife: 0.18, color: '#B83227' });
       if (playerInArc(enemy, def.range || 62, def.arc || Math.PI * 0.6)) damagePlayer(def.damage, enemy.x, enemy.y);
+      if (def.groundPound) spawnHazard({ type: 'expandingRing', x: enemy.x, y: enemy.y, radius: 28, expandSpeed: 160, ringWidth: 24, life: 0.9, damage: 16, color: '#F4C430' });
     } else if (style === 'line' || style === 'lunge') {
       const length = def.length || def.lungeDistance || 145;
       const width = def.width || 36;
@@ -4197,6 +4351,7 @@ html, body, #game { background: #1E1A18; }
         enemy.x += Math.cos(enemy.facing) * length * 0.35;
         enemy.y += Math.sin(enemy.facing) * length * 0.35;
         collideWorld(enemy, world);
+        if (def.fireTrail) spawnHazard({ type: 'fire', x: enemy.x, y: enemy.y, radius: 26, life: 2, damage: 10, color: '#F4C430' });
       }
       const dx = player.x - enemy.x;
       const dy = player.y - enemy.y;
@@ -4301,7 +4456,13 @@ html, body, #game { background: #1E1A18; }
             spawnSparks(enemy.x, enemy.y, '#F4C430', 8);
           }
         }
-        if (def.stationary) {
+        if (def.guard) {
+          const ally = world.enemies.find((other) => other !== enemy && !other.dead && other.def.ranged && Math.hypot(other.x - enemy.x, other.y - enemy.y) < 240);
+          const allyDistance = ally ? Math.hypot(ally.x - enemy.x, ally.y - enemy.y) : 0;
+          if (ally && allyDistance > 110) moveEnemy(enemy, ally.x - enemy.x, ally.y - enemy.y, def.speed, dt);
+          else if (distance <= def.attackRange && enemy.attackCooldown <= 0) beginEnemyWindup(enemy);
+          else if (!ally && distance > def.attackRange) moveEnemy(enemy, dx, dy, def.speed, dt);
+        } else if (def.stationary) {
           if (distance <= def.aggro && enemy.attackCooldown <= 0) beginEnemyWindup(enemy);
         } else if (ranged) {
           if (distance < def.preferredMin) moveEnemy(enemy, -dx, -dy, def.speed, dt);
@@ -4368,12 +4529,12 @@ html, body, #game { background: #1E1A18; }
       player.mudSoundTimer = 0.28;
     }
     for (const trap of world.traps || []) {
-      if (trap.type === 'toxic') {
+      if (trap.type === 'toxic' || trap.type === 'fire') {
         const inside = player.x > trap.x && player.x < trap.x + trap.w && player.y > trap.y && player.y < trap.y + trap.h;
         if (inside && player.toxicTrapTimer <= 0 && !player.dying) {
-          damagePlayer(8, trap.x + trap.w / 2, trap.y + trap.h / 2);
+          damagePlayer(trap.type === 'fire' ? 12 : 8, trap.x + trap.w / 2, trap.y + trap.h / 2);
           player.toxicTrapTimer = 0.65;
-          spawnSparks(player.x, player.y, '#5EA69A', 5);
+          spawnSparks(player.x, player.y, trap.type === 'fire' ? '#F4C430' : '#5EA69A', 5);
         }
         continue;
       }
@@ -4400,6 +4561,17 @@ html, body, #game { background: #1E1A18; }
       }
       hazard.life -= dt;
       hazard.tick -= dt;
+      if (hazard.type === 'expandingRing') {
+        hazard.radius += (hazard.expandSpeed || 180) * dt;
+        const ringDistance = Math.hypot(player.x - hazard.x, player.y - hazard.y);
+        const inRing = Math.abs(ringDistance - hazard.radius) <= (hazard.ringWidth || 24) + player.r;
+        if (inRing && hazard.tick <= 0 && !player.dying) {
+          damagePlayer(hazard.damage, hazard.x, hazard.y);
+          hazard.tick = 0.40;
+        }
+        if (hazard.life <= 0) world.hazards.splice(i, 1);
+        continue;
+      }
       if (hazard.type === 'vortex') {
         const pullX = hazard.x - player.x;
         const pullY = hazard.y - player.y;
@@ -4451,14 +4623,14 @@ html, body, #game { background: #1E1A18; }
         ctx.strokeStyle = 'rgba(46, 111, 101, 0.65)';
         ctx.lineWidth = 2;
         ctx.strokeRect(trap.x, trap.y, trap.w, trap.h);
-      } else if (trap.type === 'toxic') {
+      } else if (trap.type === 'toxic' || trap.type === 'fire') {
         const cx = trap.x + trap.w / 2;
         const cy = trap.y + trap.h / 2;
-        ctx.fillStyle = 'rgba(46, 111, 101, 0.42)';
+        ctx.fillStyle = trap.type === 'fire' ? 'rgba(184, 50, 39, 0.42)' : 'rgba(46, 111, 101, 0.42)';
         ctx.beginPath();
         ctx.ellipse(cx, cy, trap.w * 0.52, trap.h * 0.48, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#5EA69A';
+        ctx.strokeStyle = trap.type === 'fire' ? '#F4C430' : '#5EA69A';
         ctx.lineWidth = 2;
         ctx.stroke();
         for (let i = 0; i < 4; i += 1) {
@@ -4524,6 +4696,24 @@ html, body, #game { background: #1E1A18; }
     }
     for (const hazard of world.hazards || []) {
       ctx.save();
+      if (hazard.type === 'expandingRing') {
+        const warning = hazard.delay > 0;
+        ctx.globalAlpha = warning ? 0.35 + 0.25 * Math.sin(worldTime * 14) : 0.68;
+        ctx.strokeStyle = hazard.color || '#F4C430';
+        ctx.lineWidth = (hazard.ringWidth || 24) * 2;
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        if (warning) {
+          ctx.globalAlpha = 0.18;
+          ctx.fillStyle = hazard.color || '#F4C430';
+          ctx.beginPath();
+          ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        continue;
+      }
       if (hazard.type === 'vortex') {
         ctx.globalAlpha = 0.58;
         ctx.strokeStyle = hazard.color || '#F4C430';
@@ -6368,6 +6558,78 @@ html, body, #game { background: #1E1A18; }
       tetCreatureLine(2, 28, -2, 38, K, lw(2));
       tetCreatureLine(17, 28, 21, 38, K, lw(2));
       ctx.restore();
+    } else if (boss.type === 'langKhuyen') {
+      const body = c('#9E4B35');
+      const dark = c('#4A231E');
+      const gold = c('#F4C430');
+      const eye = c('#FFF1B8');
+      ctx.save();
+      ctx.translate(0, boss.state === 'WINDUP' ? 5 : 0);
+      tetCreatureCurve(-23, 10, -48, 0 + tail, -40, -24 + tail, K, lw(9));
+      tetCreatureCurve(-23, 10, -48, 0 + tail, -40, -24 + tail, body, lw(5));
+      tetCreaturePolygon([[-19, 12], [-6, 12], [-9, 31 + step], [-24, 31 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[7, 12], [20, 12], [24, 31 - step], [9, 31 - step]], body, K, lw(3));
+      tetCreatureEllipse(-4, 4 + breathe * 0.2, 29, 22, body, K, lw(3));
+      tetCreatureCircle(18, -22 - breathe * 0.2, 20, body, K, lw(3));
+      tetCreaturePolygon([[3, -36], [8, -52], [18, -38]], dark, K, lw(2.5));
+      tetCreaturePolygon([[23, -38], [34, -50], [35, -33]], dark, K, lw(2.5));
+      tetCreatureEllipse(34, -15, 14, 10, dark, K, lw(2.5));
+      drawTetBossEye(12, -27, eye, c, K, lw, unit);
+      drawTetBossEye(27, -27, eye, c, K, lw, unit);
+      tetCreatureCircle(40, -17, 3, K, null, 0);
+      tetCreatureLine(-17, 8, 15, 8, gold, lw(5));
+      ctx.restore();
+    } else if (boss.type === 'hoaTru') {
+      const body = c('#B83227');
+      const dark = c('#8C2318');
+      const pink = c('#F2A7B5');
+      const gold = c('#F4C430');
+      const eye = c('#FFF1B8');
+      ctx.save();
+      ctx.translate(0, boss.currentMove?.type === 'skySlam' ? 6 : 0);
+      tetCreaturePolygon([[-22, 12], [-8, 12], [-11, 32 + step], [-27, 32 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[8, 12], [22, 12], [26, 32 - step], [11, 32 - step]], body, K, lw(3));
+      tetCreatureEllipse(-4, 4 + breathe * 0.25, 34, 27, body, K, lw(3));
+      tetCreaturePolygon([[-20, -22], [-30, -42], [-8, -32]], dark, K, lw(3));
+      tetCreaturePolygon([[12, -32], [30, -42], [24, -20]], dark, K, lw(3));
+      tetCreatureCircle(10, -23 - breathe * 0.2, 23, body, K, lw(3));
+      tetCreatureEllipse(28, -15, 15, 11, pink, K, lw(2.5));
+      tetCreatureCircle(24, -15, 2.5, K, null, 0);
+      tetCreatureCircle(34, -15, 2.5, K, null, 0);
+      drawTetBossEye(2, -29, eye, c, K, lw, unit);
+      drawTetBossEye(18, -29, eye, c, K, lw, unit);
+      tetCreaturePolygon([[20, -7], [26, 3], [29, -8]], c('#FFF1B8'), K, lw(1.5));
+      tetCreatureLine(-20, 7, 18, 7, gold, lw(5));
+      ctx.restore();
+    } else if (boss.type === 'duongVuong') {
+      const body = c('#D99B26');
+      const dark = c('#8C2318');
+      const gold = c('#F4C430');
+      const pink = c('#F2A7B5');
+      const eye = c('#B83227');
+      ctx.save();
+      ctx.translate(0, Math.sin(worldTime * 3) * 2);
+      tetCreatureCurve(-25, 12, -52, -4 + tail, -43, -30 + tail, K, lw(10));
+      tetCreatureCurve(-25, 12, -52, -4 + tail, -43, -30 + tail, body, lw(5));
+      tetCreaturePolygon([[-21, 12], [-7, 12], [-10, 32 + step], [-26, 32 + step]], dark, K, lw(3));
+      tetCreaturePolygon([[7, 12], [21, 12], [25, 32 - step], [10, 32 - step]], body, K, lw(3));
+      tetCreatureEllipse(-4, 4 + breathe * 0.2, 31, 25, body, K, lw(3));
+      tetCreaturePolygon([[-22, -5], [18, -8], [15, 18], [-17, 16]], dark, K, lw(2.5));
+      tetCreatureCircle(15, -25 - breathe * 0.2, 21, body, K, lw(3));
+      tetCreatureCurve(2, -39, -15, -58, -24, -43, K, lw(9));
+      tetCreatureCurve(2, -39, -15, -58, -24, -43, gold, lw(5));
+      tetCreatureCurve(28, -39, 45, -58, 52, -42, K, lw(9));
+      tetCreatureCurve(28, -39, 45, -58, 52, -42, gold, lw(5));
+      drawTetBossEye(7, -29, eye, c, K, lw, unit);
+      drawTetBossEye(23, -29, eye, c, K, lw, unit);
+      tetCreaturePolygon([[7, -9], [23, -9], [15, 5]], pink, K, lw(2));
+      tetCreaturePolygon([[2, -43], [9, -55], [17, -45], [26, -55], [32, -41]], gold, K, lw(2.5));
+      tetCreatureCircle(15, 5, 10, gold, K, lw(2));
+      for (let i = 0; i < 8; i += 1) {
+        const angle = i * Math.PI / 4;
+        tetCreatureLine(15, 5, 15 + Math.cos(angle) * 8, 5 + Math.sin(angle) * 8, dark, lw(1.5));
+      }
+      ctx.restore();
     }
     ctx.restore();
   }
@@ -6790,7 +7052,7 @@ html, body, #game { background: #1E1A18; }
     if (!boss || (boss.dead && boss.deathTimer <= 0)) return;
     const alpha = boss.dead ? clamp(boss.deathTimer / 1.2, 0, 1) : 1;
     const animation = getCombatAnimation(boss, true);
-    const tetBoss = ['thuVuong', 'thietNguu', 'bachHo', 'maoAnh', 'hacLong', 'xaMau', 'xichMa', 'hauVuong', 'kimKe'].includes(boss.type);
+    const tetBoss = ['thuVuong', 'thietNguu', 'bachHo', 'maoAnh', 'hacLong', 'xaMau', 'xichMa', 'hauVuong', 'kimKe', 'langKhuyen', 'hoaTru', 'duongVuong'].includes(boss.type);
     let renderBoss = boss;
     if (tetBoss) {
       renderBoss = drawTetBossWithPhases(boss, animation, alpha);
@@ -7053,8 +7315,9 @@ html, body, #game { background: #1E1A18; }
       ctx.stroke();
     } else if (move.type === 'volley') {
       const count = move.count || 3;
+      const spiralBase = move.spiral ? (boss.spiralAngle || 0) : 0;
       for (let i = 0; i < count; i += 1) {
-        const angle = move.radial ? (i / count) * Math.PI * 2 : boss.facing + (i - (count - 1) / 2) * (move.spread || 0.18);
+        const angle = move.radial ? spiralBase + (i / count) * Math.PI * 2 : boss.facing + (i - (count - 1) / 2) * (move.spread || 0.18);
         ctx.beginPath();
         ctx.moveTo(boss.x, boss.y);
         ctx.lineTo(boss.x + Math.cos(angle) * 210, boss.y + Math.sin(angle) * 210);
@@ -7091,6 +7354,52 @@ html, body, #game { background: #1E1A18; }
       ctx.arc(destination.x, destination.y, telegraphRadius, destination.angle - Math.PI * 0.35, destination.angle + Math.PI * 0.35);
       ctx.closePath();
       ctx.stroke();
+    } else if (move.type === 'clawWaves') {
+      const sideX = -Math.sin(boss.facing) * 36;
+      const sideY = Math.cos(boss.facing) * 36;
+      for (const side of [-1, 1]) {
+        ctx.strokeStyle = side < 0 ? '#F4C430' : '#B83227';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(boss.x + sideX * side, boss.y + sideY * side);
+        ctx.lineTo(boss.x + Math.cos(boss.facing) * 240 + sideX * side, boss.y + Math.sin(boss.facing) * 240 + sideY * side);
+        ctx.stroke();
+      }
+    } else if (move.type === 'yinYang') {
+      for (let i = 0; i < 4; i += 1) {
+        ctx.strokeStyle = i % 2 ? '#F4C430' : '#B83227';
+        ctx.beginPath();
+        ctx.moveTo(boss.x, boss.y);
+        ctx.lineTo(boss.x + Math.cos(boss.facing + i * 0.28) * 220, boss.y + Math.sin(boss.facing + i * 0.28) * 220);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(boss.x, boss.y);
+        ctx.lineTo(boss.x + Math.cos(boss.facing - i * 0.28) * 220, boss.y + Math.sin(boss.facing - i * 0.28) * 220);
+        ctx.stroke();
+      }
+    } else if (move.type === 'bellRings') {
+      const arena = world.bossArena || { x: boss.x - 400, y: boss.y - 400, w: 800, h: 800 };
+      const centerX = arena.x + arena.w / 2;
+      const centerY = arena.y + arena.h / 2;
+      for (const radius of [35, 90]) {
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (move.type === 'finale') {
+      for (const target of boss.finaleTargets || []) {
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      for (let i = 0; i < 8; i += 1) {
+        const angle = (boss.spiralAngle || 0) + (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(boss.x, boss.y);
+        ctx.lineTo(boss.x + Math.cos(angle) * 220, boss.y + Math.sin(angle) * 220);
+        ctx.stroke();
+      }
     } else if (move.type === 'fireY') {
       for (const offset of [-0.42, 0, 0.42]) {
         const angle = boss.facing + offset;
@@ -7625,6 +7934,18 @@ html, body, #game { background: #1E1A18; }
         ctx.fill();
         ctx.fillStyle = '#FFF1B8';
         ctx.fillRect(3, -2, 4, 4);
+      } else if (kind === 'claw') {
+        ctx.rotate(projectile.rotation || 0);
+        ctx.strokeStyle = '#B83227';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 13, -1.1, 1.1);
+        ctx.stroke();
+        ctx.strokeStyle = '#FFF1B8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 13, -0.9, 0.9);
+        ctx.stroke();
       } else if (kind === 'bomb') {
         ctx.fillStyle = 'rgba(43, 27, 23, 0.30)';
         ctx.beginPath();
