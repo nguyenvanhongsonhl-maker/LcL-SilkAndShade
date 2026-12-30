@@ -1396,10 +1396,10 @@ html, body, #game { background: #1E1A18; }
       name: 'Bạch Hổ Khai Xuân', hp: 1100, radius: 34, reward: 700, speed: 120,
       color: '#EFE3C8', bronze: '#F2A7B5', eye: '#B83227', weapon: 'claw',
       moves: [
-        { id: 'clawCombo', type: 'arc', telegraph: 0.42, active: 0.42, recover: 0.65, damage: 24, arc: 95 * Math.PI / 180, range: 115 },
-        { id: 'bambooDash', type: 'lunge', telegraph: 0.50, active: 0.34, recover: 0.70, damage: 28, distance: 240, afterimage: true, windTrail: true },
-        { id: 'springRoar', type: 'circle', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 26, radius: 175, push: true },
-        { id: 'fairShadow', type: 'teleport', telegraph: 0.60, active: 0.16, recover: 0.75, damage: 32, range: 105, phase: 2, jumpDuration: 0.32 }
+        { id: 'crossSlash', type: 'crossSlash', telegraph: 0.45, active: 0.32, recover: 0.65, damage: 20, range: 125 },
+        { id: 'zigZagPounce', type: 'zigZagPounce', telegraph: 0.55, active: 0.64, recover: 0.75, damage: 26, distance: 180, range: 110 },
+        { id: 'windBlades', type: 'volley', telegraph: 0.50, active: 0.20, recover: 0.70, damage: 18, count: 3, spread: 0.28, speed: 255, projectileKind: 'windBlade' },
+        { id: 'bambooAmbush', type: 'bambooAmbush', telegraph: 0.65, active: 0.22, recover: 0.85, damage: 28, range: 110, phase: 2 }
       ]
     }
   });
@@ -1718,6 +1718,7 @@ html, body, #game { background: #1E1A18; }
   let miniBase = null;
   let miniTransform = null;
   let particles = [];
+  let burrowBubbles = [];
   let afterimages = [];
   let slashEffects = [];
   let projectiles = [];
@@ -2406,6 +2407,7 @@ html, body, #game { background: #1E1A18; }
 
   function seedAsh() {
     particles = [];
+    burrowBubbles = [];
     afterimages = [];
     slashEffects = [];
     const count = settings.particles === 'low' ? 20 : 48;
@@ -2458,6 +2460,59 @@ html, body, #game { background: #1E1A18; }
         alpha: 0.65,
         color: i % 2 ? '#5E4632' : '#3E2C1E'
       });
+    }
+  }
+
+  function getBurrowCurvePoint(startX, startY, endX, endY, progress) {
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const length = Math.hypot(dx, dy);
+    if (length < 0.001) return { x: startX, y: startY };
+    const sideX = -dy / length;
+    const sideY = dx / length;
+    const bend = Math.sin(progress * Math.PI) * 18;
+    return {
+      x: startX + dx * progress + sideX * bend,
+      y: startY + dy * progress + sideY * bend
+    };
+  }
+
+  function spawnBurrowBubble(x, y) {
+    burrowBubbles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 12,
+      vy: -10 - Math.random() * 12,
+      age: 0,
+      duration: 0.32 + Math.random() * 0.16,
+      maxRadius: 7 + Math.random() * 3
+    });
+    if (burrowBubbles.length > 24) burrowBubbles.shift();
+  }
+
+  function updateBurrowBubbles(dt) {
+    for (let i = burrowBubbles.length - 1; i >= 0; i -= 1) {
+      const bubble = burrowBubbles[i];
+      bubble.age += dt;
+      bubble.x += bubble.vx * dt;
+      bubble.y += bubble.vy * dt;
+      if (bubble.age < bubble.duration) continue;
+      slashEffects.push({ kind: 'burrowBurst', x: bubble.x, y: bubble.y, radius: bubble.maxRadius + 3, life: 0.24, maxLife: 0.24, color: '#5E4632' });
+      for (let drop = 0; drop < 3; drop += 1) {
+        const angle = (drop / 3) * Math.PI * 2 + bubble.age;
+        spawnParticle({
+          kind: 'mud',
+          x: bubble.x,
+          y: bubble.y,
+          vx: Math.cos(angle) * (42 + drop * 8),
+          vy: Math.sin(angle) * (42 + drop * 8) - 12,
+          life: 0.30,
+          size: 2.5,
+          alpha: 0.65,
+          color: drop % 2 ? '#5E4632' : '#3A2A1C'
+        });
+      }
+      AudioEngine.noise(0.05, 0.03, 'bandpass', 520);
+      burrowBubbles.splice(i, 1);
     }
   }
 
@@ -2547,7 +2602,11 @@ html, body, #game { background: #1E1A18; }
       pendingStrike: false,
       pendingCombo: null,
       burrow: null,
-      jump: null
+      jump: null,
+      crossSlash: null,
+      zigZag: null,
+      ambush: null,
+      zigZagSide: 1
     };
     world.bossActive = true;
     world.mistGate.closed = true;
@@ -2577,15 +2636,24 @@ html, body, #game { background: #1E1A18; }
   function chooseBossMove(boss, distance) {
     const moves = boss.def.moves.filter((move) => !move.phase || move.phase <= boss.phase);
     const previousMoveId = boss.lastMoveId || boss.currentMove?.id || null;
-    let candidates = moves;
+    let move;
     if (boss.type === 'bachHo') {
-      const preferredIds = distance <= 170 ? ['clawCombo', 'springRoar'] : ['bambooDash', 'fairShadow'];
-      const preferred = moves.filter((move) => preferredIds.includes(move.id) && move.id !== previousMoveId);
-      candidates = preferred.length > 0 ? preferred : moves.filter((move) => move.id !== previousMoveId);
-      if (candidates.length === 0) candidates = moves;
+      const preferredIds = distance <= 155 ? ['crossSlash', 'windBlades'] : ['zigZagPounce', 'windBlades', 'bambooAmbush'];
+      const preferred = moves.filter((move) => preferredIds.includes(move.id));
+      const pool = preferred.length > 0 ? preferred : moves;
+      const previousIndex = pool.findIndex((item) => item.id === previousMoveId);
+      if (previousIndex >= 0) {
+        move = pool[(previousIndex + 1) % pool.length];
+      } else {
+        const cursor = boss.bachHoMoveCursor || 0;
+        move = pool[cursor % pool.length];
+        if (move.id === previousMoveId) move = pool[(cursor + 1) % pool.length];
+      }
+      boss.bachHoMoveCursor = (boss.bachHoMoveCursor || 0) + 1;
+    } else {
+      move = moves[boss.moveCursor % moves.length];
     }
-    const move = candidates[boss.moveCursor % candidates.length];
-    boss.moveCursor = (boss.moveCursor + 1) % candidates.length;
+    boss.moveCursor = (boss.moveCursor + 1) % moves.length;
     boss.currentMove = move;
     boss.lastMoveId = move.id;
     boss.state = 'WINDUP';
@@ -2599,6 +2667,9 @@ html, body, #game { background: #1E1A18; }
     boss.pendingCombo = null;
     boss.burrow = null;
     boss.jump = null;
+    boss.crossSlash = null;
+    boss.zigZag = null;
+    boss.ambush = null;
     boss.teleportTarget = move.type === 'teleport' || move.type === 'burrow' ? getBossTeleportDestination(boss) : null;
     boss.rainTargets = move.type === 'rain' ? Array.from({ length: move.count || 5 }, () => {
       const arena = world.bossArena;
@@ -2607,6 +2678,8 @@ html, body, #game { background: #1E1A18; }
         y: arena.y + 70 + Math.random() * Math.max(1, arena.h - 140)
       };
     }) : null;
+    if (boss.type === 'bachHo' && move.id === 'zigZagPounce') prepareZigZagPounce(boss, move);
+    if (boss.type === 'bachHo' && move.id === 'bambooAmbush') prepareBambooAmbush(boss);
     AudioEngine.play('click');
   }
 
@@ -2634,6 +2707,7 @@ html, body, #game { background: #1E1A18; }
     }
     burrow.time += dt;
     burrow.dustTimer -= dt;
+    burrow.bubbleTimer = (burrow.bubbleTimer || 0) - dt;
     if (burrow.dustTimer <= 0) {
       const x = burrow.phase === 'underground' ? burrow.moundX : boss.x;
       const y = burrow.phase === 'underground' ? burrow.moundY : boss.y;
@@ -2657,6 +2731,21 @@ html, body, #game { background: #1E1A18; }
       const eased = progress * progress * (3 - 2 * progress);
       burrow.moundX = burrow.startX + (burrow.targetX - burrow.startX) * eased;
       burrow.moundY = burrow.startY + (burrow.targetY - burrow.startY) * eased;
+      if (burrow.bubbleTimer <= 0) {
+        const count = 1 + Math.floor(Math.random() * 2);
+        burrow.bubbleTick = (burrow.bubbleTick || 0) + 1;
+        for (let i = 0; i < count; i += 1) {
+          const onTrail = i === 1 || burrow.bubbleTick % 3 === 0 || Math.random() < 0.35;
+          if (onTrail) {
+            const trailProgress = clamp(progress - 0.15 - Math.random() * 0.25, 0, 1);
+            const point = getBurrowCurvePoint(burrow.startX, burrow.startY, burrow.targetX, burrow.targetY, trailProgress);
+            spawnBurrowBubble(point.x, point.y);
+          } else {
+            spawnBurrowBubble(burrow.moundX + (Math.random() - 0.5) * 22, burrow.moundY + (Math.random() - 0.5) * 14);
+          }
+        }
+        burrow.bubbleTimer = 0.09;
+      }
       if (progress >= 1) {
         boss.x = burrow.targetX;
         boss.y = burrow.targetY;
@@ -2740,12 +2829,279 @@ html, body, #game { background: #1E1A18; }
     collideWorld(boss, world);
   }
 
+  function finishBachHoSpecialAttack(boss) {
+    boss.state = 'RECOVER';
+    boss.stateTime = 0;
+    boss.attackDelay = 0;
+    boss.pendingStrike = false;
+    boss.pendingCombo = null;
+    boss.crossSlash = null;
+    boss.zigZag = null;
+    boss.ambush = null;
+  }
+
+  function getCrossSlashLines(boss, move) {
+    const forwardX = Math.cos(boss.facing);
+    const forwardY = Math.sin(boss.facing);
+    const sideX = -forwardY;
+    const sideY = forwardX;
+    const centerX = boss.x + forwardX * 65;
+    const centerY = boss.y + forwardY * 65;
+    const half = (move.range || 125) * 0.5;
+    return [
+      [
+        { x: centerX - forwardX * half - sideX * half, y: centerY - forwardY * half - sideY * half },
+        { x: centerX + forwardX * half + sideX * half, y: centerY + forwardY * half + sideY * half }
+      ],
+      [
+        { x: centerX - forwardX * half + sideX * half, y: centerY - forwardY * half + sideY * half },
+        { x: centerX + forwardX * half - sideX * half, y: centerY + forwardY * half - sideY * half }
+      ]
+    ];
+  }
+
+  function distanceToSegment(px, py, start, end) {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const lengthSq = dx * dx + dy * dy;
+    const t = lengthSq > 0 ? clamp(((px - start.x) * dx + (py - start.y) * dy) / lengthSq, 0, 1) : 0;
+    return Math.hypot(px - (start.x + dx * t), py - (start.y + dy * t));
+  }
+
+  function playerInCrossSlash(boss, move) {
+    return getCrossSlashLines(boss, move).some(([start, end]) => distanceToSegment(player.x, player.y, start, end) <= player.r + 10);
+  }
+
+  function performCrossSlashHit(boss, move, second) {
+    const lines = getCrossSlashLines(boss, move);
+    const center = {
+      x: (lines[0][0].x + lines[0][1].x) * 0.5,
+      y: (lines[0][0].y + lines[0][1].y) * 0.5
+    };
+    slashEffects.push({ kind: 'crossSlash', x: center.x, y: center.y, angle: boss.facing, length: move.range || 125, width: 18, life: 0.22, maxLife: 0.22, color: second ? '#EFE3C8' : '#B83227' });
+    if (playerInCrossSlash(boss, move)) damagePlayer(move.damage, boss.x, boss.y, second);
+    AudioEngine.play('slash');
+  }
+
+  function prepareZigZagPounce(boss, move) {
+    boss.zigZagSide = -(boss.zigZagSide || 1);
+    const angle = boss.facing + boss.zigZagSide * 0.55;
+    const distance = move.distance || 180;
+    const arena = world.bossArena || { x: 0, y: 0, w: world.width, h: world.height };
+    boss.zigZag = {
+      side: boss.zigZagSide,
+      phase: 'warning',
+      time: 0,
+      hit: false,
+      trailTimer: 0,
+      firstTarget: {
+        x: clamp(boss.x + Math.cos(angle) * distance, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
+        y: clamp(boss.y + Math.sin(angle) * distance, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20),
+        angle
+      }
+    };
+  }
+
+  function getZigZagSecondTarget(boss, move) {
+    const angle = Math.atan2(player.y - boss.y, player.x - boss.x);
+    const distance = move.distance || 180;
+    const arena = world.bossArena || { x: 0, y: 0, w: world.width, h: world.height };
+    return {
+      x: clamp(boss.x + Math.cos(angle) * distance, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
+      y: clamp(boss.y + Math.sin(angle) * distance, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20),
+      angle
+    };
+  }
+
+  function spawnClawMark(x, y, angle, color = '#B83227') {
+    slashEffects.push({ x, y, angle, arc: Math.PI * 0.8, range: 36, life: 0.22, maxLife: 0.22, color, sweep: -1 });
+    slashEffects.push({ x, y, angle: angle + Math.PI / 2, arc: Math.PI * 0.65, range: 28, life: 0.18, maxLife: 0.18, color: '#EFE3C8', sweep: 1 });
+  }
+
+  function checkZigZagContact(boss, move, state) {
+    if (state.hit || Math.hypot(player.x - boss.x, player.y - boss.y) >= boss.r + player.r + 14) return;
+    state.hit = true;
+    damagePlayer(move.damage, boss.x, boss.y);
+    spawnClawMark(player.x, player.y, boss.facing + Math.PI / 2);
+  }
+
+  function updateZigZagPounce(boss, dt) {
+    const state = boss.zigZag;
+    const move = boss.currentMove;
+    if (!state || !move) {
+      finishBachHoSpecialAttack(boss);
+      return;
+    }
+    state.time += dt;
+    state.trailTimer -= dt;
+    if (state.phase === 'warning') {
+      state.phase = 'first';
+      state.time = 0;
+      state.startX = boss.x;
+      state.startY = boss.y;
+    }
+    if (state.phase === 'first') {
+      const progress = clamp(state.time / 0.22, 0, 1);
+      boss.x = state.startX + (state.firstTarget.x - state.startX) * progress;
+      boss.y = state.startY + (state.firstTarget.y - state.startY) * progress;
+      boss.facing = state.firstTarget.angle;
+      collideWorld(boss, world);
+      checkZigZagContact(boss, move, state);
+      if (progress >= 1) {
+        state.phase = 'pause';
+        state.time = 0;
+        state.secondTarget = getZigZagSecondTarget(boss, move);
+        boss.facing = state.secondTarget.angle;
+      }
+      return;
+    }
+    if (state.phase === 'pause') {
+      if (!state.secondTarget) state.secondTarget = getZigZagSecondTarget(boss, move);
+      boss.facing = state.secondTarget.angle;
+      if (state.time >= 0.16) {
+        state.phase = 'second';
+        state.time = 0;
+        state.startX = boss.x;
+        state.startY = boss.y;
+      }
+      return;
+    }
+    if (!state.secondTarget) state.secondTarget = getZigZagSecondTarget(boss, move);
+    const progress = clamp(state.time / 0.26, 0, 1);
+    boss.x = state.startX + (state.secondTarget.x - state.startX) * progress;
+    boss.y = state.startY + (state.secondTarget.y - state.startY) * progress;
+    boss.facing = state.secondTarget.angle;
+    collideWorld(boss, world);
+    checkZigZagContact(boss, move, state);
+    if (progress >= 1) {
+      spawnClawMark(boss.x + Math.cos(boss.facing) * 45, boss.y + Math.sin(boss.facing) * 45, boss.facing);
+      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: Math.PI * 0.75, range: move.range || 110, life: 0.22, maxLife: 0.22, color: '#B83227', sweep: 1 });
+      if (!state.hit && playerInArc(boss, move.range || 110, Math.PI * 0.75)) {
+        state.hit = true;
+        damagePlayer(move.damage, boss.x, boss.y);
+      }
+      finishBachHoSpecialAttack(boss);
+    }
+  }
+
+  function prepareBambooAmbush(boss) {
+    const arena = world.bossArena || { x: 0, y: 0, w: world.width, h: world.height };
+    const centerX = arena.x + arena.w * 0.5;
+    const centerY = arena.y + arena.h * 0.5;
+    const angle = Math.atan2(player.y - centerY, player.x - centerX) + Math.PI / 2;
+    const radiusX = arena.w * 0.28;
+    const radiusY = arena.h * 0.28;
+    const positions = [1, -1].map((side) => ({
+      x: clamp(centerX + Math.cos(angle) * radiusX * side, arena.x + boss.r + 30, arena.x + arena.w - boss.r - 30),
+      y: clamp(centerY + Math.sin(angle) * radiusY * side, arena.y + boss.r + 30, arena.y + arena.h - boss.r - 30)
+    }));
+    const realIndex = Math.abs(boss.moveCursor) % 2;
+    boss.x = positions[realIndex].x;
+    boss.y = positions[realIndex].y;
+    collideWorld(boss, world);
+    positions[realIndex] = { x: boss.x, y: boss.y };
+    boss.ambush = { phase: 'warning', positions, realIndex, time: 0 };
+  }
+
+  function spawnBambooLeaves(x, y, count = 16) {
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 35 + Math.random() * 65;
+      spawnParticle({
+        kind: 'bambooLeaf',
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 24,
+        life: 0.42 + Math.random() * 0.25,
+        size: 3 + Math.random() * 2,
+        alpha: 0.75,
+        color: i % 2 ? '#2E6F65' : '#5EA69A'
+      });
+    }
+  }
+
+  function updateBambooAmbush(boss, dt) {
+    const state = boss.ambush;
+    const move = boss.currentMove;
+    if (!state || !move) {
+      finishBachHoSpecialAttack(boss);
+      return;
+    }
+    state.time += dt;
+    if (state.phase !== 'pounce') return;
+    const progress = clamp(state.time / 0.22, 0, 1);
+    const eased = progress * progress * (3 - 2 * progress);
+    boss.x = state.startX + (state.targetX - state.startX) * eased;
+    boss.y = state.startY + (state.targetY - state.startY) * eased;
+    boss.facing = Math.atan2(state.targetY - state.startY, state.targetX - state.startX);
+    collideWorld(boss, world);
+    if (!state.hit && Math.hypot(player.x - boss.x, player.y - boss.y) < boss.r + player.r + 14) {
+      state.hit = true;
+      damagePlayer(move.damage, boss.x, boss.y);
+      spawnClawMark(player.x, player.y, boss.facing + Math.PI / 2);
+    }
+    if (progress >= 1) {
+      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: Math.PI * 0.75, range: move.range || 110, life: 0.22, maxLife: 0.22, color: '#B83227', sweep: 1 });
+      if (!state.hit && playerInArc(boss, move.range || 110, Math.PI * 0.75)) {
+        state.hit = true;
+        damagePlayer(move.damage, boss.x, boss.y);
+        spawnClawMark(player.x, player.y, boss.facing + Math.PI / 2);
+      }
+      finishBachHoSpecialAttack(boss);
+    }
+  }
+
+  function updateBachHoSpecialAttack(boss, dt) {
+    const move = boss.currentMove;
+    if (!move) {
+      finishBachHoSpecialAttack(boss);
+      return;
+    }
+    if (move.type === 'crossSlash') {
+      const state = boss.crossSlash;
+      if (!state) {
+        finishBachHoSpecialAttack(boss);
+        return;
+      }
+      state.time += dt;
+      if (!state.secondDone && state.time >= 0.08) {
+        state.secondDone = true;
+        performCrossSlashHit(boss, move, true);
+      }
+      if (state.time >= move.active) finishBachHoSpecialAttack(boss);
+    } else if (move.type === 'zigZagPounce') {
+      updateZigZagPounce(boss, dt);
+    } else if (move.type === 'bambooAmbush') {
+      updateBambooAmbush(boss, dt);
+    }
+  }
+
   function performBossAttack(boss) {
     const move = boss.currentMove;
     if (!move) return;
     boss.pendingCombo = null;
     if (Number.isFinite(boss.aimAngle)) boss.facing = boss.aimAngle;
-    if (move.type === 'arc') {
+    if (move.type === 'crossSlash') {
+      boss.crossSlash = { time: 0, secondDone: false };
+      performCrossSlashHit(boss, move, false);
+    } else if (move.type === 'zigZagPounce') {
+      if (!boss.zigZag) prepareZigZagPounce(boss, move);
+      Object.assign(boss.zigZag, { phase: 'first', time: 0, startX: boss.x, startY: boss.y, hit: false, trailTimer: 0, secondTarget: null });
+      boss.attackDelay = 0;
+      boss.pendingStrike = false;
+      spawnDust(boss.x, boss.y, 10);
+    } else if (move.type === 'bambooAmbush') {
+      if (!boss.ambush) prepareBambooAmbush(boss);
+      const ambush = boss.ambush;
+      const fakeIndex = ambush.realIndex === 0 ? 1 : 0;
+      const fake = ambush.positions[fakeIndex];
+      spawnBambooLeaves(fake.x, fake.y, 18);
+      boss.ambush = { ...ambush, phase: 'pounce', time: 0, startX: boss.x, startY: boss.y, targetX: player.x, targetY: player.y, hit: false };
+      boss.attackDelay = 0;
+      boss.pendingStrike = false;
+      AudioEngine.play('slash');
+      AudioEngine.noise(0.12, 0.05, 'bandpass', 700, 300);
+    } else if (move.type === 'arc') {
       const combo = move.id === 'clawCombo';
       const slashAngle = boss.facing + (combo ? -0.28 : 0);
       if (combo) nudgeBossForward(boss, 22);
@@ -2780,17 +3136,24 @@ html, body, #game { background: #1E1A18; }
           vy: Math.sin(angle) * move.speed,
           r: 7,
           damage: move.damage,
-          life: 3
+          life: 3,
+          rotation: 0,
+          spin: move.projectileKind === 'windBlade' ? 8 : 0
         });
       }
       spawnSparks(boss.x, boss.y, boss.def.eye, 10);
+      if (move.id === 'windBlades') {
+        AudioEngine.play('boss');
+        AudioEngine.noise(0.16, 0.06, 'bandpass', 900, 320);
+      }
       if (move.summon) summonBossMinions(boss, move);
     } else if (move.type === 'burrow') {
       const destination = boss.teleportTarget || getBossTeleportDestination(boss);
       boss.burrow = {
         phase: 'dive', time: 0, startX: boss.x, startY: boss.y,
         targetX: destination.x, targetY: destination.y, angle: destination.angle,
-        moundX: boss.x, moundY: boss.y, strikeDone: false, dustTimer: 0
+        moundX: boss.x, moundY: boss.y, strikeDone: false, dustTimer: 0,
+        bubbleTimer: 0, bubbleTick: 0
       };
       boss.attackDelay = 0;
       boss.pendingStrike = false;
@@ -2920,6 +3283,10 @@ html, body, #game { background: #1E1A18; }
       }
     } else if (boss.state === 'ATTACK') {
       const move = boss.currentMove;
+      if (boss.type === 'bachHo' && (move.type === 'crossSlash' || move.type === 'zigZagPounce' || move.type === 'bambooAmbush')) {
+        updateBachHoSpecialAttack(boss, dt * actionSpeed);
+        return;
+      }
       if (move.type === 'burrow' && boss.burrow) {
         updateBossBurrow(boss, dt * actionSpeed);
         return;
@@ -3700,6 +4067,7 @@ html, body, #game { background: #1E1A18; }
       const projectile = projectiles[i];
       const oldX = projectile.x;
       const oldY = projectile.y;
+      if (projectile.spin) projectile.rotation = (projectile.rotation || 0) + projectile.spin * dt;
       projectile.x += projectile.vx * dt;
       projectile.y += projectile.vy * dt;
       projectile.life -= dt;
@@ -4474,6 +4842,7 @@ html, body, #game { background: #1E1A18; }
     player.knockbackX = 0;
     player.knockbackY = 0;
     player.knockbackTimer = 0;
+    burrowBubbles.length = 0;
     for (const button of touchButtons) button.classList.remove('pressed');
   }
 
@@ -4514,8 +4883,8 @@ html, body, #game { background: #1E1A18; }
     return action && action.type === 'roll' && action.time >= CONFIG.rollIFrameStart && action.time <= CONFIG.rollIFrameEnd;
   }
 
-  function damagePlayer(amount, sourceX, sourceY) {
-    if (isInvulnerable() || player.dying || player.hitInvuln > 0) return false;
+  function damagePlayer(amount, sourceX, sourceY, ignoreHitInvuln = false) {
+    if (isInvulnerable() || player.dying || (!ignoreHitInvuln && player.hitInvuln > 0)) return false;
     player.hitInvuln = 0.25;
     player.hitFlash = 0.08;
     player.hp = Math.max(0, player.hp - amount);
@@ -4903,6 +5272,7 @@ html, body, #game { background: #1E1A18; }
     updateCloak(dt);
     processInputBuffer();
     updateParticles(dt);
+    updateBurrowBubbles(dt);
     updateCamera(dt);
   }
 
@@ -5157,10 +5527,10 @@ html, body, #game { background: #1E1A18; }
     tetCreatureLine(x, y - 4 / unit, x + 4 / unit, y - 7 / unit, K, lw(2.5));
   }
 
-  function drawTetBossCanvas(boss, animation, alpha) {
+  function drawTetBossCanvas(boss, animation, alpha, tint = null) {
     const unit = clamp(boss.r / 34, 0.85, 1.35);
     const pen = beginTetCreature(boss, animation, alpha, unit, boss.hitFlash > 0);
-    const c = pen.color;
+    const c = tint ? () => tint : pen.color;
     const lw = pen.lw;
     const K = c('#2B1B17');
     const step = Math.sin(worldTime * 7 + boss.x * 0.01) * 2;
@@ -5266,7 +5636,7 @@ html, body, #game { background: #1E1A18; }
       const pink = c('#E699A8');
       const white = c('#FFF1B8');
       const eye = c('#D93829');
-      const pouncing = (boss.currentMove?.type === 'lunge' || boss.currentMove?.id === 'clawCombo') && (boss.state === 'WINDUP' || boss.state === 'ATTACK');
+      const pouncing = (boss.currentMove?.type === 'crossSlash' || boss.currentMove?.type === 'zigZagPounce' || boss.currentMove?.type === 'bambooAmbush') && (boss.state === 'WINDUP' || boss.state === 'ATTACK');
       const poseOffset = pouncing ? 6 : 0;
       ctx.save();
       ctx.translate(0, poseOffset);
@@ -5494,34 +5864,62 @@ html, body, #game { background: #1E1A18; }
     const dirY = dy / length;
     const sideX = -dirY;
     const sideY = dirX;
+    const angle = Math.atan2(dy, dx);
+    const count = Math.max(3, Math.ceil(length / 16));
+    const colors = ['#5E4632', '#473424', '#3A2A1C'];
     ctx.save();
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#3E2C1E';
-    ctx.lineWidth = 18;
-    ctx.beginPath();
-    ctx.moveTo(startX, startY);
-    ctx.lineTo(endX, endY);
-    ctx.stroke();
-    ctx.strokeStyle = '#5E4632';
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.moveTo(startX, startY);
-    ctx.lineTo(endX, endY);
-    ctx.stroke();
-    ctx.strokeStyle = '#2B1B17';
-    ctx.lineWidth = 2;
-    for (let i = 1; i <= 5; i += 1) {
-      const progress = i / 6;
-      const x = startX + dx * progress;
-      const y = startY + dy * progress;
-      const side = (i % 2 ? 1 : -1) * 10;
+    for (let i = 0; i <= count; i += 1) {
+      const progress = i / count;
+      const point = getBurrowCurvePoint(startX, startY, endX, endY, progress);
+      const radius = 11 + (i * 7) % 5;
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.strokeStyle = '#2B1B17';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(x + sideX * side, y + sideY * side);
-      ctx.lineTo(x + dirX * 8 + sideX * (side + 5), y + dirY * 8 + sideY * (side + 5));
-      ctx.lineTo(x + dirX * 14 + sideX * side, y + dirY * 14 + sideY * side);
+      ctx.ellipse(point.x, point.y, radius, radius * 0.58, angle, 0, Math.PI * 2);
+      ctx.fill();
       ctx.stroke();
+      if (i % 2 === 0) {
+        ctx.strokeStyle = '#2B1B17';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(point.x - sideX * 5, point.y - sideY * 5);
+        ctx.lineTo(point.x + sideX * 3 + dirX * 5, point.y + sideY * 3 + dirY * 5);
+        ctx.lineTo(point.x + sideX * 7 + dirX * 9, point.y + sideY * 7 + dirY * 9);
+        ctx.stroke();
+      }
+      for (const side of [-1, 1]) {
+        const offset = 18 + (i * 5) % 8;
+        const pebbleX = point.x + sideX * offset * side + dirX * ((i % 3) - 1) * 4;
+        const pebbleY = point.y + sideY * offset * side + dirY * ((i % 3) - 1) * 4;
+        ctx.fillStyle = colors[(i + (side > 0 ? 1 : 2)) % colors.length];
+        ctx.beginPath();
+        ctx.ellipse(pebbleX, pebbleY, 3 + i % 2, 2 + i % 2, angle, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.restore();
+  }
+
+  function drawBurrowBubbles() {
+    for (const bubble of burrowBubbles) {
+      const progress = clamp(bubble.age / bubble.duration, 0, 1);
+      const radius = 2 + (bubble.maxRadius - 2) * progress;
+      ctx.save();
+      ctx.globalAlpha = 0.72 - progress * 0.25;
+      ctx.fillStyle = 'rgba(94, 70, 50, 0.32)';
+      ctx.strokeStyle = '#5E4632';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(bubble.x, bubble.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#3A2A1C';
+      ctx.beginPath();
+      ctx.arc(bubble.x - radius * 0.25, bubble.y - radius * 0.2, Math.max(1, radius * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
   function drawBurrowMound(x, y) {
@@ -5638,16 +6036,19 @@ html, body, #game { background: #1E1A18; }
     const dirY = Math.sin(boss.facing);
     const sideX = -dirY;
     const sideY = dirX;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
     for (let i = 3; i >= 1; i -= 1) {
       const ghost = Object.assign({}, boss, {
         x: boss.x - dirX * i * 24,
         y: boss.y - dirY * i * 24,
         hitFlash: 0
       });
-      drawTetBossCanvas(ghost, { offsetX: 0, offsetY: 0, tilt: 0, scaleX: 1, scaleY: 1 }, 0.08 + (3 - i) * 0.035);
+      drawTetBossCanvas(ghost, { offsetX: 0, offsetY: 0, tilt: 0, scaleX: 1, scaleY: 1 }, 0.12 + (3 - i) * 0.05, '#5EA69A');
     }
+    ctx.restore();
     ctx.save();
-    ctx.strokeStyle = 'rgba(94, 166, 154, 0.42)';
+    ctx.strokeStyle = 'rgba(94, 166, 154, 0.58)';
     ctx.lineWidth = 3;
     for (let i = 0; i < 3; i += 1) {
       const side = (i - 1) * 14;
@@ -5665,7 +6066,7 @@ html, body, #game { background: #1E1A18; }
       drawTetBossCanvas(boss, animation, alpha);
       return boss;
     }
-    if (boss.type === 'bachHo' && boss.currentMove?.id === 'bambooDash' && boss.state === 'ATTACK') drawTigerDashTrail(boss);
+    if (boss.type === 'bachHo' && (boss.currentMove?.type === 'zigZagPounce' || boss.currentMove?.type === 'bambooAmbush') && boss.state === 'ATTACK' && boss.zigZag?.phase !== 'pause' && boss.ambush?.phase !== 'warning') drawTigerDashTrail(boss);
     if (boss.burrow) {
       drawBurrowGround(boss);
       if (boss.burrow.phase === 'underground') return null;
@@ -5752,6 +6153,135 @@ html, body, #game { background: #1E1A18; }
     }
   }
 
+  function drawTelegraphArrow(x, y, angle, color = '#B83227') {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(14, 0);
+    ctx.lineTo(-8, -8);
+    ctx.lineTo(-8, 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCrossSlashTelegraph(boss) {
+    const lines = getCrossSlashLines(boss, boss.currentMove);
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (const [start, end] of lines) {
+      ctx.strokeStyle = 'rgba(184, 50, 39, 0.28)';
+      ctx.lineWidth = 20;
+      ctx.beginPath();
+      ctx.moveTo(start.x, start.y);
+      ctx.lineTo(end.x, end.y);
+      ctx.stroke();
+      ctx.strokeStyle = '#B83227';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(start.x, start.y);
+      ctx.lineTo(end.x, end.y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#B83227';
+    ctx.font = 'bold 20px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('!', boss.x, boss.y - 54);
+    ctx.restore();
+  }
+
+  function getZigZagPreview(boss) {
+    const move = boss.currentMove;
+    const distance = move.distance || 180;
+    const side = boss.zigZag?.side || boss.zigZagSide || 1;
+    const firstAngle = boss.facing + side * 0.55;
+    const arena = world.bossArena || { x: 0, y: 0, w: world.width, h: world.height };
+    const first = boss.zigZag?.firstTarget || {
+      x: clamp(boss.x + Math.cos(firstAngle) * distance, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
+      y: clamp(boss.y + Math.sin(firstAngle) * distance, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20)
+    };
+    const targetX = Number.isFinite(boss.targetX) ? boss.targetX : player.x;
+    const targetY = Number.isFinite(boss.targetY) ? boss.targetY : player.y;
+    const angle = Math.atan2(targetY - first.y, targetX - first.x);
+    const second = {
+      x: clamp(first.x + Math.cos(angle) * distance, arena.x + boss.r + 20, arena.x + arena.w - boss.r - 20),
+      y: clamp(first.y + Math.sin(angle) * distance, arena.y + boss.r + 20, arena.y + arena.h - boss.r - 20)
+    };
+    return { first, second, angle };
+  }
+
+  function drawZigZagTelegraph(boss) {
+    const preview = getZigZagPreview(boss);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(184, 50, 39, 0.72)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([10, 7]);
+    ctx.beginPath();
+    ctx.moveTo(boss.x, boss.y);
+    ctx.lineTo(preview.first.x, preview.first.y);
+    ctx.lineTo(preview.second.x, preview.second.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const arrowX = preview.first.x + (preview.second.x - preview.first.x) * 0.65;
+    const arrowY = preview.first.y + (preview.second.y - preview.first.y) * 0.65;
+    drawTelegraphArrow(arrowX, arrowY, preview.angle);
+    ctx.restore();
+  }
+
+  function drawZigZagPauseWarning(boss) {
+    const target = boss.zigZag?.secondTarget || getZigZagSecondTarget(boss, boss.currentMove);
+    const alpha = 0.45 + 0.35 * Math.sin(worldTime * 18);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#B83227';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(boss.x, boss.y);
+    ctx.lineTo(target.x, target.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    drawTelegraphArrow(target.x, target.y, target.angle || Math.atan2(target.y - boss.y, target.x - boss.x));
+    ctx.restore();
+  }
+
+  function drawBambooAmbushTelegraph(boss) {
+    const state = boss.ambush;
+    if (!state) return;
+    ctx.save();
+    state.positions.forEach((position, index) => {
+      const real = index === state.realIndex;
+      ctx.strokeStyle = real ? '#2B1B17' : '#5EA69A';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.arc(position.x, position.y, boss.r + 18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (real) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        ctx.beginPath();
+        ctx.ellipse(position.x, position.y + 25, boss.r + 10, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FF5A26';
+        for (const dx of [-10, 10]) {
+          ctx.beginPath();
+          ctx.arc(position.x + dx, position.y - 25, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        const ghost = Object.assign({}, boss, {
+          x: position.x, y: position.y, facing: boss.facing, hitFlash: 0,
+          burrow: null, jump: null, ambush: null, crossSlash: null, zigZag: null
+        });
+        drawTetBossCanvas(ghost, { offsetX: 0, offsetY: 0, tilt: 0, scaleX: 1, scaleY: 1 }, 0.32);
+      }
+    });
+    ctx.restore();
+  }
+
   function drawBossTelegraph() {
     const boss = world.boss;
     if (!boss || boss.dead || !boss.currentMove) return;
@@ -5771,6 +6301,22 @@ html, body, #game { background: #1E1A18; }
       ctx.fill();
       ctx.stroke();
       ctx.restore();
+      return;
+    }
+    if (boss.state === 'ATTACK' && move.type === 'zigZagPounce' && boss.zigZag?.phase === 'pause') {
+      drawZigZagPauseWarning(boss);
+      return;
+    }
+    if (boss.state === 'WINDUP' && move.type === 'crossSlash') {
+      drawCrossSlashTelegraph(boss);
+      return;
+    }
+    if (boss.state === 'WINDUP' && move.type === 'zigZagPounce') {
+      drawZigZagTelegraph(boss);
+      return;
+    }
+    if (boss.state === 'WINDUP' && move.type === 'bambooAmbush') {
+      drawBambooAmbushTelegraph(boss);
       return;
     }
     if (boss.state !== 'WINDUP') return;
@@ -6280,7 +6826,13 @@ html, body, #game { background: #1E1A18; }
       ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1) * p.alpha;
       ctx.fillStyle = p.color;
       const size = Math.max(1, Math.round(p.size));
-      ctx.fillRect(Math.round(p.x - size / 2), Math.round(p.y - size / 2), size, size);
+      if (p.kind === 'bambooLeaf') {
+        ctx.translate(Math.round(p.x), Math.round(p.y));
+        ctx.rotate((p.x + p.y) * 0.05);
+        ctx.fillRect(-4, -1, 8, 2);
+      } else {
+        ctx.fillRect(Math.round(p.x - size / 2), Math.round(p.y - size / 2), size, size);
+      }
       ctx.restore();
     }
   }
@@ -6329,6 +6881,24 @@ html, body, #game { background: #1E1A18; }
         ctx.fill();
         ctx.fillStyle = '#D7E7E2';
         ctx.fillRect(-2, -5, 4, 4);
+      } else if (kind === 'windBlade') {
+        ctx.rotate(projectile.rotation || 0);
+        ctx.fillStyle = '#5EA69A';
+        ctx.strokeStyle = '#EFE3C8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(15, 0);
+        ctx.quadraticCurveTo(2, -14, -13, -6);
+        ctx.quadraticCurveTo(-3, 0, -13, 6);
+        ctx.quadraticCurveTo(2, 14, 15, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#5EA69A';
+        ctx.beginPath();
+        ctx.moveTo(10, 0);
+        ctx.quadraticCurveTo(0, -5, -8, 0);
+        ctx.stroke();
       } else if (kind === 'leaf' || kind === 'wind') {
         ctx.fillStyle = kind === 'wind' ? '#5EA69A' : '#F2A7B5';
         ctx.beginPath();
@@ -6378,6 +6948,39 @@ html, body, #game { background: #1E1A18; }
     for (const effect of slashEffects) {
       const alpha = clamp(effect.life / effect.maxLife, 0, 1);
       ctx.save();
+      if (effect.kind === 'crossSlash') {
+        const half = effect.length * 0.5;
+        const spread = effect.width || 18;
+        ctx.translate(effect.x, effect.y);
+        ctx.rotate(effect.angle);
+        ctx.globalAlpha = alpha * 0.88;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = effect.color || '#B83227';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(-half, -spread);
+        ctx.lineTo(half, spread);
+        ctx.stroke();
+        ctx.strokeStyle = effect.color === '#B83227' ? '#EFE3C8' : '#B83227';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-half, spread);
+        ctx.lineTo(half, -spread);
+        ctx.stroke();
+        ctx.restore();
+        continue;
+      }
+      if (effect.kind === 'burrowBurst') {
+        const progress = 1 - alpha;
+        ctx.strokeStyle = effect.color || '#5E4632';
+        ctx.globalAlpha = alpha * 0.75;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(effect.x, effect.y, effect.radius + progress * 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        continue;
+      }
       if (effect.kind === 'circle') {
         ctx.strokeStyle = effect.color || '#ff5a26';
         ctx.globalAlpha = alpha * 0.8;
@@ -6590,6 +7193,7 @@ html, body, #game { background: #1E1A18; }
     drawBossTelegraph();
     drawEntities();
     drawWorldParticles();
+    drawBurrowBubbles();
     drawSlashEffects();
     drawProjectiles();
     drawSoulOrbs();
