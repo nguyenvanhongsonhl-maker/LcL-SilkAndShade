@@ -1273,7 +1273,7 @@ html, body, #game { background: #1E1A18; }
       bonfire: { x: 1000, y: 1000, r: 75 }, chest: { x: 1230, y: 210, r: 55 },
       pillars: [{ x: 800, y: 850, r: 34 }, { x: 800, y: 1150, r: 34 }, { x: 1350, y: 850, r: 34 }, { x: 1350, y: 1150, r: 34 }, { x: 2600, y: 400, r: 38 }, { x: 2600, y: 1000, r: 38 }, { x: 3300, y: 400, r: 38 }, { x: 3300, y: 1000, r: 38 }],
       enemies: [{ type: 'nguBinh', x: 800, y: 1000 }, { type: 'linhPhao', x: 1250, y: 850 }, { type: 'nguBinh', x: 1000, y: 400 }, { type: 'linhPhao', x: 1750, y: 1000 }, { type: 'nguBinh', x: 2050, y: 450 }],
-      traps: [{ type: 'mud', x: 760, y: 920, w: 100, h: 100, offset: 0 }, { type: 'mud', x: 1200, y: 920, w: 100, h: 100, offset: 1.1 }, { type: 'mud', x: 1700, y: 920, w: 100, h: 100, offset: 2.2 }]
+      traps: [{ type: 'mud', x: 760, y: 920, w: 145, h: 120, offset: 0 }, { type: 'mud', x: 1200, y: 920, w: 145, h: 120, offset: 1.1 }, { type: 'mud', x: 1700, y: 920, w: 145, h: 120, offset: 2.2 }]
     }),
     makeStageShell({
       id: 3, animal: 'DẦN', animalName: 'Hổ', name: 'Đồi Trúc Hàng Trống', bossName: 'Bạch Hổ Khai Xuân', bossType: 'bachHo', theme: 'tiger',
@@ -1377,15 +1377,16 @@ html, body, #game { background: #1E1A18; }
       name: 'Thử Vương Bóng Tối', hp: 900, radius: 32, reward: 500, speed: 105,
       color: '#2E6F65', bronze: '#F4C430', eye: '#B83227', weapon: 'fan',
       moves: [
-        { id: 'burrow', type: 'burrow', telegraph: 0.90, active: 0.22, recover: 0.90, damage: 30, radius: 125 },
-        { id: 'toxicPots', type: 'pool', telegraph: 0.70, active: 0.20, recover: 0.85, damage: 18, count: 3, radius: 48, duration: 3, projectileKind: 'venom' },
-        { id: 'weddingVolley', type: 'volley', telegraph: 0.65, active: 0.18, recover: 0.80, damage: 18, count: 3, spread: 0.22, speed: 240, projectileKind: 'firecracker', phase: 2, summon: 'chuotKen', summonCount: 3 }
+        { id: 'burrow', type: 'burrow', telegraph: 0.90, active: 1.15, recover: 0.90, damage: 30, radius: 125, diveTime: 0.25, undergroundTime: 0.55, emergeTime: 0.35, strikeTime: 0.20 },
+        { id: 'toxicPots', type: 'pool', telegraph: 0.70, active: 0.20, recover: 0.85, damage: 18, count: 3, radius: 48, duration: 3, projectileKind: 'venom', formation: 'triangle' },
+        { id: 'weddingVolley', type: 'volley', telegraph: 0.65, active: 0.18, recover: 0.80, damage: 18, count: 3, spread: 0.22, speed: 240, projectileKind: 'firecracker', phase: 2, summon: 'chuotKen', summonCount: 2 }
       ]
     },
     thietNguu: {
       name: 'Thiết Ngưu', hp: 1050, radius: 36, reward: 600, speed: 110,
       color: '#8C2318', bronze: '#F4C430', eye: '#F4C430', weapon: 'axe', pillarStun: true,
       moves: [
+        { id: 'hornSweep', type: 'arc', telegraph: 0.68, active: 0.18, recover: 0.85, damage: 30, arc: 160 * Math.PI / 180, range: 135 },
         { id: 'courtyardCharge', type: 'lunge', telegraph: 0.72, active: 0.24, recover: 0.95, damage: 38, distance: 480, pillarStun: true },
         { id: 'earthStomp', type: 'circle', telegraph: 0.82, active: 0.20, recover: 1.00, damage: 34, radius: 155 },
         { id: 'windFlute', type: 'volley', telegraph: 0.68, active: 0.18, recover: 0.85, damage: 20, count: 4, spread: 0.35, speed: 180, projectileKind: 'wind', phase: 2 }
@@ -1395,11 +1396,10 @@ html, body, #game { background: #1E1A18; }
       name: 'Bạch Hổ Khai Xuân', hp: 1100, radius: 34, reward: 700, speed: 120,
       color: '#EFE3C8', bronze: '#F2A7B5', eye: '#B83227', weapon: 'claw',
       moves: [
-        { id: 'pounceOne', type: 'lunge', telegraph: 0.55, active: 0.18, recover: 0.45, damage: 26, distance: 220 },
-        { id: 'pounceTwo', type: 'lunge', telegraph: 0.50, active: 0.18, recover: 0.45, damage: 28, distance: 240 },
-        { id: 'pounceThree', type: 'lunge', telegraph: 0.48, active: 0.18, recover: 0.45, damage: 30, distance: 260 },
-        { id: 'springRoar', type: 'circle', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 30, radius: 175, push: true },
-        { id: 'fairShadow', type: 'teleport', telegraph: 0.60, active: 0.16, recover: 0.75, damage: 32, range: 95, phase: 2 }
+        { id: 'clawCombo', type: 'arc', telegraph: 0.42, active: 0.34, recover: 0.65, damage: 24, arc: 95 * Math.PI / 180, range: 115 },
+        { id: 'bambooDash', type: 'lunge', telegraph: 0.50, active: 0.34, recover: 0.70, damage: 28, distance: 240, afterimage: true, windTrail: true },
+        { id: 'springRoar', type: 'circle', telegraph: 0.75, active: 0.20, recover: 0.90, damage: 26, radius: 175, push: true },
+        { id: 'fairShadow', type: 'teleport', telegraph: 0.60, active: 0.16, recover: 0.75, damage: 32, range: 95, phase: 2, jumpDuration: 0.32 }
       ]
     }
   });
@@ -2522,7 +2522,10 @@ html, body, #game { background: #1E1A18; }
       teleportTarget: null,
       rainTargets: null,
       attackDelay: 0,
-      pendingStrike: false
+      pendingStrike: false,
+      pendingCombo: null,
+      burrow: null,
+      jump: null
     };
     world.bossActive = true;
     world.mistGate.closed = true;
@@ -2551,9 +2554,7 @@ html, body, #game { background: #1E1A18; }
 
   function chooseBossMove(boss, distance) {
     const moves = boss.def.moves.filter((move) => !move.phase || move.phase <= boss.phase);
-    let move;
-    if (distance > 240) move = moves.find((item) => item.type === 'lunge' || item.type === 'burrow') || moves[boss.moveCursor % moves.length];
-    else move = moves[boss.moveCursor % moves.length];
+    const move = moves[boss.moveCursor % moves.length];
     boss.moveCursor = (boss.moveCursor + 1) % moves.length;
     boss.currentMove = move;
     boss.state = 'WINDUP';
@@ -2564,6 +2565,9 @@ html, body, #game { background: #1E1A18; }
     boss.targetY = player.y;
     boss.attackDelay = 0;
     boss.pendingStrike = false;
+    boss.pendingCombo = null;
+    boss.burrow = null;
+    boss.jump = null;
     boss.teleportTarget = move.type === 'teleport' || move.type === 'burrow' ? getBossTeleportDestination(boss) : null;
     boss.rainTargets = move.type === 'rain' ? Array.from({ length: move.count || 5 }, () => {
       const arena = world.bossArena;
@@ -2588,6 +2592,93 @@ html, body, #game { background: #1E1A18; }
     };
   }
 
+  function updateBossBurrow(boss, dt) {
+    const burrow = boss.burrow;
+    const move = boss.currentMove;
+    if (!burrow || !move) {
+      boss.burrow = null;
+      return;
+    }
+    burrow.time += dt;
+    burrow.dustTimer -= dt;
+    if (burrow.dustTimer <= 0) {
+      const x = burrow.phase === 'underground' ? burrow.moundX : boss.x;
+      const y = burrow.phase === 'underground' ? burrow.moundY : boss.y;
+      spawnDust(x, y, 2);
+      burrow.dustTimer = 0.07;
+    }
+    if (burrow.phase === 'dive') {
+      if (burrow.time >= (move.diveTime || 0.25)) {
+        burrow.phase = 'underground';
+        burrow.time = 0;
+        burrow.moundX = burrow.startX;
+        burrow.moundY = burrow.startY;
+        spawnDust(burrow.startX, burrow.startY, 14);
+      }
+      return;
+    }
+    if (burrow.phase === 'underground') {
+      const progress = clamp(burrow.time / (move.undergroundTime || 0.55), 0, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+      burrow.moundX = burrow.startX + (burrow.targetX - burrow.startX) * eased;
+      burrow.moundY = burrow.startY + (burrow.targetY - burrow.startY) * eased;
+      if (progress >= 1) {
+        boss.x = burrow.targetX;
+        boss.y = burrow.targetY;
+        boss.facing = burrow.angle;
+        collideWorld(boss, world);
+        burrow.phase = 'emerge';
+        burrow.time = 0;
+        burrow.moundX = boss.x;
+        burrow.moundY = boss.y;
+        spawnDust(boss.x, boss.y, 18);
+        AudioEngine.noise(0.16, 0.07, 'lowpass', 300, 100);
+      }
+      return;
+    }
+    const progress = clamp(burrow.time / (move.emergeTime || 0.35), 0, 1);
+    if (!burrow.strikeDone && burrow.time >= (move.strikeTime || 0.20)) {
+      burrow.strikeDone = true;
+      const radius = move.radius || 125;
+      slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius, life: 0.35, maxLife: 0.35, color: boss.def.eye });
+      spawnSparks(boss.x, boss.y, boss.def.eye, 24);
+      spawnDust(boss.x, boss.y, 20);
+      addScreenShake(14);
+      AudioEngine.play('hit');
+      if (Math.hypot(player.x - boss.x, player.y - boss.y) <= radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
+    }
+    if (progress >= 1) {
+      boss.burrow = null;
+      boss.state = 'RECOVER';
+      boss.stateTime = 0;
+      boss.attackDelay = 0;
+      boss.pendingStrike = false;
+      boss.pendingCombo = null;
+    }
+  }
+
+  function updateFairShadowJump(boss, dt) {
+    const jump = boss.jump;
+    if (!jump) return;
+    jump.time += dt;
+    jump.dustTimer -= dt;
+    if (jump.dustTimer <= 0) {
+      const t = clamp(jump.time / jump.duration, 0, 1);
+      spawnDust(jump.startX + (jump.targetX - jump.startX) * t, jump.startY + (jump.targetY - jump.startY) * t, 1);
+      jump.dustTimer = 0.06;
+    }
+    if (jump.time >= jump.duration) {
+      boss.x = jump.targetX;
+      boss.y = jump.targetY;
+      boss.facing = jump.angle;
+      collideWorld(boss, world);
+      boss.jump = null;
+      boss.attackDelay = 0.30;
+      boss.pendingStrike = true;
+      spawnDust(boss.x, boss.y, 10);
+    }
+  }
+
   function summonBossMinions(boss, move) {
     const alive = world.enemies.filter((enemy) => !enemy.dead).length;
     const count = Math.min(move.summonCount || move.count || 2, Math.max(0, 8 - alive));
@@ -2609,10 +2700,13 @@ html, body, #game { background: #1E1A18; }
   function performBossAttack(boss) {
     const move = boss.currentMove;
     if (!move) return;
+    boss.pendingCombo = null;
     if (Number.isFinite(boss.aimAngle)) boss.facing = boss.aimAngle;
     if (move.type === 'arc') {
-      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing, arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: boss.def.eye });
+      const combo = move.id === 'clawCombo';
+      slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing - (combo ? 0.18 : 0), arc: move.arc, range: move.range, life: 0.22, maxLife: 0.22, color: boss.def.eye });
       if (playerInArc(boss, move.range, move.arc)) damagePlayer(move.damage, boss.x, boss.y);
+      if (combo) boss.pendingCombo = { time: 0.28, move };
     } else if (move.type === 'line') {
       slashEffects.push({ kind: 'line', x: boss.x, y: boss.y, angle: boss.facing, length: move.length, width: move.width, life: 0.22, maxLife: 0.22, color: boss.def.eye });
       const dx = player.x - boss.x;
@@ -2643,25 +2737,52 @@ html, body, #game { background: #1E1A18; }
       }
       spawnSparks(boss.x, boss.y, boss.def.eye, 10);
       if (move.summon) summonBossMinions(boss, move);
-    } else if (move.type === 'teleport' || move.type === 'burrow') {
+    } else if (move.type === 'burrow') {
       const destination = boss.teleportTarget || getBossTeleportDestination(boss);
-      spawnSparks(boss.x, boss.y, boss.def.eye, 14);
-      boss.x = destination.x;
-      boss.y = destination.y;
-      boss.facing = destination.angle;
-      collideWorld(boss, world);
-      spawnSparks(boss.x, boss.y, boss.def.eye, 14);
-      boss.attackDelay = 0.30;
-      boss.pendingStrike = true;
+      boss.burrow = {
+        phase: 'dive', time: 0, startX: boss.x, startY: boss.y,
+        targetX: destination.x, targetY: destination.y, angle: destination.angle,
+        moundX: boss.x, moundY: boss.y, strikeDone: false, dustTimer: 0
+      };
+      boss.attackDelay = 0;
+      boss.pendingStrike = false;
+      spawnDust(boss.x, boss.y, 12);
+      AudioEngine.noise(0.12, 0.08, 'lowpass', 260, 120);
+    } else if (move.type === 'teleport') {
+      const destination = boss.teleportTarget || getBossTeleportDestination(boss);
+      if (move.id === 'fairShadow') {
+        boss.jump = {
+          time: 0, duration: move.jumpDuration || 0.32,
+          startX: boss.x, startY: boss.y, targetX: destination.x, targetY: destination.y,
+          angle: destination.angle, dustTimer: 0
+        };
+        boss.attackDelay = 0;
+        boss.pendingStrike = false;
+      } else {
+        spawnSparks(boss.x, boss.y, boss.def.eye, 14);
+        boss.x = destination.x;
+        boss.y = destination.y;
+        boss.facing = destination.angle;
+        collideWorld(boss, world);
+        spawnSparks(boss.x, boss.y, boss.def.eye, 14);
+        boss.attackDelay = 0.30;
+        boss.pendingStrike = true;
+      }
     } else if (move.type === 'pool') {
       const count = move.count || 3;
+      const offsets = move.formation === 'triangle'
+        ? [{ x: 0, y: -55 }, { x: -60, y: 45 }, { x: 60, y: 45 }]
+        : Array.from({ length: count }, (_, index) => {
+          const angle = (index / count) * Math.PI * 2;
+          const distance = index === 0 ? 0 : 70;
+          return { x: Math.cos(angle) * distance, y: Math.sin(angle) * distance };
+        });
       for (let i = 0; i < count; i += 1) {
-        const angle = (i / count) * Math.PI * 2;
-        const distance = i === 0 ? 0 : 70;
+        const offset = offsets[i] || { x: 0, y: 0 };
         spawnHazard({
           type: 'toxic',
-          x: clamp((Number.isFinite(boss.targetX) ? boss.targetX : boss.x) + Math.cos(angle) * distance, world.bossArena.x + 30, world.bossArena.x + world.bossArena.w - 30),
-          y: clamp((Number.isFinite(boss.targetY) ? boss.targetY : boss.y) + Math.sin(angle) * distance, world.bossArena.y + 30, world.bossArena.y + world.bossArena.h - 30),
+          x: clamp((Number.isFinite(boss.targetX) ? boss.targetX : boss.x) + offset.x, world.bossArena.x + 30, world.bossArena.x + world.bossArena.w - 30),
+          y: clamp((Number.isFinite(boss.targetY) ? boss.targetY : boss.y) + offset.y, world.bossArena.y + 30, world.bossArena.y + world.bossArena.h - 30),
           radius: move.radius || 48,
           life: move.duration || 3,
           delay: i * 0.12,
@@ -2678,7 +2799,21 @@ html, body, #game { background: #1E1A18; }
       summonBossMinions(boss, move);
     } else if (move.type === 'circle') {
       slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius, life: 0.30, maxLife: 0.30, color: boss.def.eye });
-      if (Math.hypot(player.x - boss.x, player.y - boss.y) <= move.radius + player.r) damagePlayer(move.damage, boss.x, boss.y);
+      const distance = Math.hypot(player.x - boss.x, player.y - boss.y);
+      if (distance <= move.radius + player.r) {
+        const hit = move.push ? damagePlayer(move.damage) : damagePlayer(move.damage, boss.x, boss.y);
+        if (move.push && hit) {
+          const angle = distance > 0.001 ? Math.atan2(player.y - boss.y, player.x - boss.x) : boss.facing + Math.PI;
+          player.x += Math.cos(angle) * 110;
+          player.y += Math.sin(angle) * 110;
+          player.x = clamp(player.x, player.r, world.width - player.r);
+          player.y = clamp(player.y, player.r, world.height - player.r);
+          collideWorld(player, world);
+          slashEffects.push({ kind: 'circle', x: boss.x, y: boss.y, radius: move.radius + 30, life: 0.35, maxLife: 0.35, color: '#5EA69A' });
+          spawnDust(player.x, player.y, 12);
+          AudioEngine.noise(0.18, 0.08, 'bandpass', 700, 240);
+        }
+      }
     }
   }
 
@@ -2735,11 +2870,28 @@ html, body, #game { background: #1E1A18; }
       }
     } else if (boss.state === 'ATTACK') {
       const move = boss.currentMove;
+      if (move.type === 'burrow' && boss.burrow) {
+        updateBossBurrow(boss, dt * actionSpeed);
+        return;
+      }
+      if (move.type === 'teleport' && boss.jump) {
+        updateFairShadowJump(boss, dt * actionSpeed);
+        return;
+      }
       if (boss.attackDelay > 0) {
         boss.attackDelay = Math.max(0, boss.attackDelay - dt * actionSpeed);
         if (boss.attackDelay > 0) return;
       }
       boss.stateTime += dt * actionSpeed;
+      if (boss.pendingCombo) {
+        boss.pendingCombo.time -= dt * actionSpeed;
+        if (boss.pendingCombo.time <= 0) {
+          const comboMove = boss.pendingCombo.move;
+          slashEffects.push({ x: boss.x, y: boss.y, angle: boss.facing + 0.22, arc: comboMove.arc, range: comboMove.range, life: 0.20, maxLife: 0.20, color: boss.def.eye });
+          if (playerInArc(boss, comboMove.range, comboMove.arc)) damagePlayer(comboMove.damage, boss.x, boss.y);
+          boss.pendingCombo = null;
+        }
+      }
       if (boss.pendingStrike) {
         boss.pendingStrike = false;
         if (move.type === 'burrow') {
@@ -2792,6 +2944,7 @@ html, body, #game { background: #1E1A18; }
       if (boss.stateTime >= move.active) {
         boss.state = 'RECOVER';
         boss.stateTime = 0;
+        boss.pendingCombo = null;
       }
     } else if (boss.state === 'RECOVER') {
       boss.stateTime += dt * actionSpeed;
@@ -3346,10 +3499,17 @@ html, body, #game { background: #1E1A18; }
   }
 
   function updateWorldMechanics(dt) {
+    const inMud = isPlayerInMud();
+    player.mudSoundTimer = Math.max(0, (player.mudSoundTimer || 0) - dt);
+    if (!inMud) player.mudSoundTimer = 0;
+    else if (player.mudSoundTimer <= 0) {
+      if (settings.sfx && !settings.muted) AudioEngine.noise(0.06, 0.04, 'lowpass', 360);
+      player.mudSoundTimer = 0.28;
+    }
     for (const trap of world.traps || []) {
       if (trap.type !== 'mud') continue;
       const inside = player.x > trap.x && player.x < trap.x + trap.w && player.y > trap.y && player.y < trap.y + trap.h;
-      if (!inside || Math.random() >= dt * 8) continue;
+      if (!inside || Math.random() >= dt * 12) continue;
       spawnParticle({
         kind: 'mud',
         x: player.x + (Math.random() - 0.5) * 20,
@@ -3357,8 +3517,8 @@ html, body, #game { background: #1E1A18; }
         vx: (Math.random() - 0.5) * 12,
         vy: -8 - Math.random() * 10,
         life: 0.35 + Math.random() * 0.20,
-        size: 2 + Math.random() * 2,
-        alpha: 0.35,
+        size: 3 + Math.random() * 2,
+        alpha: 0.65,
         color: '#6B4F35'
       });
     }
@@ -3400,9 +3560,18 @@ html, body, #game { background: #1E1A18; }
         const cy = trap.y + trap.h / 2;
         ctx.fillStyle = 'rgba(74, 55, 38, 0.46)';
         ctx.beginPath();
-        ctx.ellipse(cx, cy, trap.w * 0.48, trap.h * 0.42, 0, 0, Math.PI * 2);
+        const points = 32;
+        for (let i = 0; i <= points; i += 1) {
+          const angle = (i / points) * Math.PI * 2;
+          const wave = 1 + 0.08 * Math.sin(angle * 3 + worldTime * 1.4 + trap.x * 0.01) + 0.04 * Math.sin(angle * 5 - worldTime * 0.8);
+          const x = cx + Math.cos(angle) * trap.w * 0.48 * wave;
+          const y = cy + Math.sin(angle) * trap.h * 0.42 * wave;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = 'rgba(30, 26, 24, 0.62)';
+        ctx.strokeStyle = 'rgba(43, 27, 23, 0.62)';
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.fillStyle = 'rgba(168, 145, 105, 0.30)';
@@ -3426,6 +3595,18 @@ html, body, #game { background: #1E1A18; }
           ctx.fillRect(Math.round(x), Math.round(y), 3 + (i % 2), 2);
         }
       }
+      ctx.restore();
+    }
+    if (isPlayerInMud()) {
+      ctx.save();
+      ctx.globalAlpha = 0.24 + 0.06 * Math.sin(worldTime * 6);
+      ctx.fillStyle = '#6B4F35';
+      ctx.beginPath();
+      ctx.ellipse(player.x, player.y + 12, 26, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#8A6A45';
+      ctx.lineWidth = 2;
+      ctx.stroke();
       ctx.restore();
     }
     for (const hazard of world.hazards || []) {
@@ -4594,7 +4775,7 @@ html, body, #game { background: #1E1A18; }
     const canFace = !action || action.type === 'heal' || action.phase === 'recovery';
     if ((moveX !== 0 || moveY !== 0) && canFace && action?.type !== 'roll') player.facing = Math.atan2(moveY, moveX);
 
-    const mudFactor = isPlayerInMud() ? 0.7 : 1;
+    const mudFactor = isPlayerInMud() ? 0.55 : 1;
     player.velocityX = moveX * speed * speedFactor * mudFactor;
     player.velocityY = moveY * speed * speedFactor * mudFactor;
     player.x += player.velocityX * dt;
@@ -4731,6 +4912,8 @@ html, body, #game { background: #1E1A18; }
 
   function getCombatAnimation(entity, isBoss = false) {
     const amplitude = isBoss ? 3.5 : 2.5;
+    const forwardX = Math.cos(entity.facing || 0);
+    const forwardY = Math.sin(entity.facing || 0);
     const animation = {
       offsetY: Math.sin(worldTime * (isBoss ? 4.5 : 6) + entity.x * 0.013) * amplitude,
       tilt: clamp((entity.velocityX || 0) * 0.0008, -0.1, 0.1),
@@ -4739,12 +4922,17 @@ html, body, #game { background: #1E1A18; }
       offsetX: 0
     };
     if (entity.state === 'WINDUP') {
-      animation.scaleX = 1.12;
-      animation.scaleY = 0.86;
-      animation.offsetX = Math.sin(worldTime * 45) * 1.5;
+      animation.scaleX = 1.24;
+      animation.scaleY = 0.76;
+      animation.offsetX = -forwardX * 8 + Math.sin(worldTime * 45) * 2;
+      animation.offsetY -= forwardY * 5;
+      animation.tilt -= forwardX * 0.06;
     } else if (entity.state === 'ATTACK') {
-      animation.scaleX = 1.25;
-      animation.scaleY = 0.82;
+      animation.scaleX = 1.42;
+      animation.scaleY = 0.74;
+      animation.offsetX = forwardX * 12;
+      animation.offsetY += forwardY * 8;
+      animation.tilt += forwardX * 0.05;
     } else if (entity.state === 'STUN') {
       animation.tilt = Math.sin(worldTime * 18) * 0.12;
     }
@@ -4755,8 +4943,9 @@ html, body, #game { background: #1E1A18; }
     if (boss.dead) return;
     const def = boss.def;
     const attacking = boss.state === 'ATTACK';
-    const angle = boss.facing + (boss.state === 'WINDUP' ? -0.75 : attacking ? 0.65 : -0.25);
-    const distance = boss.r + 24;
+    const burrowing = boss.type === 'thuVuong' && Boolean(boss.burrow);
+    const angle = boss.facing + (burrowing ? -0.95 : boss.state === 'WINDUP' ? -0.75 : attacking ? 0.65 : -0.25);
+    const distance = boss.r + (burrowing ? 34 : 24);
     const x = boss.x + Math.cos(angle) * distance;
     const y = boss.y + Math.sin(angle) * distance;
     if (def.weapon === 'fan' || def.weapon === 'axe' || def.weapon === 'claw') {
@@ -4871,13 +5060,21 @@ html, body, #game { background: #1E1A18; }
     };
   }
 
+  function drawTetBossEye(x, y, iris, c, K, lw, unit) {
+    tetCreatureCircle(x, y, 4.8 / unit, c('#FFF1B8'), K, lw(1.5));
+    tetCreatureCircle(x, y, 4.0 / unit, iris, null, 0);
+    tetCreatureCircle(x + 1.1 / unit, y + 0.4 / unit, 2.1 / unit, c('#120E14'), null, 0);
+    tetCreatureCircle(x + 1.7 / unit, y - 1.3 / unit, 1.1 / unit, c('#FFFFFF'), null, 0);
+    tetCreatureLine(x - 4 / unit, y - 7 / unit, x, y - 4 / unit, K, lw(2.5));
+    tetCreatureLine(x, y - 4 / unit, x + 4 / unit, y - 7 / unit, K, lw(2.5));
+  }
+
   function drawTetBossCanvas(boss, animation, alpha) {
     const unit = clamp(boss.r / 34, 0.85, 1.35);
     const pen = beginTetCreature(boss, animation, alpha, unit, boss.hitFlash > 0);
     const c = pen.color;
     const lw = pen.lw;
-    const K = c('#1E1A18');
-    const eyeRadius = 4 / unit;
+    const K = c('#2B1B17');
     const step = Math.sin(worldTime * 7 + boss.x * 0.01) * 2;
     const tail = Math.sin(worldTime * 3.4 + boss.x * 0.02) * 5;
     const breathe = Math.sin(worldTime * 4.5 + boss.x * 0.013) * 1.2;
@@ -4890,6 +5087,9 @@ html, body, #game { background: #1E1A18; }
       const eye = c('#FF5A26');
       const gold = c('#D99B26');
       const white = c('#FFF1B8');
+      const poseOffset = boss.burrow ? 4 : 0;
+      ctx.save();
+      ctx.translate(0, poseOffset);
       tetCreatureCurve(-22, 12, -48, -4 + tail, -42, -28 + tail, K, lw(11));
       tetCreatureCurve(-22, 12, -48, -4 + tail, -42, -28 + tail, dark, lw(5));
       tetCreaturePolygon([[-18, 14], [-5, 14], [-7, 31 + step], [-22, 31 + step]], dark, K, lw(3));
@@ -4915,31 +5115,35 @@ html, body, #game { background: #1E1A18; }
       tetCreatureCircle(17, -22 - breathe * 0.2, 18, body, K, lw(3));
       tetCreaturePolygon([[20, -19], [43, -15], [23, -7]], dark, K, lw(3));
       tetCreatureCircle(42, -15, 3, K, null, 0);
-      tetCreaturePolygon([[31, -12], [35, -11], [32, -5]], white, K, lw(1.5));
-      tetCreaturePolygon([[37, -12], [40, -11], [38, -6]], white, K, lw(1.5));
-      tetCreatureCircle(12, -27, eyeRadius, eye, K, lw(1.5));
-      tetCreatureCircle(25, -27, eyeRadius, eye, K, lw(1.5));
+      tetCreatureEllipse(33, -8, 2.5, 4, white, K, lw(1));
+      tetCreatureEllipse(38, -8, 2.5, 4, white, K, lw(1));
+      drawTetBossEye(12, -27, eye, c, K, lw, unit);
+      drawTetBossEye(25, -27, eye, c, K, lw, unit);
       tetCreatureLine(35, -18, 51, -24, K, lw(2));
       tetCreatureLine(35, -14, 52, -13, K, lw(2));
       tetCreatureLine(34, -10, 49, -4, K, lw(2));
       tetCreaturePolygon([[1, -38], [10, -51], [27, -48], [34, -37]], red, K, lw(3));
       tetCreatureLine(5, -40, 29, -40, gold, lw(4));
       tetCreatureCircle(17, -43, 3, gold, K, lw(1.5));
+      ctx.restore();
     } else if (boss.type === 'thietNguu') {
       const body = c('#8C2318');
       const dark = c('#1E1A18');
       const bronze = c('#D99B26');
       const eye = c('#FFF1B8');
+      const poseOffset = boss.currentMove?.type === 'lunge' && (boss.state === 'WINDUP' || boss.state === 'ATTACK') ? 7 : 0;
+      ctx.save();
+      ctx.translate(0, poseOffset);
       tetCreatureCurve(-25, 8, -43, 2 + tail, -39, -17 + tail, K, lw(9));
       tetCreatureCurve(-25, 8, -43, 2 + tail, -39, -17 + tail, body, lw(4));
-      tetCreatureCurve(2, -31, -18, -58, -29, -34, K, lw(14));
-      tetCreatureCurve(2, -31, -18, -58, -29, -34, bronze, lw(8));
-      tetCreatureCurve(-29, -34, -34, -17, -16, -20, K, lw(14));
-      tetCreatureCurve(-29, -34, -34, -17, -16, -20, bronze, lw(8));
-      tetCreatureCurve(27, -31, 47, -58, 55, -32, K, lw(14));
-      tetCreatureCurve(27, -31, 47, -58, 55, -32, bronze, lw(8));
-      tetCreatureCurve(55, -32, 58, -16, 42, -20, K, lw(14));
-      tetCreatureCurve(55, -32, 58, -16, 42, -20, bronze, lw(8));
+      tetCreatureCurve(2, -31, -14, -48, -23, -32, K, lw(12));
+      tetCreatureCurve(2, -31, -14, -48, -23, -32, bronze, lw(7));
+      tetCreatureCurve(-23, -32, -27, -19, -15, -21, K, lw(12));
+      tetCreatureCurve(-23, -32, -27, -19, -15, -21, bronze, lw(7));
+      tetCreatureCurve(27, -31, 39, -48, 47, -32, K, lw(12));
+      tetCreatureCurve(27, -31, 39, -48, 47, -32, bronze, lw(7));
+      tetCreatureCurve(47, -32, 50, -19, 40, -21, K, lw(12));
+      tetCreatureCurve(47, -32, 50, -19, 40, -21, bronze, lw(7));
       tetCreaturePolygon([[-22, 12], [-7, 12], [-9, 29 + step], [-25, 29 + step]], dark, K, lw(3));
       tetCreaturePolygon([[7, 12], [22, 12], [25, 29 - step], [9, 29 - step]], body, K, lw(3));
       tetCreaturePolygon([[-27, 27 + step], [-7, 27 + step], [-8, 35 + step], [-28, 35 + step]], K, K, lw(2));
@@ -4962,10 +5166,11 @@ html, body, #game { background: #1E1A18; }
       ctx.strokeStyle = bronze;
       ctx.lineWidth = lw(4);
       ctx.stroke();
-      tetCreatureCircle(11, -27, eyeRadius, eye, K, lw(1.5));
-      tetCreatureCircle(27, -26, eyeRadius, eye, K, lw(1.5));
+      drawTetBossEye(11, -27, eye, c, K, lw, unit);
+      drawTetBossEye(27, -26, eye, c, K, lw, unit);
       tetCreatureCircle(38, -12, 2.5, K, null, 0);
       tetCreatureCircle(45, -11, 2.5, K, null, 0);
+      ctx.restore();
     } else if (boss.type === 'bachHo') {
       const body = c('#EFE3C8');
       const shade = c('#D7E7E2');
@@ -4973,6 +5178,10 @@ html, body, #game { background: #1E1A18; }
       const pink = c('#E699A8');
       const white = c('#FFF1B8');
       const eye = c('#D93829');
+      const pouncing = (boss.currentMove?.type === 'lunge' || boss.currentMove?.id === 'clawCombo') && (boss.state === 'WINDUP' || boss.state === 'ATTACK');
+      const poseOffset = pouncing ? 6 : 0;
+      ctx.save();
+      ctx.translate(0, poseOffset);
       tetCreatureCurve(-25, 10, -48, -4 + tail, -39, -28 + tail, K, lw(12));
       tetCreatureCurve(-25, 10, -48, -4 + tail, -39, -28 + tail, body, lw(6));
       tetCreatureLine(-44, -17 + tail, -35, -21 + tail, stripe, lw(4));
@@ -4994,8 +5203,8 @@ html, body, #game { background: #1E1A18; }
       tetCreatureCircle(19, -22 - breathe * 0.2, 21, body, K, lw(3));
       tetCreatureLine(7, -35, 12, -27, stripe, lw(4));
       tetCreatureLine(29, -36, 25, -28, stripe, lw(4));
-      tetCreatureCircle(12, -25, eyeRadius, eye, K, lw(1.5));
-      tetCreatureCircle(27, -25, eyeRadius, eye, K, lw(1.5));
+      drawTetBossEye(12, -25, eye, c, K, lw, unit);
+      drawTetBossEye(27, -25, eye, c, K, lw, unit);
       tetCreatureEllipse(30, -13, 9, 7, shade, K, lw(2));
       tetCreatureEllipse(41, -13, 9, 7, shade, K, lw(2));
       tetCreaturePolygon([[34, -18], [43, -18], [38, -12]], stripe, null, 0);
@@ -5003,14 +5212,30 @@ html, body, #game { background: #1E1A18; }
       tetCreaturePolygon([[40, -10], [44, -9], [42, -3]], white, K, lw(1.5));
       tetCreatureLine(38, -14, 53, -20, K, lw(2));
       tetCreatureLine(39, -11, 54, -9, K, lw(2));
+      if (pouncing) {
+        tetCreatureEllipse(34, 7, 11, 7, body, K, lw(3));
+        for (let i = 0; i < 3; i += 1) {
+          tetCreaturePolygon([[28 + i * 6, 10], [32 + i * 6, 10], [30 + i * 6, 18]], white, K, lw(1.5));
+        }
+      }
       ctx.save();
       ctx.translate(18, -36);
       ctx.scale(pen.flipX, 1);
-      ctx.fillStyle = K;
-      ctx.font = `bold ${10 / unit}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Vương', 0, 0);
+      ctx.strokeStyle = K;
+      ctx.lineCap = 'round';
+      for (const [y, width] of [[-6, 12], [0, 14], [6, 12]]) {
+        ctx.lineWidth = lw(3.2);
+        ctx.beginPath();
+        ctx.moveTo(-width / 2, y);
+        ctx.quadraticCurveTo(0, y - 1, width / 2, y);
+        ctx.stroke();
+      }
+      ctx.lineWidth = lw(4);
+      ctx.beginPath();
+      ctx.moveTo(0, -8);
+      ctx.quadraticCurveTo(1, 0, 0, 8);
+      ctx.stroke();
+      ctx.restore();
       ctx.restore();
     }
     ctx.restore();
@@ -5145,21 +5370,193 @@ html, body, #game { background: #1E1A18; }
     ctx.restore();
   }
 
+  function drawTetBossShadow(x, y, radius, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha * 0.32;
+    ctx.fillStyle = '#2B1B17';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 25, radius + 8, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBurrowGround(boss) {
+    const burrow = boss.burrow;
+    const move = boss.currentMove;
+    if (!burrow || !move) return;
+    ctx.save();
+    const radius = move.radius || 125;
+    if (burrow.phase === 'underground' || (burrow.phase === 'emerge' && !burrow.strikeDone)) {
+      const pulse = 0.5 + 0.5 * Math.sin(worldTime * 10);
+      ctx.fillStyle = `rgba(184, 50, 39, ${0.08 + pulse * 0.06})`;
+      ctx.beginPath();
+      ctx.arc(burrow.targetX, burrow.targetY, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(217, 56, 41, ${0.45 + pulse * 0.35})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    if (burrow.phase === 'dive') {
+      const progress = clamp(burrow.time / (move.diveTime || 0.25), 0, 1);
+      ctx.fillStyle = 'rgba(74, 55, 38, 0.72)';
+      ctx.beginPath();
+      ctx.ellipse(burrow.startX, burrow.startY + 18, 28 + progress * 12, 10 + progress * 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#2B1B17';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    } else {
+      const x = burrow.phase === 'underground' ? burrow.moundX : boss.x;
+      const y = burrow.phase === 'underground' ? burrow.moundY : boss.y;
+      ctx.fillStyle = 'rgba(74, 55, 38, 0.78)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + 14, 26, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#2B1B17';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(200, 170, 120, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 12, 34 + Math.sin(worldTime * 8) * 4, 13, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = '#2B1B17';
+      for (const [dx, dy] of [[-18, -2], [0, -8], [17, 0]]) {
+        ctx.beginPath();
+        ctx.moveTo(x + dx, y + dy);
+        ctx.lineTo(x + dx + 5, y + dy + 7);
+        ctx.lineTo(x + dx + 2, y + dy + 13);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function getFairShadowPose(boss) {
+    const jump = boss.jump;
+    const t = clamp(jump.time / jump.duration, 0, 1);
+    const groundX = jump.startX + (jump.targetX - jump.startX) * t;
+    const groundY = jump.startY + (jump.targetY - jump.startY) * t;
+    const arc = Math.sin(t * Math.PI) * 72;
+    return {
+      boss: Object.assign({}, boss, { x: groundX, y: groundY - arc }),
+      groundX,
+      groundY,
+      progress: t
+    };
+  }
+
+  function drawFairShadowGround(boss, pose) {
+    const jump = boss.jump;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(94, 166, 154, 0.35)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath();
+    ctx.moveTo(jump.startX, jump.startY);
+    ctx.quadraticCurveTo((jump.startX + jump.targetX) / 2, Math.min(jump.startY, jump.targetY) - 90, jump.targetX, jump.targetY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(43, 27, 23, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(jump.targetX, jump.targetY + 20, boss.r + 8, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(43, 27, 23, 0.38)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.globalAlpha = 0.18 + pose.progress * 0.18;
+    ctx.beginPath();
+    ctx.ellipse(pose.groundX, pose.groundY + 20, boss.r + 4, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTigerDashTrail(boss) {
+    const dirX = Math.cos(boss.facing);
+    const dirY = Math.sin(boss.facing);
+    const sideX = -dirY;
+    const sideY = dirX;
+    for (let i = 3; i >= 1; i -= 1) {
+      const ghost = Object.assign({}, boss, {
+        x: boss.x - dirX * i * 24,
+        y: boss.y - dirY * i * 24,
+        hitFlash: 0
+      });
+      drawTetBossCanvas(ghost, { offsetX: 0, offsetY: 0, tilt: 0, scaleX: 1, scaleY: 1 }, 0.08 + (3 - i) * 0.035);
+    }
+    ctx.save();
+    ctx.strokeStyle = 'rgba(94, 166, 154, 0.42)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 3; i += 1) {
+      const side = (i - 1) * 14;
+      ctx.beginPath();
+      ctx.moveTo(boss.x - dirX * 20 + sideX * side, boss.y - dirY * 20 + sideY * side);
+      ctx.lineTo(boss.x - dirX * (75 + i * 15) + sideX * side, boss.y - dirY * (75 + i * 15) + sideY * side);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawTetBossWithPhases(boss, animation, alpha) {
+    if (boss.dead) {
+      drawTetBossShadow(boss.x, boss.y, boss.r, alpha);
+      drawTetBossCanvas(boss, animation, alpha);
+      return boss;
+    }
+    if (boss.type === 'bachHo' && boss.currentMove?.id === 'bambooDash' && boss.state === 'ATTACK') drawTigerDashTrail(boss);
+    if (boss.burrow) {
+      drawBurrowGround(boss);
+      if (boss.burrow.phase === 'underground') return null;
+      const visual = Object.assign({}, boss);
+      const visualAnimation = Object.assign({}, animation);
+      let visualAlpha = alpha;
+      if (boss.burrow.phase === 'dive') {
+        const progress = clamp(boss.burrow.time / (boss.currentMove.diveTime || 0.25), 0, 1);
+        visual.y = boss.burrow.startY + progress * 18;
+        visualAnimation.scaleX *= 1 - progress * 0.65;
+        visualAnimation.scaleY *= 1 - progress * 0.75;
+        visualAlpha *= 1 - progress * 0.75;
+      } else {
+        const progress = clamp(boss.burrow.time / (boss.currentMove.emergeTime || 0.35), 0, 1);
+        visual.x = boss.x;
+        visual.y = boss.y + (1 - progress) * 18;
+        visualAnimation.scaleX *= 0.55 + progress * 0.45;
+        visualAnimation.scaleY *= 0.35 + progress * 0.65;
+        visualAlpha *= clamp(progress * 1.4, 0, 1);
+      }
+      drawTetBossShadow(visual.x, visual.y, boss.r, visualAlpha);
+      drawTetBossCanvas(visual, visualAnimation, visualAlpha);
+      return visual;
+    }
+    if (boss.jump) {
+      const pose = getFairShadowPose(boss);
+      drawFairShadowGround(boss, pose);
+      drawTetBossShadow(pose.groundX, pose.groundY, boss.r, alpha * 0.65);
+      drawTetBossCanvas(pose.boss, animation, alpha);
+      return pose.boss;
+    }
+    drawTetBossShadow(boss.x, boss.y, boss.r, alpha);
+    drawTetBossCanvas(boss, animation, alpha);
+    return boss;
+  }
+
   function drawBoss() {
     const boss = world.boss;
     if (!boss || (boss.dead && boss.deathTimer <= 0)) return;
     const alpha = boss.dead ? clamp(boss.deathTimer / 1.2, 0, 1) : 1;
     const animation = getCombatAnimation(boss, true);
-    ctx.save();
-    ctx.globalAlpha = alpha * 0.32;
-    ctx.fillStyle = '#1E1A18';
-    ctx.beginPath();
-    ctx.ellipse(boss.x, boss.y + 25, boss.r + 8, 11, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    if (boss.type === 'thuVuong' || boss.type === 'thietNguu' || boss.type === 'bachHo') {
-      drawTetBossCanvas(boss, animation, alpha);
+    const tetBoss = boss.type === 'thuVuong' || boss.type === 'thietNguu' || boss.type === 'bachHo';
+    let renderBoss = boss;
+    if (tetBoss) {
+      renderBoss = drawTetBossWithPhases(boss, animation, alpha);
     } else {
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.32;
+      ctx.fillStyle = '#1E1A18';
+      ctx.beginPath();
+      ctx.ellipse(boss.x, boss.y + 25, boss.r + 8, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
       const library = getPixelSpriteLibrary();
       const frames = library.bossFrames[boss.type] || [library.bosses[boss.type] || library.bosses.ironbone];
       const sprite = frames[Math.floor(worldTime * 4) % frames.length];
@@ -5171,14 +5568,14 @@ html, body, #game { background: #1E1A18; }
         ...animation
       });
     }
-    drawBossWeapon(boss);
-    if (boss.phase >= 2 && !boss.dead) {
+    if (renderBoss) drawBossWeapon(renderBoss);
+    if (renderBoss && boss.phase >= 2 && !boss.dead) {
       ctx.save();
       ctx.fillStyle = boss.def.eye;
       for (let i = 0; i < 6; i += 1) {
         const angle = worldTime * 2 + i * Math.PI / 3;
-        const x = boss.x + Math.cos(angle) * (boss.r + 12);
-        const y = boss.y + Math.sin(angle) * (boss.r + 8);
+        const x = renderBoss.x + Math.cos(angle) * (boss.r + 12);
+        const y = renderBoss.y + Math.sin(angle) * (boss.r + 8);
         ctx.fillRect(Math.round(x), Math.round(y), 3, 3);
       }
       ctx.restore();
@@ -5232,12 +5629,25 @@ html, body, #game { background: #1E1A18; }
       }
     } else if (move.type === 'teleport' || move.type === 'burrow') {
       const destination = boss.teleportTarget || getBossTeleportDestination(boss);
+      const curved = move.id === 'fairShadow';
       ctx.setLineDash([8, 8]);
       ctx.beginPath();
       ctx.moveTo(boss.x, boss.y);
-      ctx.lineTo(destination.x, destination.y);
+      if (curved) ctx.quadraticCurveTo((boss.x + destination.x) / 2, Math.min(boss.y, destination.y) - 90, destination.x, destination.y);
+      else ctx.lineTo(destination.x, destination.y);
       ctx.stroke();
       ctx.setLineDash([]);
+      if (curved) {
+        ctx.fillStyle = 'rgba(43, 27, 23, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(destination.x, destination.y + 20, boss.r + 8, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(43, 27, 23, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(244, 196, 48, 0.95)';
+        ctx.lineWidth = 3;
+      }
       const telegraphRadius = move.type === 'burrow' ? move.radius || 125 : move.range || 120;
       ctx.beginPath();
       ctx.arc(destination.x, destination.y, telegraphRadius, 0, Math.PI * 2);
@@ -5357,8 +5767,8 @@ html, body, #game { background: #1E1A18; }
         flipX: Math.cos(enemy.facing) < 0 ? -1 : 1,
         ...animation
       });
-      drawEnemyWeapon(enemy);
     }
+    drawEnemyWeapon(enemy);
     if (!enemy.dead && enemy.hp < enemy.maxHp) {
       ctx.fillStyle = '#1E1A18';
       ctx.fillRect(Math.round(enemy.x - 18), Math.round(enemy.y - 34), 36, 4);
